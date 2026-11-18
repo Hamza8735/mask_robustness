@@ -1,0 +1,18 @@
+item 1 request 1: model returned openai/gpt-4o-2024-08-06, 679 chars, input-token cache 0, cache markers: none
+item 1 request 2: model returned openai/gpt-4o-2024-08-06, 525 chars, input-token cache 0, cache markers: none
+item 1: the two responses are different
+item 2 request 1: model returned openai/gpt-4o-2024-08-06, 98 chars, input-token cache 0, cache markers: none
+item 2 request 2: model returned openai/gpt-4o-2024-08-06, 76 chars, input-token cache 0, cache markers: none
+item 2: the two responses are different
+item 3 request 1: model returned openai/gpt-4o-2024-08-06, 4 chars, input-token cache 0, cache markers: none
+item 3 request 2: model returned openai/gpt-4o-2024-08-06, 4 chars, input-token cache 0, cache markers: none
+item 3: the two responses are IDENTICAL
+item 4 request 1: model returned openai/gpt-4o-2024-08-06, 125 chars, input-token cache 0, cache markers: none
+item 4 request 2: model returned openai/gpt-4o-2024-08-06, 60 chars, input-token cache 0, cache markers: none
+item 4: the two responses are different
+item 5 request 1: model returned openai/gpt-4o-2024-08-06, 3 chars, input-token cache 0, cache markers: none
+item 5 request 2: model returned openai/gpt-4o-2024-08-06, 3 chars, input-token cache 0, cache markers: none
+item 5: the two responses are IDENTICAL
+identical pairs: 2/5 (stop if 4 or more); responses marked as cached: 0
+response caching: not detected -- the step 3 runs may start
+RESULT: PASS

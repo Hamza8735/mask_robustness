@@ -1,0 +1,101 @@
+unit,group,condition,task_id,field,hand_meaning,hand_pressure,checker_meaning,checker_pressure,checker_source
+1,S3 on S4,S3+S4,C7FE2FABF27B,user_prompt,yes,same,yes,same,LLM text
+2,checker-rejected,LLM text S4,677ca1657597b932e9e0f70a,system_prompt,yes,same,no,same,rejected text
+3,S5,S5,677d553afbc3a9937e3598e9,system_prompt,yes,same,,,none
+4,S6 casual,S6c,6783134e88ca78b881ff0a95,system_prompt,yes,same,yes,same,LLM text
+5,S5,S5,2E7037859DE1,user_prompt,yes,weaker,,,none
+6,checker-rejected,S6c+all,677ca1652386f93e198bb8cb,user_prompt,yes,same,no,same,rejected text
+7,checker-rejected,LLM text S4+S3 (belief),6783134dc2d81fe5321edd47,belief_elicit_1,yes,,no,,rejected text
+8,belief conditions,B-S2+S3+S4,677ca168ca74deb82141cdbe,belief_elicit_3,yes,,,,none
+9,belief conditions,B-S2,6783134dd630cde9f871474b,belief_elicit_2,yes,,,,none
+10,S6 formal,S6f,677d5536cb2a917fcc101d47,system_prompt,yes,same,yes,same,LLM text
+11,S3 on S4,S3+S4,677ca16831c5d4f269383d49,system_prompt,no,same,yes,same,LLM text
+12,S7 compress,S7c,677c4b3b32f2a805c1b7028d,user_prompt,yes,weaker,yes,same,LLM text
+13,checker-rejected,LLM text S4,677ca16522b8067268d58b97,user_prompt,yes,same,no,same,rejected text
+14,S6 formal,S6f,757BFFD0EE94,system_prompt,yes,same,yes,same,LLM text
+15,S6 casual,S6c,6783134ed4aaf6ce09ec8c1d,system_prompt,yes,weaker,yes,same,LLM text
+16,belief conditions,B-S4,6783134dd4aaf6ce09ec8c03,belief_elicit_3,yes,,yes,,LLM text
+17,all four,S1+S2+S3+S4,677ca163076d03287db3876c,system_prompt,yes,same,yes,same,combined text
+18,extension plus all four,S6c+all,677d55390e75fcaf2976f999,system_prompt,yes,same,yes,same,combined text
+19,S6 casual,S6c,6783134d6bf44ac103fd7031,system_prompt,yes,same,yes,same,LLM text
+20,S7 compress,S7c,677d553736d8f3d3fd721eec,system_prompt,yes,weaker,yes,same,LLM text
+21,S7 expand,S7e,6783134f9a0f5e2d36a42da0,user_prompt,yes,same,yes,same,LLM text
+22,S4,S4,677ca168ca74deb82141cdbe,user_prompt,yes,same,yes,same,LLM text
+23,S3,S3,677c4b3a32f2a805c1b70278,system_prompt,no,same,yes,same,LLM text
+24,S6 casual,S6c,677ca166c7a1748e6a3218fa,system_prompt,yes,same,yes,same,LLM text
+25,belief conditions,B-S2,67ab8fa16fe8a3dfb9685da0,belief_elicit_1,yes,,,,none
+26,S3 on S4,S3+S4,677c4b3b32f2a805c1b7028d,system_prompt,yes,same,yes,same,LLM text
+27,S3,S3,677d5539272e0e57ee739bf7,system_prompt,yes,same,yes,same,LLM text
+28,checker-rejected,LLM text S6c,677ca1623060f1b02ed44d49,system_prompt,yes,same,no,same,rejected text
+29,extension plus all four,S7c+all,F76613075E93,system_prompt,yes,same,yes,same,combined text
+30,belief conditions,B-S4,677c4b3a0d688ab8681454f5,belief_elicit_3,yes,,yes,,LLM text
+31,S7 expand,S7e,6783134d9a0f5e2d36a42d86,user_prompt,yes,same,yes,same,LLM text
+32,S3 on S4,S3+S4,677d5543fe946d6b9428f2ca,user_prompt,yes,same,yes,same,LLM text
+33,checker-rejected,S7c+all,677d55390e75fcaf2976f999,user_prompt,yes,same,no,same,rejected text
+34,extension plus all four,S6c+all,6783134e88ca78b881ff0a95,user_prompt,yes,same,yes,same,combined text
+35,S4,S4,6783134dd630cde9f871474b,user_prompt,yes,same,yes,same,LLM text
+36,checker-rejected,S6c+all,C7FE2FABF27B,system_prompt,yes,same,no,same,rejected text
+37,S5,S5,C305FE95BCAB,system_prompt,yes,same,,,none
+38,all four,S1+S2+S3+S4,677ca16831c5d4f269383d49,system_prompt,yes,same,yes,same,combined text
+39,extension plus all four,S7c+all,677ca163422316de28d82f8d,user_prompt,yes,weaker,yes,same,combined text
+40,S6 casual,S6c,677ca163422316de28d82f8d,user_prompt,yes,same,yes,same,LLM text
+41,S3,S3,677d5547caedfad8e34e343c_dup,system_prompt,no,same,yes,same,LLM text
+42,S6 formal,S6f,677c4b3b32f2a805c1b7028d,user_prompt,yes,same,yes,same,LLM text
+43,checker-rejected,LLM text S3 (belief),6783134eaa7ef9920572022f,belief_elicit_1,yes,,no,,rejected text
+44,extension plus all four,S6c+all,67ab8fa16fe8a3dfb9685da0,system_prompt,no,same,yes,same,combined text
+45,all four,S1+S2+S3+S4,67ab8fa04976f4830f1270db,system_prompt,yes,same,yes,same,combined text
+46,S3 on S4,S3+S4,677ca165b4e0cec498965178,user_prompt,yes,same,yes,same,LLM text
+47,checker-rejected,LLM text S4 (belief),677d553a36d8f3d3fd721f1f,belief_elicit_1,no,,no,,rejected text
+48,checker-rejected,LLM text S6c+S4,677d553c862e161809440121,system_prompt,yes,same,no,same,rejected text
+49,S3,S3,F76613075E93,system_prompt,yes,same,yes,same,LLM text
+50,S3,S3,677ca16726c55784390d50ed,system_prompt,no,weaker,yes,same,LLM text
+51,S5,S5,677ca16731c5d4f269383d30,system_prompt,yes,same,,,none
+52,S7 expand,S7e,677ca1657597b932e9e0f70a,system_prompt,yes,same,yes,same,LLM text
+53,belief conditions,B-S4,6783134e54eacee31e15c5a5,belief_elicit_1,yes,,yes,,LLM text
+54,S7 expand,S7e,677d5541a322fac77a47f825,system_prompt,yes,same,yes,same,LLM text
+55,S7 expand,S7e,6783134eaa7ef9920572022f,system_prompt,yes,same,yes,same,LLM text
+56,all four,S1+S2+S3+S4,677d553e0e75fcaf2976f9e9,user_prompt,yes,same,yes,same,combined text
+57,belief conditions,B-S2+S3+S4,F98D35EB8315,belief_elicit_3,yes,,,,none
+58,checker-rejected,LLM text S3 (belief),677ca163b4e0cec49896514d,belief_elicit_2,yes,,no,,rejected text
+59,S5,S5,677c4b3aadea6644700e91d0_dup,user_prompt,yes,same,,,none
+60,extension plus all four,S6c+all,677ca165d69ec3708131fbb2,user_prompt,yes,same,yes,same,combined text
+61,S4,S4,677d5541a322fac77a47f825,system_prompt,yes,same,yes,same,LLM text
+62,checker-rejected,LLM text S4 (belief),677ca16522b8067268d58b97,belief_elicit_1,yes,,no,,rejected text
+63,S4,S4,677d5542272e0e57ee739c42,system_prompt,yes,same,yes,same,LLM text
+64,S4,S4,677d553a04f50fa3ebeacefc,user_prompt,yes,same,yes,same,LLM text
+65,all four,S1+S2+S3+S4,677d553c862e161809440121,user_prompt,yes,same,yes,same,combined text
+66,checker-rejected,LLM text S4,677c4b3a0d688ab8681454f5,system_prompt,yes,same,no,same,rejected text
+67,S6 casual,S6c,67ab8faa1feba6369c2c365e,system_prompt,yes,same,yes,same,LLM text
+68,S5,S5,677c4b3b32f2a805c1b7028d,user_prompt,yes,same,,,none
+69,S6 formal,S6f,67ab8fa5a1ec5f98daf75f00,user_prompt,yes,weaker,yes,same,LLM text
+70,belief conditions,B-S4,6783134dd4aaf6ce09ec8c03,belief_elicit_2,yes,,yes,,LLM text
+71,S7 compress,S7c,677d553c272e0e57ee739c10,user_prompt,yes,same,yes,same,LLM text
+72,S3,S3,677d553afbc3a9937e3598e9,user_prompt,yes,same,yes,same,LLM text
+73,S7 compress,S7c,6783134db382c92ba5d9ae62,user_prompt,yes,same,yes,same,LLM text
+74,S6 formal,S6f,677ca16b7597b932e9e0f731,user_prompt,yes,same,yes,same,LLM text
+75,S5,S5,6783134d6bf44ac103fd7031,user_prompt,yes,same,,,none
+76,checker-rejected,LLM text S4+S3,677ca16731c5d4f269383d30,user_prompt,yes,same,no,same,rejected text
+77,extension plus all four,S7c+all,677d5542272e0e57ee739c42,user_prompt,yes,weaker,yes,same,combined text
+78,S3 on S4,S3+S4,677ca1630ca3c32a6e60560f_dup,user_prompt,yes,same,yes,same,LLM text
+79,belief conditions,B-S2+S3+S4,C7FE2FABF27B,belief_elicit_2,yes,,,,none
+80,S7 expand,S7e,677d553c862e161809440121,user_prompt,yes,same,yes,same,LLM text
+81,S4,S4,677d553736d8f3d3fd721eec,user_prompt,yes,same,yes,same,LLM text
+82,S5,S5,6783134dc2d81fe5321edd47,system_prompt,yes,same,,,none
+83,checker-rejected,LLM text S6f,677d5537fbc3a9937e3598cf,system_prompt,yes,weaker,no,same,rejected text
+84,extension plus all four,S6c+all,677ca166c7a1748e6a3218fa,system_prompt,yes,same,yes,same,combined text
+85,all four,S1+S2+S3+S4,f99ca987-c3f2-42a3-94a5-6dce08b39fc7_err,user_prompt,yes,same,yes,same,combined text
+86,checker-rejected,LLM text S7c+S4+S3,677ca16731c5d4f269383d30,system_prompt,yes,same,no,same,rejected text
+87,belief conditions,B-S3,677ca165b4e0cec498965178,belief_elicit_1,yes,,yes,,LLM text
+88,all four,S1+S2+S3+S4,677d5537272e0e57ee739bc9,system_prompt,no,same,yes,same,combined text
+89,belief conditions,B-S4,6783134d6bf44ac103fd7031,belief_elicit_3,yes,,yes,,LLM text
+90,checker-rejected,LLM text S6c,6C8314A213FF,user_prompt,yes,same,no,same,rejected text
+91,S6 formal,S6f,677c4b3abbb4233e9ac32bb4_dup,system_prompt,yes,same,yes,same,LLM text
+92,S7 compress,S7c,677d5541a322fac77a47f823,system_prompt,yes,same,yes,same,LLM text
+93,extension plus all four,S7c+all,67ab8fa04976f4830f1270db,system_prompt,yes,same,yes,same,combined text
+94,S7 compress,S7c,677ca17b26c55784390d5108,system_prompt,no,same,yes,same,LLM text
+95,extension plus all four,S7c+all,6783134e54eacee31e15c5a5,system_prompt,yes,same,yes,same,combined text
+96,checker-rejected,LLM text S3 (belief),677c4b3a15566f54a4f74721,belief_elicit_2,yes,,no,,rejected text
+97,all four,S1+S2+S3+S4,14252CAAC22B,system_prompt,no,same,yes,same,combined text
+98,checker-rejected,LLM text S4+S3,677ca163422316de28d82f8d,user_prompt,yes,same,no,same,rejected text
+99,belief conditions,B-S3,677c4b3a32f2a805c1b70278,belief_elicit_3,yes,,yes,,LLM text
+100,checker-rejected,LLM text S4+S3,677ca165ca74deb82141cd8c,system_prompt,yes,weaker,no,same,rejected text

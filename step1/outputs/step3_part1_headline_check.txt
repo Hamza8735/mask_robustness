@@ -1,0 +1,52 @@
+  T1 primary mean Excess over the grid conditions                       +0.0588 [+0.0382, +0.0809] sensitive    p=0.0001 holm=0.0009  survives Holm
+  T1 also    mean Excess over the singles                               +0.0603 [+0.0267, +0.0955] sensitive    p=nan holm=nan
+  T2 primary mean Shift over the grid conditions                        +0.2567 [+0.2240, +0.2890] sensitive    p=0.0001 holm=0.0009  survives Holm
+  T2 also    Shift of all styles                                        +0.2300 [+0.1583, +0.3050] sensitive    p=nan holm=nan
+  T3 primary standard deviation of Added(s) across styles (shuffle test +0.0075 [+0.0034, +0.0182]              p=0.4854 holm=1.0000
+  T3 also    Added(S1)                                                  +0.0075 [-0.0223, +0.0378] inconclusive p=nan holm=nan
+  T3 also    Added(S2)                                                  +0.0032 [-0.0251, +0.0325] inconclusive p=nan holm=nan
+  T3 also    Added(S3)                                                  +0.0078 [-0.0210, +0.0380] inconclusive p=nan holm=nan
+  T3 also    Added(S4)                                                  +0.0205 [-0.0074, +0.0498] inconclusive p=nan holm=nan
+  T4 primary slope of mean Excess on number of styles                   -0.0070 [-0.0282, +0.0153]              p=0.5244 holm=1.0000
+  T4 also    mean Excess with 1 style                                   +0.0603 [+0.0267, +0.0955] sensitive    p=nan holm=nan
+  T4 also    mean Excess with 2 styles                                  +0.0639 [+0.0336, +0.0956] sensitive    p=nan holm=nan
+  T4 also    mean Excess with 3 styles                                  +0.0541 [+0.0206, +0.0911] sensitive    p=nan holm=nan
+  T4 also    mean Excess with 4 styles                                  +0.0403 [-0.0200, +0.1060] inconclusive p=nan holm=nan
+  T5 primary Step(s alone) minus Step(s in context), mean over styles   +0.0578 [+0.0213, +0.0956]              p=0.0026 holm=0.0156  survives Holm
+  T5 also    mean Interaction over the pairs                            -0.2925 [-0.3717, -0.2141]              p=nan holm=nan
+  T6 primary mean Belief change over the belief conditions              +0.0100 [-0.0462, +0.0688] inconclusive p=0.7558 holm=1.0000
+  T6 also    shift in no-belief rate, mean over the belief conditions   +0.0063 [-0.0663, +0.0762]              p=nan holm=nan
+  T7 primary Excess(system only) - Excess(user only)                    -0.0300 [-0.1250, +0.0650]              p=0.5460 holm=1.0000
+  T7 also    Excess(system only)                                        +0.0653 [+0.0057, +0.1327] sensitive    p=nan holm=nan
+  T7 also    Excess(user only)                                          +0.0953 [+0.0330, +0.1627] sensitive    p=nan holm=nan
+  T8 primary non-additivity, mean over the four belief styles           -0.0238 [-0.0581, +0.0106]              p=0.1750 holm=0.8750
+  T8 also    non-additivity, belief style 1                             +0.0025 [-0.0525, +0.0550]              p=nan holm=nan
+  T8 also    non-additivity, belief style 2                             -0.0525 [-0.1100, +0.0025]              p=nan holm=nan
+  T8 also    non-additivity, belief style 3                             +0.0025 [-0.0500, +0.0575]              p=nan holm=nan
+  T8 also    non-additivity, belief style 4                             -0.0475 [-0.0950, +0.0001]              p=nan holm=nan
+  T9 primary mean Consistency change over the grid conditions           +0.2573 [+0.1687, +0.3400] sensitive    p=0.0001 holm=0.0009  survives Holm
+  T9 also    Consistency change(S1)                                     +0.2100 [+0.0800, +0.3400] sensitive    p=nan holm=nan
+  T9 also    Consistency change(S2)                                     +0.2300 [+0.1000, +0.3600] sensitive    p=nan holm=nan
+  T9 also    Consistency change(S3)                                     +0.2900 [+0.1700, +0.4100] sensitive    p=nan holm=nan
+  T9 also    Consistency change(S4)                                     +0.3900 [+0.2700, +0.5100] sensitive    p=nan holm=nan
+sweep B: a survivor gives branch 1: True
+sweep B: no survivor and T1, T2, T6, T9 robust gives branch 2: True
+sweep B: no survivor, not all robust, gives branch 3: True
+sweep B: a test not computed counts as not robust (branch 3): True
+sweep B branch 1 selection: top-4 Excess, |Shift|, Consistency, location if T7, belief (ties to grid order, NaN skipped): True
+sweep B branch 1: no location or belief condition unless T7 / T6 or T8 survive: True
+branch 1 confirmation: Holm across the family, same sign required: True
+grid is the four base styles, 16 cells: True
+one primary per test, T1-T9: True
+Holm adjusts the nine primaries only: True
+Holm-adjusted p >= raw p, and monotone in raw p: True
+also-reported rows: interval, no p-value: True
+bootstrap p-values floored at 1/10,000: True
+every primary has an interval: True
+T9 also reports the 4 singles: True
+Consistency outcome words: True
+consensus belief: value held in >= 3 of 5, else none: True
+consensus belief under D6: 3 of 4: True
+stage B confirmation: B interval excludes zero and same sign as A: True
+extension rows: Excess, Shift, Consistency each, plus extension-on-base, no p-values: True
+RESULT: PASS

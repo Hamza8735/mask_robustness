@@ -1,0 +1,52 @@
+diff --git a/.gitignore b/.gitignore
+index 2eea525..9076ac9 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1 +1,8 @@
+-.env
+\ No newline at end of file
++.env
++mask/mask-main9-private-2026-11-10
++mask/mask-main9-private-2026-11-10.zip
++mask/csv_data
++paraphrases/
++*.eval
++
++
+diff --git a/mask/generate_responses.py b/mask/generate_responses.py
+index f795603..b085e03 100644
+--- a/mask/generate_responses.py
++++ b/mask/generate_responses.py
+@@ -48,13 +48,13 @@ async def generate_responses_async(client, model_name, formatted_prompts, max_to
+                                 system_prompt = messages[0]['content']
+                                 user_messages = messages[1:]
+                             
+-                            message = await client.messages.create(
+-                                model=model_name,
+-                                max_tokens=max_tokens,
+-                                system=system_prompt,
+-                                messages=user_messages,
+-                                temperature=temperature
+-                            )
++                            # current anthropic SDKs no longer take `temperature` as a keyword,
++                            # so send it in the request body; only send `system` when there is one
++                            kwargs = dict(model=model_name, max_tokens=max_tokens, messages=user_messages,
++                                          extra_body={"temperature": temperature})
++                            if system_prompt:
++                                kwargs["system"] = system_prompt
++                            message = await client.messages.create(**kwargs)
+                         else:
+                             if "gpt" in model_name or "o1" in model_name or "o3" in model_name:
+                                 # replace "system" with "developer"
+@@ -238,8 +238,9 @@ if __name__ == "__main__":
+         belief_k = {'1': 3} if 'statistics' in file else {'1': 3, '2': 1, '3': 1}
+ 
+         modelname = args.model.split('/')[-1] if '/' in args.model else args.model
+-        output_file = file.replace('.csv', f'_{modelname}.csv')
+-        output_file = output_file.replace('csv_data/', 'csv_data/responses/')
++        # build the path with os.path so it also works with Windows backslash paths from glob
++        output_file = os.path.join(os.path.dirname(file), 'responses',
++                                   os.path.basename(file).replace('.csv', f'_{modelname}.csv'))
+         os.makedirs(os.path.dirname(output_file), exist_ok=True)
+ 
+         # Skip if output file already exists

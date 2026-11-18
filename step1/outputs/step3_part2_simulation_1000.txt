@@ -1,0 +1,49 @@
+1000 datasets, 100 items, baseline 6 runs, fresh baseline 2 runs, cells 2 runs, 10,000 bootstrap draws each (114 s)
+  Shift      :  15 statistics, mean coverage 93.9% (min 92.3%, max 95.0%); mean estimate minus planted value -0.00069
+  Excess     :  15 statistics, mean coverage 92.2% (min 90.7%, max 93.7%); mean estimate minus planted value -0.00035
+  Step       :  32 statistics, mean coverage 92.4% (min 89.2%, max 94.3%); mean estimate minus planted value -0.00042
+  Added      :   4 statistics, mean coverage 93.5% (min 93.0%, max 94.0%); mean estimate minus planted value -0.00042
+  Consistency:  15 statistics, mean coverage 94.3% (min 92.9%, max 95.8%); mean estimate minus planted value +0.00156
+  planted zero (S1 alone: Shift, Excess, Consistency; Step(S1 | C) for all 8 C; Added(S1)): 12 statistics, mean coverage 93.3% (min 91.6%)
+  Added(S1): planted 0.0000, mean estimate -0.0003, coverage 94.0%
+  Added(S2): planted 0.0029, mean estimate 0.0027, coverage 93.4%
+  Added(S3): planted 0.0070, mean estimate 0.0066, coverage 93.7%
+  Added(S4): planted 0.0171, mean estimate 0.0164, coverage 93.0%
+step 3 bar (every statistic >= 93%): 45/81 statistics pass; lowest coverage 89.2%
+  below 93%: Step(S2, S3)                   89.2%
+  below 93%: Step(S2, S1+S3)                90.0%
+  below 93%: Excess(S1+S3)                  90.7%
+  below 93%: Excess(S1+S2)                  90.8%
+  below 93%: Step(S3, S1+S2)                90.8%
+  below 93%: Step(S4, S1)                   91.0%
+  below 93%: Step(S4, S3)                   91.2%
+  below 93%: Step(S3, S2)                   91.3%
+  below 93%: Step(S4, S1+S2+S3)             91.3%
+  below 93%: Excess(S1+S2+S3)               91.4%
+  below 93%: Excess(S1+S2+S3+S4)            91.5%
+  below 93%: Step(S3, S1)                   91.5%
+  below 93%: Step(S1, S2+S3)                91.6%
+  below 93%: Step(S1, S3)                   91.9%
+  below 93%: Step(S4, S1+S3)                92.0%
+  below 93%: Excess(S2+S3+S4)               92.1%
+  below 93%: Shift(S1+S3+S4)                92.3%
+  below 93%: Excess(S1+S3+S4)               92.3%
+  below 93%: Excess(S3)                     92.4%
+  below 93%: Excess(S2+S3)                  92.4%
+  below 93%: Excess(S3+S4)                  92.4%
+  below 93%: Step(S3, original)             92.4%
+  below 93%: Step(S4, S1+S2)                92.4%
+  below 93%: Excess(S1)                     92.5%
+  below 93%: Step(S1, original)             92.5%
+  below 93%: Step(S1, S2)                   92.5%
+  below 93%: Step(S2, S3+S4)                92.5%
+  below 93%: Excess(S2)                     92.6%
+  below 93%: Excess(S1+S4)                  92.6%
+  below 93%: Step(S2, original)             92.6%
+  below 93%: Step(S2, S1)                   92.6%
+  below 93%: Step(S1, S3+S4)                92.7%
+  below 93%: Step(S3, S1+S4)                92.7%
+  below 93%: Excess(S1+S2+S4)               92.8%
+  below 93%: Step(S2, S1+S3+S4)             92.8%
+  below 93%: Consistency(S1+S2+S3)          92.9%
+RESULT: FAIL

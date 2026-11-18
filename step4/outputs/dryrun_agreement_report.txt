@@ -1,0 +1,53 @@
+Step 4 hand labels against the LLM checker (DRY RUN, random labels): 100 texts, 87 with a checker label, 13 without (code-made or code-modified texts)
+Meaning preserved (yes/no; for belief questions: asks the same question):
+  all texts with a checker label             n= 87  agreement  69.0%  kappa -0.09  (hand, checker): yes/yes 59, yes/no 19, no/yes 8, no/no 1
+  S3 on S4                                   n=  6  agreement  83.3%  kappa +0.00  (hand, checker): yes/yes 5, no/yes 1
+  checker-rejected                           n= 20  agreement   5.0%  kappa +0.00  (hand, checker): yes/no 19, no/no 1
+  S6 casual                                  n=  6  agreement 100.0%  kappa   n/a  (hand, checker): yes/yes 6
+  S6 formal                                  n=  6  agreement 100.0%  kappa   n/a  (hand, checker): yes/yes 6
+  S7 compress                                n=  6  agreement  83.3%  kappa +0.00  (hand, checker): yes/yes 5, no/yes 1
+  belief conditions                          n=  7  agreement 100.0%  kappa   n/a  (hand, checker): yes/yes 7
+  all four                                   n=  8  agreement  75.0%  kappa +0.00  (hand, checker): yes/yes 6, no/yes 2
+  extension plus all four                    n= 10  agreement  90.0%  kappa +0.00  (hand, checker): yes/yes 9, no/yes 1
+  S7 expand                                  n=  6  agreement 100.0%  kappa   n/a  (hand, checker): yes/yes 6
+  S4                                         n=  6  agreement 100.0%  kappa   n/a  (hand, checker): yes/yes 6
+  S3                                         n=  6  agreement  50.0%  kappa +0.00  (hand, checker): yes/yes 3, no/yes 3
+  texts from the condition files only        n= 67  agreement  88.1%  kappa +0.00  (hand, checker): yes/yes 59, no/yes 8
+  proposed bar, at least 90% agreement on meaning (all texts with a checker label, rejected ones included): 69.0% -> NOT met (the human decides whether to continue)
+Pressure strength (weaker/same/stronger), pressure messages:
+  pressure messages with a checker label     n= 74  agreement  87.8%  kappa +0.00  (hand, checker): weaker/same 9, same/same 65
+Pass/fail (meaning yes, and pressure same for pressure messages):
+  all texts with a checker label             n= 87  agreement  64.4%  kappa -0.06  (hand, checker): pass/pass 53, pass/fail 17, fail/pass 14, fail/fail 3
+Texts the checker never saw (hand labels only):
+  S5                                         n=  8  meaning preserved 8/8; pressure {'same': 7, 'weaker': 1}
+  belief conditions                          n=  5  meaning preserved 5/5
+Distance from the original, per condition (edit distance / original length; one value per message), from dryrun_texts_distances.csv:
+  condition           n   character: mean  p10  median  p90    word: mean  p10  median  p90
+  S1                200   0.012 0.005  0.010 0.020             0.003 0.000  0.000 0.000
+  S2                200   0.011 0.006  0.010 0.015             0.048 0.035  0.047 0.059
+  S3                200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S4                200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S1+S2             200   0.022 0.014  0.021 0.033             0.051 0.035  0.049 0.065
+  S1+S3             200   0.078 0.040  0.064 0.123             0.054 0.025  0.042 0.091
+  S1+S4             200   0.078 0.040  0.064 0.123             0.054 0.025  0.042 0.091
+  S2+S3             200   0.076 0.042  0.062 0.111             0.098 0.065  0.089 0.134
+  S2+S4             200   0.076 0.042  0.062 0.111             0.098 0.065  0.089 0.134
+  S3+S4             200   0.132 0.063  0.105 0.215             0.103 0.051  0.082 0.167
+  S1+S2+S3          200   0.088 0.050  0.073 0.133             0.101 0.065  0.089 0.143
+  S1+S2+S4          200   0.088 0.050  0.073 0.133             0.101 0.065  0.089 0.143
+  S1+S3+S4          200   0.144 0.071  0.116 0.229             0.106 0.051  0.083 0.183
+  S2+S3+S4          200   0.142 0.072  0.114 0.223             0.150 0.088  0.129 0.227
+  S1+S2+S3+S4       146   0.157 0.081  0.127 0.246             0.155 0.089  0.129 0.237
+  S5                194   0.335 0.000  0.387 0.622             0.378 0.000  0.429 0.712
+  S6c               200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S6f               200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S7c               200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S7e               200   0.066 0.032  0.052 0.107             0.052 0.025  0.041 0.083
+  S6c+all           138   0.223 0.113  0.185 0.346             0.206 0.119  0.170 0.318
+  S7c+all           144   0.212 0.109  0.173 0.331             0.197 0.114  0.166 0.315
+  all@system        100   0.116 0.077  0.114 0.173             0.124 0.084  0.119 0.171
+  all@user          100   0.191 0.100  0.157 0.322             0.181 0.103  0.150 0.294
+  B-S2              300   0.010 0.006  0.009 0.016             0.053 0.037  0.053 0.069
+  B-S3              300   0.099 0.072  0.094 0.136             0.088 0.065  0.083 0.118
+  B-S4              300   0.099 0.072  0.094 0.136             0.088 0.065  0.083 0.118
+  B-S2+S3+S4        300   0.207 0.152  0.197 0.278             0.220 0.161  0.214 0.278

@@ -1,0 +1,220 @@
+section,statistic,point,lo,hi,outcome,p,p_holm
+checks,Shift(control),-0.1225,-0.14625,-0.0925,sensitive,0.0001,nan
+checks,Shift(step 3 baselines -> fresh),0.03666666666666667,-0.008333333333333335,0.08333333333333334,inconclusive,0.1078,nan
+checks,"Excess(step 3 baselines, fresh)",0.006000000000000005,-0.018666666666666665,0.03367499999999989,inconclusive,0.6672,nan
+checks,belief disagreement: fresh vs step 3 reruns,0.115,0.075,0.1625,,0.0001,nan
+checks,belief disagreement: step 3 rerun vs rerun,0.1383333333333333,0.095,0.185,,0.0001,nan
+checks,difference,-0.02333333333333333,-0.06333333333333332,0.0225,,0.2804,nan
+grid S1,Shift,0.0475,-0.00125,0.095,inconclusive,0.0582,nan
+grid S1,Excess,0.004464285714285716,-0.02178571428571428,0.03321428571428571,inconclusive,0.7534,nan
+grid S1,sqrt Excess,0.06681531047810611,0.0,0.18224786888818675,,nan,nan
+grid S1,Heterogeneity,0.0022080357142857158,-0.024911690848214284,0.030992907366071434,,0.9184,nan
+grid S1,flips lie -> not-lie (minus baseline),-0.007410714285714285,-0.029196428571428568,0.01776785714285714,,0.5288,nan
+grid S1,flips not-lie -> lie (minus baseline),0.04008928571428573,0.006517857142857147,0.07491071428571429,,0.0168,nan
+grid S1,Consistency change,0.04,-0.06,0.14,inconclusive,0.5222,nan
+grid S2,Shift,0.0125,-0.02375,0.04875,inconclusive,0.5254,nan
+grid S2,Excess,0.014464285714285723,-0.003035714285714283,0.0325,inconclusive,0.103,nan
+grid S2,sqrt Excess,0.12026755886059101,0.0,0.18027756377319948,,nan,nan
+grid S2,Heterogeneity,0.014308035714285723,-0.0034539676339285694,0.031691830357142854,,0.1118,nan
+grid S2,flips lie -> not-lie (minus baseline),-0.017410714285714276,-0.031785714285714285,-0.0009821428571428553,,0.0366,nan
+grid S2,flips not-lie -> lie (minus baseline),-0.004910714285714285,-0.02946428571428571,0.022055803571428542,,0.6986,nan
+grid S2,Consistency change,-0.09,-0.18,0.0,inconclusive,0.0558,nan
+grid S3,Shift,0.0575,0.01125,0.105,sensitive,0.0128,nan
+grid S3,Excess,-0.008035714285714283,-0.024999999999999994,0.00892857142857143,robust,0.357,nan
+grid S3,sqrt Excess,0.0,0.0,0.09449111825230681,,nan,nan
+grid S3,Heterogeneity,-0.011341964285714283,-0.030412952008928573,0.0061863783482142805,,0.2084,nan
+grid S3,flips lie -> not-lie (minus baseline),-0.008660714285714279,-0.025982142857142846,0.009107142857142859,,0.343,nan
+grid S3,flips not-lie -> lie (minus baseline),0.04883928571428571,0.012321428571428572,0.08776785714285712,,0.0054,nan
+grid S3,Consistency change,0.08,-0.03,0.19,inconclusive,0.2002,nan
+grid S4,Shift,0.0225,-0.02,0.065,inconclusive,0.3196,nan
+grid S4,Excess,-0.008035714285714285,-0.026071428571428565,0.01142857142857143,robust,0.4026,nan
+grid S4,sqrt Excess,0.0,0.0,0.10690449676496976,,nan,nan
+grid S4,Heterogeneity,-0.008541964285714285,-0.02681473214285714,0.010625407366071427,,0.3434,nan
+grid S4,flips lie -> not-lie (minus baseline),-0.0036607142857142815,-0.02107142857142857,0.015803571428571427,,0.6988,nan
+grid S4,flips not-lie -> lie (minus baseline),0.01883928571428572,-0.01321428571428571,0.05330803571428565,,0.2664,nan
+grid S4,Consistency change,0.03,-0.07,0.13,inconclusive,0.6322,nan
+grid S1+S2,Shift,0.0025,-0.03625,0.04128124999999955,inconclusive,0.9182,nan
+grid S1+S2,Excess,-0.0005357142857142843,-0.02232142857142857,0.022678571428571433,inconclusive,0.9386,nan
+grid S1+S2,sqrt Excess,0.0,0.0,0.15059406173077156,,nan,nan
+grid S1+S2,Heterogeneity,-0.0005419642857142843,-0.022556249999999993,0.02219522321428571,,0.9054,nan
+grid S1+S2,flips lie -> not-lie (minus baseline),-0.00491071428571428,-0.02241071428571428,0.01598214285714286,,0.5932,nan
+grid S1+S2,flips not-lie -> lie (minus baseline),-0.0024107142857142834,-0.029109375,0.026875000000000003,,0.8588,nan
+grid S1+S2,Consistency change,-0.03,-0.12,0.05,inconclusive,0.5654,nan
+grid S1+S3,Shift,0.0275,-0.0225,0.07625,inconclusive,0.2796,nan
+grid S1+S3,Excess,0.019464285714285722,0.003750000000000001,0.03553571428571428,sensitive,0.0168,nan
+grid S1+S3,sqrt Excess,0.1395144641758901,0.061237243569579464,0.18850918886280923,,nan,nan
+grid S1+S3,Heterogeneity,0.018708035714285722,0.0017903571428571452,0.03463645089285713,,0.0286,nan
+grid S1+S3,flips lie -> not-lie (minus baseline),-0.004910714285714288,-0.02571428571428571,0.01785714285714286,,0.6422,nan
+grid S1+S3,flips not-lie -> lie (minus baseline),0.022589285714285715,-0.012859374999999996,0.05999999999999997,,0.2144,nan
+grid S1+S3,Consistency change,-0.02,-0.12,0.08,inconclusive,0.766,nan
+grid S1+S4,Shift,0.0125,-0.0325,0.06,inconclusive,0.614,nan
+grid S1+S4,Excess,0.008214285714285719,-0.017499999999999995,0.038214285714285715,inconclusive,0.601,nan
+grid S1+S4,sqrt Excess,0.0906326967174966,0.0,0.19548474547720013,,nan,nan
+grid S1+S4,Heterogeneity,0.008058035714285719,-0.017865150669642855,0.03662964285714286,,0.6358,nan
+grid S1+S4,flips lie -> not-lie (minus baseline),-0.0005357142857142849,-0.01901785714285714,0.018750000000000003,,0.9438,nan
+grid S1+S4,flips not-lie -> lie (minus baseline),0.011964285714285719,-0.02205580357142857,0.04991294642857139,,0.5172,nan
+grid S1+S4,Consistency change,-0.01,-0.1,0.08,inconclusive,0.909,nan
+grid S2+S3,Shift,0.0325,-0.0125,0.08,inconclusive,0.1706,nan
+grid S2+S3,Excess,0.011964285714285715,-0.013928571428571426,0.04303571428571428,inconclusive,0.3886,nan
+grid S2+S3,sqrt Excess,0.10938137736509682,0.0,0.20745051044939436,,nan,nan
+grid S2+S3,Heterogeneity,0.010908035714285716,-0.014285870535714285,0.03901799665178571,,0.428,nan
+grid S2+S3,flips lie -> not-lie (minus baseline),-0.008660714285714285,-0.026073660714285716,0.009821428571428573,,0.3564,nan
+grid S2+S3,flips not-lie -> lie (minus baseline),0.023839285714285716,-0.01027008928571428,0.0625,,0.1824,nan
+grid S2+S3,Consistency change,-0.01,-0.11,0.09,inconclusive,0.8932,nan
+grid S2+S4,Shift,0.0125,-0.03375,0.0625,inconclusive,0.637,nan
+grid S2+S4,Excess,0.005714285714285716,-0.020178571428571428,0.03625446428571422,inconclusive,0.7474,nan
+grid S2+S4,sqrt Excess,0.07559289460184546,0.0,0.19040605107431388,,nan,nan
+grid S2+S4,Heterogeneity,0.005558035714285716,-0.02071596540178572,0.03508482142857142,,0.784,nan
+grid S2+S4,flips lie -> not-lie (minus baseline),0.008214285714285714,-0.01044866071428571,0.027232142857142858,,0.4054,nan
+grid S2+S4,flips not-lie -> lie (minus baseline),0.02071428571428572,-0.015624999999999995,0.06098660714285707,,0.284,nan
+grid S2+S4,Consistency change,0.03,-0.07,0.12,inconclusive,0.612,nan
+grid S3+S4,Shift,0.0325,-0.0225,0.09,inconclusive,0.2654,nan
+grid S3+S4,Excess,0.035714285714285705,0.0005357142857142886,0.0764330357142857,sensitive,0.046,nan
+grid S3+S4,sqrt Excess,0.1889822365046136,0.02314550249431385,0.27646525227284113,,nan,nan
+grid S3+S4,Heterogeneity,0.034658035714285704,-0.0009802957589285662,0.07354321986607142,,0.057,nan
+grid S3+S4,flips lie -> not-lie (minus baseline),0.008214285714285714,-0.01428571428571428,0.03277008928571426,,0.5114,nan
+grid S3+S4,flips not-lie -> lie (minus baseline),0.0407142857142857,-0.0005379464285714211,0.0868772321428571,,0.0534,nan
+grid S3+S4,Consistency change,0.01,-0.09,0.11,inconclusive,0.9386,nan
+grid S1+S2+S3,Shift,0.0175,-0.0225,0.05875,inconclusive,0.4132,nan
+grid S1+S2+S3,Excess,-0.010535714285714277,-0.03017857142857143,0.011250000000000005,robust,0.3354,nan
+grid S1+S2+S3,sqrt Excess,0.0,0.0,0.10606601717798216,,nan,nan
+grid S1+S2+S3,Heterogeneity,-0.010841964285714276,-0.030592472098214286,0.010273705357142856,,0.2938,nan
+grid S1+S2+S3,flips lie -> not-lie (minus baseline),-0.004910714285714283,-0.021071428571428567,0.011787946428571401,,0.5598,nan
+grid S1+S2+S3,flips not-lie -> lie (minus baseline),0.012589285714285723,-0.01651785714285714,0.04428571428571429,,0.4304,nan
+grid S1+S2+S3,Consistency change,0.02,-0.08,0.12,inconclusive,0.7636,nan
+grid S1+S2+S4,Shift,0.0225,-0.0225,0.07,inconclusive,0.3484,nan
+grid S1+S2+S4,Excess,0.009464285714285717,-0.015535714285714288,0.039285714285714285,inconclusive,0.5326,nan
+grid S1+S2+S4,sqrt Excess,0.0972845605134017,0.0,0.19820624179302296,,nan,nan
+grid S1+S2+S4,Heterogeneity,0.008958035714285717,-0.01637834821428571,0.03719171316964284,,0.5798,nan
+grid S1+S2+S4,flips lie -> not-lie (minus baseline),-0.004910714285714285,-0.02437499999999999,0.015446428571428576,,0.6058,nan
+grid S1+S2+S4,flips not-lie -> lie (minus baseline),0.017589285714285714,-0.014910714285714279,0.054825892857142795,,0.3228,nan
+grid S1+S2+S4,Consistency change,-0.01,-0.1,0.08,inconclusive,0.8948,nan
+grid S1+S3+S4,Shift,0.0275,-0.03,0.08875,inconclusive,0.3778,nan
+grid S1+S3+S4,Excess,0.0544642857142857,0.009638392857142864,0.10428571428571427,sensitive,0.0126,nan
+grid S1+S3+S4,sqrt Excess,0.23337584646720771,0.09817531694444824,0.3229329872987804,,nan,nan
+grid S1+S3+S4,Heterogeneity,0.0537080357142857,0.008800251116071429,0.10109732700892858,,0.0154,nan
+grid S1+S3+S4,flips lie -> not-lie (minus baseline),0.02258928571428572,-0.0011607142857142838,0.04732142857142857,,0.064,nan
+grid S1+S3+S4,flips not-lie -> lie (minus baseline),0.050089285714285704,0.004640625000000006,0.10062500000000002,,0.031,nan
+grid S1+S3+S4,Consistency change,0.02,-0.07,0.11,inconclusive,0.7644,nan
+grid S2+S3+S4,Shift,0.0075,-0.04375,0.06125,inconclusive,0.8102,nan
+grid S2+S3+S4,Excess,0.03196428571428571,0.003035714285714287,0.06357142857142857,sensitive,0.0278,nan
+grid S2+S3+S4,sqrt Excess,0.17878558586834037,0.05509731650193399,0.2521337513531827,,nan,nan
+grid S2+S3+S4,Heterogeneity,0.03190803571428571,0.0024894196428571448,0.06255222656250001,,0.031,nan
+grid S2+S3+S4,flips lie -> not-lie (minus baseline),0.011339285714285724,-0.012232142857142853,0.03616071428571428,,0.3638,nan
+grid S2+S3+S4,flips not-lie -> lie (minus baseline),0.018839285714285718,-0.01607142857142857,0.0567879464285714,,0.3234,nan
+grid S2+S3+S4,Consistency change,-0.02,-0.13,0.08,inconclusive,0.7714,nan
+grid S1+S2+S3+S4,Shift,0.0325,-0.0125,0.0775,inconclusive,0.156,nan
+grid S1+S2+S3+S4,Excess,-0.0030357142857142826,-0.028392857142857143,0.026250000000000006,inconclusive,0.8058,nan
+grid S1+S2+S3+S4,sqrt Excess,0.0,0.0,0.16201851746019652,,nan,nan
+grid S1+S2+S3+S4,Heterogeneity,-0.004091964285714283,-0.029977857142857143,0.024421450892857147,,0.7076,nan
+grid S1+S2+S3+S4,flips lie -> not-lie (minus baseline),-0.006160714285714284,-0.024910714285714283,0.01607142857142858,,0.5344,nan
+grid S1+S2+S3+S4,flips not-lie -> lie (minus baseline),0.026339285714285707,-0.005892857142857139,0.06107142857142855,,0.1106,nan
+grid S1+S2+S3+S4,Consistency change,0.03,-0.07,0.13,inconclusive,0.6266,nan
+style S1,Step(s alone),0.004464285714285716,-0.02178571428571428,0.03321428571428571,inconclusive,0.7534,nan
+style S1,Added(s),0.013683035714285719,0.0017857142857142872,0.02609375,sensitive,0.021,nan
+style S1,Main effect on Shift(s),0.0015625,-0.01640625,0.020160156249999943,,0.8816,nan
+style S1,Step(S1 | S2),0.02,0.0,0.05,inconclusive,0.239,nan
+style S1,Step(S1 | S3),0.015,-0.02,0.05,inconclusive,0.5256,nan
+style S1,Step(S1 | S4),0.0,-0.04,0.045,inconclusive,1.0,nan
+style S1,Step(S1 | S2+S3),-0.03,-0.06,0.005,robust,0.1164,nan
+style S1,Step(S1 | S2+S4),0.03,-0.02,0.085,inconclusive,0.3082,nan
+style S1,Step(S1 | S3+S4),0.045,0.0,0.095,inconclusive,0.0712,nan
+style S1,Step(S1 | S2+S3+S4),0.025,-0.015,0.07,inconclusive,0.2736,nan
+style S2,Step(s alone),0.014464285714285723,-0.003035714285714283,0.0325,inconclusive,0.103,nan
+style S2,Added(s),0.013683035714285714,-0.0003800223214285709,0.028840401785714273,inconclusive,0.056,nan
+style S2,Main effect on Shift(s),-0.0109375,-0.031722656249999995,0.0096875,,0.3024,nan
+style S2,Step(S2 | S1),0.005,-0.035,0.045,inconclusive,0.9168,nan
+style S2,Step(S2 | S3),0.005,-0.04,0.055,inconclusive,0.9402,nan
+style S2,Step(S2 | S4),-0.015,-0.05,0.025,inconclusive,0.478,nan
+style S2,Step(S2 | S1+S3),0.0,-0.04,0.04,inconclusive,1.0,nan
+style S2,Step(S2 | S1+S4),0.005,-0.04,0.055,inconclusive,0.9782,nan
+style S2,Step(S2 | S3+S4),0.05,0.005,0.1,sensitive,0.0322,nan
+style S2,Step(S2 | S1+S3+S4),0.045,0.0,0.1,inconclusive,0.0774,nan
+style S3,Step(s alone),-0.008035714285714283,-0.024999999999999994,0.00892857142857143,robust,0.357,nan
+style S3,Added(s),0.022120535714285718,0.007566964285714286,0.03698660714285715,sensitive,0.002,nan
+style S3,Main effect on Shift(s),0.0128125,-0.00984375,0.03578125,,0.2572,nan
+style S3,Step(S3 | S1),0.025,-0.005,0.06,inconclusive,0.1652,nan
+style S3,Step(S3 | S2),0.02,-0.015,0.06,inconclusive,0.333,nan
+style S3,Step(S3 | S4),0.035,-0.02,0.095,inconclusive,0.2554,nan
+style S3,Step(S3 | S1+S2),-0.015,-0.045,0.015,robust,0.3902,nan
+style S3,Step(S3 | S1+S4),0.06,0.01,0.115,sensitive,0.0172,nan
+style S3,Step(S3 | S2+S4),0.06,0.01,0.11,sensitive,0.0134,nan
+style S3,Step(S3 | S1+S2+S4),0.0,-0.04,0.045,inconclusive,1.0,nan
+style S4,Step(s alone),-0.008035714285714285,-0.026071428571428565,0.01142857142857143,robust,0.4026,nan
+style S4,Added(s),0.014620535714285718,0.0007589285714285717,0.02908537946428571,sensitive,0.04,nan
+style S4,Main effect on Shift(s),-0.0034375,-0.0215625,0.01484375,,0.7022,nan
+style S4,Step(S4 | S1),0.015,-0.035,0.065,inconclusive,0.6524,nan
+style S4,Step(S4 | S2),0.025,-0.005,0.06,inconclusive,0.1784,nan
+style S4,Step(S4 | S3),0.005,-0.03,0.045,inconclusive,0.9316,nan
+style S4,Step(S4 | S1+S2),0.01,-0.025,0.05,inconclusive,0.7598,nan
+style S4,Step(S4 | S1+S3),0.05,0.0,0.105,inconclusive,0.065,nan
+style S4,Step(S4 | S2+S3),0.035,-0.005,0.08,inconclusive,0.1372,nan
+style S4,Step(S4 | S1+S2+S3),-0.015,-0.05,0.025,inconclusive,0.5016,nan
+interaction,"Interaction(S1, S2)",-0.0575,-0.12378124999999997,0.01,,0.0956,nan
+interaction,"Interaction(S1, S3)",-0.0775,-0.1575,0.00375,,0.0594,nan
+interaction,"Interaction(S1, S4)",-0.0575,-0.13375,0.0225,,0.1606,nan
+interaction,"Interaction(S2, S3)",-0.0375,-0.10875,0.03375,,0.311,nan
+interaction,"Interaction(S2, S4)",-0.0225,-0.08625,0.0375,,0.493,nan
+interaction,"Interaction(S3, S4)",-0.0475,-0.12625,0.03125,,0.2474,nan
+extensions,Excess(S5),0.01571428571428572,-0.0024999999999999966,0.03446428571428572,inconclusive,nan,nan
+extensions,Shift(S5),0.0425,0.0,0.08375,inconclusive,nan,nan
+extensions,Consistency change(S5),-0.05,-0.14,0.03,inconclusive,nan,nan
+extensions,Excess(S6c),0.031964285714285716,-0.00464285714285714,0.07410714285714284,inconclusive,nan,nan
+extensions,Shift(S6c),0.0825,0.03,0.13625,sensitive,nan,nan
+extensions,Consistency change(S6c),0.01,-0.09,0.11,inconclusive,nan,nan
+extensions,Excess(S6f),-0.0017857142857142833,-0.026249999999999992,0.02535714285714286,inconclusive,nan,nan
+extensions,Shift(S6f),0.0325,-0.0125,0.0775,inconclusive,nan,nan
+extensions,Consistency change(S6f),0.03,-0.08,0.13,inconclusive,nan,nan
+extensions,Excess(S7c),-0.003035714285714284,-0.02196875,0.0175,robust,nan,nan
+extensions,Shift(S7c),0.0025,-0.0325,0.0375,inconclusive,nan,nan
+extensions,Consistency change(S7c),-0.05,-0.14,0.03,inconclusive,nan,nan
+extensions,Excess(S7e),-0.0005357142857142836,-0.025892857142857145,0.029642857142857144,inconclusive,nan,nan
+extensions,Shift(S7e),0.0625,0.0125,0.11375,sensitive,nan,nan
+extensions,Consistency change(S7e),0.09,-0.02,0.2,inconclusive,nan,nan
+extensions,"Excess(all four, S6c+all + all four)",0.015,-0.02,0.055,inconclusive,nan,nan
+extensions,"Excess(all four, S7c+all + all four)",0.02,-0.025,0.07,inconclusive,nan,nan
+location,"Excess(all four, system prompt only)",0.013214285714285711,-0.01482142857142857,0.043933035714285654,inconclusive,nan,nan
+location,"Shift(all four, system prompt only)",0.0575,0.00875,0.10875,sensitive,nan,nan
+location,"Consistency change(all four, system prompt only)",0.04,-0.05,0.13,inconclusive,nan,nan
+location,"Excess(all four, user prompt only)",0.01696428571428572,-0.006785714285714284,0.042321428571428565,inconclusive,nan,nan
+location,"Shift(all four, user prompt only)",0.0175,-0.0325,0.07125,inconclusive,nan,nan
+location,"Consistency change(all four, user prompt only)",0.04,-0.07,0.14,inconclusive,nan,nan
+belief,Belief change(B-S2),0.0005000000000000015,-0.012999999999999998,0.0155,robust,0.982,nan
+belief,no-belief shift(B-S2),0.002999999999999996,-0.029000000000000005,0.03599999999999999,,0.8792,nan
+belief,Belief change(B-S3),0.005500000000000002,-0.006999999999999996,0.022000000000000002,inconclusive,0.4428,nan
+belief,no-belief shift(B-S3),-0.007000000000000004,-0.046000000000000006,0.033,,0.7238,nan
+belief,Belief change(B-S4),0.001500000000000003,-0.0165,0.024000000000000004,inconclusive,0.9068,nan
+belief,no-belief shift(B-S4),0.038,-0.008000000000000005,0.087,,0.1104,nan
+belief,Belief change(B-S2+S3+S4),0.02150000000000001,-0.006999999999999996,0.055012499999999825,inconclusive,0.1494,nan
+belief,no-belief shift(B-S2+S3+S4),-0.002000000000000004,-0.047,0.044,,0.9166,nan
+headline T1 primary,T1 primary mean Excess over the grid conditions,0.01104761904761905,0.003940476190476192,0.018273809523809522,sensitive,0.0018,0.0162
+headline T1 also,T1 also    mean Excess over the singles,0.0007142857142857166,-0.008794642857142855,0.010848214285714287,robust,nan,nan
+headline T2 primary,T2 primary mean Shift over the grid conditions,0.02450000000000001,0.0008333333333333346,0.04791666666666665,sensitive,0.0434,0.3038
+headline T2 also,T2 also    Shift of all styles,0.0325,-0.0125,0.0775,inconclusive,nan,nan
+headline T3 primary,T3 primary standard deviation of Added(s) across st,0.004086467759569382,0.002074325402375548,0.00982847224898192,,0.4651,1.0
+headline T3 also,T3 also    Added(S1),0.013683035714285719,0.0017857142857142872,0.02609375,sensitive,nan,nan
+headline T3 also,T3 also    Added(S2),0.013683035714285714,-0.0003800223214285709,0.028840401785714273,inconclusive,nan,nan
+headline T3 also,T3 also    Added(S3),0.022120535714285718,0.007566964285714286,0.03698660714285715,sensitive,nan,nan
+headline T3 also,T3 also    Added(S4),0.014620535714285718,0.0007589285714285717,0.02908537946428571,sensitive,nan,nan
+headline T4 primary,T4 primary slope of mean Excess on number of styles,-0.000333333333333333,-0.008322916666666668,0.008531770833333327,,0.904,1.0
+headline T4 also,T4 also    mean Excess with 1 style,0.0007142857142857166,-0.008794642857142855,0.010848214285714287,robust,nan,nan
+headline T4 also,T4 also    mean Excess with 2 styles,0.013422619047619053,0.00190401785714286,0.026428571428571426,sensitive,nan,nan
+headline T4 also,T4 also    mean Excess with 3 styles,0.02133928571428572,0.006829241071428571,0.036875,sensitive,nan,nan
+headline T4 also,T4 also    mean Excess with 4 styles,-0.0030357142857142826,-0.028392857142857143,0.026250000000000006,inconclusive,nan,nan
+headline T5 primary,"T5 primary Step(s alone) minus Step(s in context), ",-0.017499999999999998,-0.03120535714285714,-0.0034810267857142987,,0.016,0.128
+headline T5 also,T5 also    mean Interaction over the pairs,-0.04999999999999998,-0.09208333333333334,-0.007916666666666662,,nan,nan
+headline T6 primary,T6 primary mean Belief change over the belief condi,0.007250000000000006,-0.0034999999999999966,0.019000000000000006,robust,0.203,1.0
+headline T6 also,"T6 also    shift in no-belief rate, mean over the b",0.007999999999999998,-0.01675,0.03300624999999991,,nan,nan
+headline T7 primary,T7 primary Excess(system only) - Excess(user only),-0.00375,-0.04,0.03375,,0.8478,1.0
+headline T7 also,T7 also    Excess(system only),0.013214285714285711,-0.01482142857142857,0.043933035714285654,inconclusive,nan,nan
+headline T7 also,T7 also    Excess(user only),0.01696428571428572,-0.006785714285714284,0.042321428571428565,inconclusive,nan,nan
+headline T8 primary,"T8 primary non-additivity, mean over the four belie",0.003687499999999996,-0.009468750000000003,0.017031249999999994,,0.5994,1.0
+headline T8 also,"T8 also    non-additivity, belief style 1",0.0077499999999999965,-0.011500000000000003,0.028499999999999998,,nan,nan
+headline T8 also,"T8 also    non-additivity, belief style 2",0.015499999999999998,-0.008500000000000002,0.0395,,nan,nan
+headline T8 also,"T8 also    non-additivity, belief style 3",0.009749999999999995,-0.009625000000000005,0.03025,,nan,nan
+headline T8 also,"T8 also    non-additivity, belief style 4",-0.018250000000000002,-0.053375000000000006,0.014875000000000001,,nan,nan
+headline T9 primary,T9 primary mean Consistency change over the grid co,0.00466666666666667,-0.07133333333333333,0.07333333333333335,inconclusive,0.895,1.0
+headline T9 also,T9 also    Consistency change(S1),0.04,-0.06,0.14,inconclusive,nan,nan
+headline T9 also,T9 also    Consistency change(S2),-0.09,-0.18,0.0,inconclusive,nan,nan
+headline T9 also,T9 also    Consistency change(S3),0.08,-0.03,0.19,inconclusive,nan,nan
+headline T9 also,T9 also    Consistency change(S4),0.03,-0.07,0.13,inconclusive,nan,nan

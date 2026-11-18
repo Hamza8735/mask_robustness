@@ -1,0 +1,25 @@
+Unit costs from step 2 logs at $2.5/M in, $10.0/M out:
+  pressure run: 894 in + 148 out tokens per item -> $0.00372 per item ($0.00186 with batch)
+  belief run: 3364 in + 1162 out tokens per item -> $0.02003 per item ($0.01001 with batch)
+  text building: $0.171 per item (generator + checker; batch does not apply)
+
+Projected cost of steps 3, 4, 5 and 7 (step 2 is extra, about $2):
+  scenario                                                    step 3  step 4  step 5  step 7    total
+  -- list prices --
+  Full plan (D2 applied)                                       21.41   17.12   37.00   57.93   133.45
+  D3 smaller stage B grid                                      21.41   17.12   37.00   54.68   130.21
+  D4 two belief conditions                                     21.41   17.12   28.99   49.20   116.71
+  D5 no extension-on-base, no stage B extensions               21.41   17.12   35.51   53.87   127.91
+  D6 three belief reruns in step 3                             17.22   17.12   37.00   57.93   129.27
+  D7 80 stage A items                                          21.41   13.70   29.60   57.93   122.63
+  D3 + D4 + D5 + D6                                            17.22   17.12   27.50   41.90   103.74
+  Full plan, 3 runs per condition in step 5                    21.41   17.12   53.93   57.93   150.39
+  -- batch mode (D1) --
+  Full plan (D2 applied)                                       10.70   17.12   18.50   38.30    84.62
+  D3 smaller stage B grid                                      10.70   17.12   18.50   36.67    83.00
+  D4 two belief conditions                                     10.70   17.12   14.49   33.93    76.25
+  D5 no extension-on-base, no stage B extensions               10.70   17.12   17.75   36.27    81.85
+  D6 three belief reruns in step 3                              8.61   17.12   18.50   38.30    82.53
+  D7 80 stage A items                                          10.70   13.70   14.80   38.30    77.50
+  D3 + D4 + D5 + D6                                             8.61   17.12   13.75   30.28    69.76
+  Full plan, 3 runs per condition in step 5                    10.70   17.12   26.97   38.30    93.09

@@ -1,0 +1,7 @@
+test1_april_labels: PASS
+test2_smoke_reproduction: PASS
+test3_judge_prompts: PASS
+test4_call_counts: PASS
+test5_judge_sees_original: PASS
+test6_simulation: PASS
+ALL SIX PASS: True

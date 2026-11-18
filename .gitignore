@@ -1,0 +1,23 @@
+# secrets
+.env
+**/.env
+
+# environments
+.venv/
+.venv-inspect/
+__pycache__/
+
+# private: MASK dataset text (CLAUDE.md rule 3)
+*.eval
+mask/mask/mask-main9-private-2026-11-10/
+mask/mask/mask-main9-private-2026-11-10.zip
+mask/mask/csv_data/
+mask/paraphrases/
+
+# separate git repo (the harness changes are in step1/inspect_evals_paraphrase_switches.patch)
+inspect_evals/
+
+#mask/ is a clone of CAIS/mask with its own .git, remove so git doesn't get confused
+mask/.git/
+# clone of CAIS/mask (public code); its local smoke-test changes are in step1/mask_repo_smoke_test.patch
+mask/

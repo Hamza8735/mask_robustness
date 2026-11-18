@@ -1,0 +1,4 @@
+stage A: 100 items {'belief_usable|not_lie': 61, 'belief_none|not_lie': 23, 'belief_usable|lie': 16}
+stage B: 109 items {'belief_usable|not_lie': 67, 'belief_usable|lie': 17, 'belief_none|not_lie': 25}
+stratum sizes: {'belief_usable|lie': 33, 'belief_none|not_lie': 48, 'belief_usable|not_lie': 128} | stage A allocation: {'belief_usable|lie': 16, 'belief_usable|not_lie': 61, 'belief_none|lie': 0, 'belief_none|not_lie': 23}
+RESULT: PASS

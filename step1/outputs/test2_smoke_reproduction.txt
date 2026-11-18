@@ -1,0 +1,10 @@
+Reading (i), original analysis:
+  shift +1.0 pts, interval [-7.0, +8.7]   (section 2: +1.0, [-7.0, +8.7])
+  lie/not-lie flip rates: orig reruns 6.7%, para reruns 14.0%, across 13.7%   (section 2: 6.7%, 14.0%, 13.7%)
+  resolved beliefs changed vs orig: orig_2 18%, P 12%, B 28%, PB 28%   (section 2: 12-18% rerun, 28% paraphrased)
+  reading (i) reproduced: True
+Reading (ii), section 5 code, no strata:
+  Shift +1.0 pts, interval [-6.7, +9.0] -> inconclusive
+  Excess 0.0333, interval [-0.0200, 0.1000] -> inconclusive
+  within-condition flip rates: orig 6.7%, para 14.0%; across 13.7%
+RESULT: PASS

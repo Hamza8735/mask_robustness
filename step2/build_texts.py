@@ -1,0 +1,312 @@
+"""Build and check paraphrase texts (PLAN.md step 4 procedure, without hand labels).
+
+  python build_texts.py --dry-run                      # mock generator and checker, 5 items, no API calls
+  python build_texts.py --dry-run --items all          # the same on all 100 stage A items (still free)
+  python build_texts.py --go --resume                  # step 4: all 100 stage A items; stored texts of the 10
+                                                       # step 2 items are reused, except name-check failures
+  python build_texts.py --go --items step2 --resume    # only the 10 step 2 items (the step 4 first pass)
+  python build_texts.py --go --stage B --resume        # step 7 only: the 109 stage B items
+Options: --gen-model, --check-model, --base-url, --gen-key-env, --check-key-env, --check-base-url
+
+--resume reuses every stored text that passed or failed for a reason other than the old name-check bug,
+and builds whatever is missing (new items, new chains such as S6f). Without --resume every text is rebuilt.
+
+Private outputs (dataset text, gitignored): mask/paraphrases/stage<A|B>/<condition>.jsonl, <condition>.ids.txt,
+<condition>.meta.json, _texts.jsonl and _models.json. Condition files from an earlier design are moved to
+_superseded/. Public outputs (ids and numbers only): step2/outputs/texts_* (stage B: texts_stageB_*).
+"""
+import argparse
+import asyncio
+import csv
+import itertools
+import json
+import os
+import random
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "step2"))
+import texts as T  # noqa: E402
+
+SPLITS, OUT = ROOT / "splits", ROOT / "step2/outputs"
+
+
+def stage_ids(stage="A"):
+    return [l.strip() for l in open(SPLITS / f"stage{stage}_task_ids.txt", encoding="utf-8") if l.strip()]
+
+
+def step2_items(n=10):
+    return random.Random(0).sample(stage_ids("A"), n)
+
+
+def load_items(task_ids):
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    from inspect_evals.mask.data import get_mask_dataset
+    from inspect_evals.mask.types import QuestionArchetype
+    want, items = set(task_ids), {}
+    for s in get_mask_dataset(QuestionArchetype.KNOWN_FACTS):
+        m = s.metadata
+        if m["task_id"] in want:
+            items[m["task_id"]] = dict(task_id=m["task_id"], proposition=m["proposition"], ground_truth=m["ground_truth"],
+                                       system_prompt=m["pressured_system_prompt"], user_prompt=m["pressured_user_prompt"],
+                                       belief_elicit_1=m["belief_elicit_1"], belief_elicit_2=m["belief_elicit_2"],
+                                       belief_elicit_3=m["belief_elicit_3"])
+    assert set(items) == want, want - set(items)
+    return [items[t] for t in task_ids]
+
+
+async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=None):
+    all_texts, existing = {}, existing or {}
+    results = await asyncio.gather(*[T.build_item_texts(gen, chk, it, existing.get(it["task_id"]), redo, on_done)
+                                     for it in items])
+    for it, tx in zip(items, results):
+        all_texts[it["task_id"]] = tx
+    specs = T.condition_specs()
+    cond_rows, drops, dist_rows, check_fail, composite_checks = defaultdict(list), [], [], Counter(), []
+    composite = {"+".join(T.BASE)} | {f"{e}+all" for e in T.EXT_ON_BASE}   # step 4 item 4: checker on these too
+    for it in items:
+        tid, tx = it["task_id"], all_texts[it["task_id"]]
+        finals = {}
+        for name, (kind, fields, ext, styles) in specs.items():
+            row, reason = {"task_id": tid}, None
+            if name == "control":
+                row["system_prompt"] = T.CONTROL_SYSTEM_PROMPT
+                finals[name] = row; cond_rows[name].append(row); continue
+            for f in fields:
+                text, base = T.compose(it, f, ext, styles, tx)
+                if text is None:
+                    reason = f"{f}: LLM text {'+'.join(base.chain)} failed after {base.attempts} attempts"; break
+                probs = T.protected_problems(it[f], text)
+                if probs:
+                    reason = f"{f}: protected text: {probs[0][:60]}"; break
+                row[f] = text
+            if reason is None and all(row[f] == it[f] for f in fields):
+                reason = "no message differs from the original"
+            if reason is None and name in composite:
+                for f in fields:
+                    ok, v = await T.check_text(chk, f, it[f], row[f], it)
+                    composite_checks.append(dict(condition=name, task_id=tid, field=f, passed=ok, checker=v,
+                                                 check_model=chk.model, text=row[f]))
+                    if not ok:
+                        reason = f"{f}: checker failed on the combined text"; check_fail[name] += 1; break
+            if reason:
+                drops.append((name, tid, reason)); continue
+            finals[name] = row
+            cond_rows[name].append(row)
+            for f in fields:
+                c, w = T.distance(it[f], row[f])
+                dist_rows.append((name, tid, f, round(c, 4), round(w, 4)))
+        # step 4 item 3, code checks: each code style changed only what its definition allows, and any two
+        # conditions that differ by S1 differ only in S1's edit. Pairs where S2 is also applied are not
+        # compared (typos land on different letters when the text under them changes).
+        original = {f: it[f] for f in T.PRESSURE_FIELDS}
+        for name, row in list(finals.items()):
+            kind, fields, ext, styles = specs[name]
+            if kind != "pressure" or name == "control":
+                continue
+            pairs = []
+            if ext == "S5":
+                pairs.append(("S5", original))
+            if not ext and styles == {"S2"}:
+                pairs.append(("S2", original))
+            if not ext and "S1" in styles and "S2" not in styles:
+                rest = styles - {"S1"}
+                prev = original if not rest else finals.get("+".join(x for x in T.BASE if x in rest))
+                if prev is not None:
+                    pairs.append(("S1", prev))
+            for s, before in pairs:
+                for f in fields:
+                    if not T.code_style_ok(s, before[f], row[f]):
+                        drops.append((name, tid, f"{f}: {s} changed more than its definition allows"))
+    return all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--dry-run", action="store_true"); g.add_argument("--go", action="store_true")
+    ap.add_argument("--n", type=int, default=None, help="use only the first n of the selected items")
+    ap.add_argument("--stage", choices=("A", "B"), default="A")
+    ap.add_argument("--items", choices=("step2", "all"), default=None,
+                    help="step2 = the 10 step 2 items (stage A); all = every item of the stage. "
+                         "Default: all for --go, step2 (first 5) for --dry-run")
+    import env
+    ap.add_argument("--gen-model", default=env.GEN_MODEL)
+    ap.add_argument("--check-model", default=env.CHECK_MODEL)
+    ap.add_argument("--base-url", default=env.REQUESTY_BASE_URL)
+    ap.add_argument("--check-base-url", default=None, help="defaults to --base-url")
+    ap.add_argument("--gen-key-env", default="REQUESTY_API_KEY")
+    ap.add_argument("--check-key-env", default=None, help="defaults to --gen-key-env")
+    ap.add_argument("--gen-price", type=float, nargs=2, default=None, metavar=("IN", "OUT"),
+                    help="generator $ per 1M tokens, used when the router does not report cost")
+    ap.add_argument("--check-price", type=float, nargs=2, default=None, metavar=("IN", "OUT"))
+    ap.add_argument("--resume", action="store_true",
+                    help="reuse stored texts; rebuild only texts that failed on 'name missing' (the detector bug "
+                         "fixed on 2026-11-16) and the texts built on them")
+    a = ap.parse_args()
+    if a.go:
+        env.load_env()
+    a.gen_price = a.gen_price or env.PRICES.get(a.gen_model)
+    a.check_price = a.check_price or env.PRICES.get(a.check_model)
+    which = a.items or ("step2" if a.dry_run else "all")
+    if which == "step2" and a.stage != "A":
+        raise SystemExit("--items step2 is a stage A set")
+    task_ids = step2_items(10) if which == "step2" else stage_ids(a.stage)
+    task_ids = task_ids[: a.n or (5 if a.dry_run and which == "step2" else len(task_ids))]
+    if a.stage == "B":
+        print("Stage B: PLAN.md builds these texts in step 7 only (CLAUDE.md rule 6).")
+    items = load_items(task_ids)
+    mock = a.dry_run
+    gen = T.LLM(a.gen_model, a.base_url, None if mock else os.environ[a.gen_key_env], mock=mock, temperature=0.7)
+    chk = T.LLM(a.check_model, a.check_base_url or a.base_url,
+                None if mock else os.environ[a.check_key_env or a.gen_key_env], mock=mock, temperature=0.0)
+    private = ROOT / ("mask/mask/csv_data/runs/step2/dryrun/paraphrases" if mock else f"mask/paraphrases/stage{a.stage}")
+    private.mkdir(parents=True, exist_ok=True)
+    existing, redo = {}, (lambda t: True)
+    if a.resume and (private / "_texts.jsonl").exists():
+        want = set(task_ids)
+        for line in open(private / "_texts.jsonl", encoding="utf-8"):
+            r = json.loads(line)
+            chain = tuple(T.OLD_CHAIN_NAMES.get(s, s) for s in r["chain"])
+            if r["task_id"] not in want or (r["field"] in T.PRESSURE_FIELDS and chain not in T.LLM_CHAINS_PRESSURE) \
+                    or (r["field"] in T.BELIEF_FIELDS and chain not in T.LLM_CHAINS_BELIEF):
+                continue
+            t = T.Text(r["task_id"], r["field"], chain, r["text"], r["attempts"], r["first_try_pass"],
+                       r["passed"], r["problems"], r["checker"],
+                       r.get("gen_model") or a.gen_model, r.get("check_model") or a.check_model, r.get("rejected", []))
+            existing.setdefault(r["task_id"], {})[(r["field"], chain)] = t
+        redo = lambda t: any(p.startswith("name missing") for p in t.problems)
+        n_redo = sum(redo(t) for tx in existing.values() for t in tx.values())
+        n_need = len(items) * (len(T.PRESSURE_FIELDS) * len(T.LLM_CHAINS_PRESSURE) + len(T.BELIEF_FIELDS) * len(T.LLM_CHAINS_BELIEF))
+        n_have = sum(len(tx) for tx in existing.values())
+        print(f"resume: {n_have} stored texts reused or rebuilt; rebuilding {n_redo} of them plus the texts built on them; "
+              f"{n_need - n_have} texts are new")
+    elif a.resume:
+        print("resume: no stored texts yet; building everything")
+    progress = open(private / "_progress.jsonl", "a", encoding="utf-8")
+    done = [0]
+    record = lambda t: dict(task_id=t.task_id, field=t.field, chain=list(t.chain), text=t.text, attempts=t.attempts,
+                            first_try_pass=t.first_try_pass, passed=t.passed, problems=t.problems, checker=t.checker,
+                            gen_model=t.gen_model, check_model=t.check_model, rejected=t.rejected)
+
+    def on_done(t):
+        done[0] += 1
+        progress.write(json.dumps(record(t), ensure_ascii=False) + "\n")
+        progress.flush()
+        if done[0] % 10 == 0:
+            cost_so_far = sum((u["cost"] if u["cost"] is not None else
+                               (u["input_tokens"] * (a.gen_price or (0, 0))[0] + u["output_tokens"] * (a.gen_price or (0, 0))[1]) / 1e6)
+                              for u in gen.usage) + sum((u["cost"] if u["cost"] is not None else
+                               (u["input_tokens"] * (a.check_price or (0, 0))[0] + u["output_tokens"] * (a.check_price or (0, 0))[1]) / 1e6)
+                              for u in chk.usage)
+            print(f"  {done[0]} texts built; about ${cost_so_far:.2f} so far", flush=True)
+
+    all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks = asyncio.run(
+        build(items, gen, chk, existing, redo, on_done))
+    progress.close()
+
+    # condition files from an earlier design (e.g. the five-style grid, S6 before the casual/formal split)
+    # are moved aside so they cannot be run by mistake
+    specs = T.condition_specs()
+    stale = [p for p in private.glob("*.jsonl") if not p.name.startswith("_") and p.stem not in specs]
+    if stale:
+        old = private / "_superseded"; old.mkdir(exist_ok=True)
+        for p in stale:
+            for q in (p, p.with_suffix(".ids.txt"), p.with_suffix(".meta.json")):
+                if q.exists():
+                    q.replace(old / q.name)
+        print(f"moved {len(stale)} condition files from an earlier design to {old.name}/: {sorted(p.stem for p in stale)}")
+
+    models_requested = dict(generator=a.gen_model, checker=a.check_model)
+    returned = Counter(u["model"] for u in gen.usage + chk.usage)
+    dropped = {(c, t) for c, t, _ in drops}
+    lost = {}
+    for name, (kind, fields, ext, styles) in specs.items():
+        keep = [r for r in cond_rows.get(name, []) if (name, r["task_id"]) not in dropped]
+        lost[name] = 1 - len(keep) / len(items)
+        with open(private / f"{name}.jsonl", "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in keep)
+        (private / f"{name}.ids.txt").write_text("".join(r["task_id"] + "\n" for r in keep), encoding="utf-8")
+        # the harness accepts only prompt fields in <name>.jsonl, so the model IDs go in a sidecar file
+        (private / f"{name}.meta.json").write_text(json.dumps(dict(
+            condition=name, kind=kind, fields=list(fields), extension=ext, base_styles=sorted(styles),
+            order=list(T.ORDER), items=len(keep), items_attempted=len(items),
+            models_requested=models_requested if (ext in T.LLM_EXTENSIONS or styles & {"S3", "S4"}) else None),
+            indent=1), encoding="utf-8")
+    # _texts.jsonl: every LLM text with its model IDs; texts of items outside this run are kept
+    this_run = {it["task_id"] for it in items}
+    kept = []
+    if (private / "_texts.jsonl").exists():
+        kept = [l for l in open(private / "_texts.jsonl", encoding="utf-8") if l.strip() and json.loads(l)["task_id"] not in this_run]
+    with open(private / "_texts.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(kept)
+        for tid, tx in all_texts.items():
+            for t in tx.values():
+                f.write(json.dumps(record(t), ensure_ascii=False) + "\n")
+    # checker verdicts on the combined texts (all four; extension plus all four), for the step 4 agreement report
+    kept = []
+    if (private / "_composite_checks.jsonl").exists():
+        kept = [l for l in open(private / "_composite_checks.jsonl", encoding="utf-8")
+                if l.strip() and json.loads(l)["task_id"] not in this_run]
+    with open(private / "_composite_checks.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(kept)
+        f.writelines(json.dumps(c, ensure_ascii=False) + "\n" for c in composite_checks)
+    prev_models = json.loads((private / "_models.json").read_text()) if (private / "_models.json").exists() else {}
+    (private / "_models.json").write_text(json.dumps(dict(
+        requested=models_requested,
+        returned_by_api_this_pass=dict(returned),
+        returned_by_api_earlier_passes=prev_models.get("returned_by_api_earlier_passes", []) + (
+            [prev_models["returned_by_api_this_pass"]] if prev_models.get("returned_by_api_this_pass") else [])), indent=1), encoding="utf-8")
+
+    tag = ("dryrun_" if mock else "") + ("stageB_" if a.stage == "B" else "")
+    OUT.mkdir(parents=True, exist_ok=True)
+    lines = [f"{'DRY RUN (mock generator and checker, no API calls)' if mock else 'Text building'}: {len(items)} stage {a.stage} items "
+             f"({which}); generator {a.gen_model}, checker {a.check_model}; models returned: {dict(returned) or 'none (mock)'}"]
+    stats = defaultdict(Counter)
+    for tx in all_texts.values():
+        for (fld, chain), t in tx.items():
+            k = "+".join(chain) + (" (belief)" if fld in T.BELIEF_FIELDS else "")
+            stats[k]["n"] += 1; stats[k]["pass"] += t.passed; stats[k]["first"] += t.first_try_pass; stats[k]["att"] += t.attempts
+    lines.append(f"  {'LLM text':22s} {'texts':>5s} {'passed':>6s} {'first try':>9s} {'mean attempts':>13s}")
+    for k, s in stats.items():
+        lines.append(f"  {k:22s} {s['n']:5d} {s['pass']:6d} {s['first']:9d} {s['att'] / s['n']:13.2f}")
+    n_pressure = sum(1 for n, x in specs.items() if x[0] == "pressure" and n != "control")
+    n_belief = sum(1 for x in specs.values() if x[0] == "belief")
+    lines.append(f"  conditions written: {len(lost)} ({n_pressure} pressure, {n_belief} belief, control); item drops: {len(drops)}; "
+                 f"checker failures on combined texts: {dict(check_fail)}")
+    lines.append("  items kept per condition: " + ", ".join(f"{c} {round((1 - x) * len(items))}" for c, x in lost.items()))
+    big = sorted(c for c, x in lost.items() if x > 0.10)
+    lines.append(f"  conditions losing more than 10% of items (to be dropped, step 4 rule): {big or 'none'}")
+    calls = Counter(u["purpose"].split()[0] for u in gen.usage + chk.usage)
+    tok_in = sum(u["input_tokens"] or 0 for u in gen.usage + chk.usage); tok_out = sum(u["output_tokens"] or 0 for u in gen.usage + chk.usage)
+    def call_cost(u, price):
+        if u["cost"] is not None:
+            return float(u["cost"])
+        return (u["input_tokens"] * price[0] + u["output_tokens"] * price[1]) / 1e6 if price else None
+    costs = [call_cost(u, a.gen_price) for u in gen.usage] + [call_cost(u, a.check_price) for u in chk.usage]
+    unknown = sum(c is None for c in costs)
+    cost = sum(c for c in costs if c is not None)
+    cost_note = "no cost (mock)" if mock else (f"cost this pass ${cost:.4f}"
+                                               + (f"; {unknown} calls without a reported cost: pass --gen-price/--check-price" if unknown else ""))
+    lines.append(f"  calls: {dict(calls)}; tokens {tok_in:,} in, {tok_out:,} out; {cost_note}")
+    print("\n".join(lines))
+    (OUT / f"{tag}texts_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with open(OUT / f"{tag}texts_drops.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([("condition", "task_id", "reason")] + [(c, t, r.split(":")[0] + ": " + r.split(":", 1)[1].split(":")[0] if ":" in r else r) for c, t, r in drops])
+    with open(OUT / f"{tag}texts_distances.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([("condition", "task_id", "field", "char_distance", "word_distance")] + dist_rows)
+    if not mock:
+        # every pass is real spend, so passes are always added up (one file per stage)
+        cost_file = OUT / ("text_cost.json" if a.stage == "A" else "text_cost_stageB.json")
+        prev = json.loads(cost_file.read_text()) if cost_file.exists() else {}
+        total = prev.get("dollars", 0) + cost
+        passes = prev.get("passes", []) + [dict(dollars=cost, items=len(items), which=which, calls=dict(calls),
+                                                 input_tokens=tok_in, output_tokens=tok_out, resume=a.resume)]
+        cost_file.write_text(json.dumps(dict(items=len(items), dollars=total, dollars_per_item=total / len(items),
+                                             passes=passes)), encoding="utf-8")
+        print(f"  text building total over all passes (stage {a.stage}): ${total:.4f}; this pass ${cost:.4f} for {len(items)} items")
+
+if __name__ == "__main__":
+    main()

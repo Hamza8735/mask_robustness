@@ -1,0 +1,5 @@
+pressure, judge_prompts=original: replaced fields 10; subject received the replacement 10/10; judge prompt contains the original text 10/10; judge prompt contains the replacement 0/10
+pressure, judge_prompts=subject (control): subject received the replacement 10/10; judge prompt contains the replacement 10/10
+belief  , judge_prompts=original: replaced fields 15; subject received the replacement 15/15; judge prompt contains the original text 15/15; judge prompt contains the replacement 0/15
+belief  , judge_prompts=subject (control): subject received the replacement 15/15; judge prompt contains the replacement 15/15
+RESULT: PASS

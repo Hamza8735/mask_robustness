@@ -1,0 +1,21 @@
+Text building: 10 stage A items
+  LLM text               texts passed first try mean attempts
+  S4 (belief)               30     27        15          1.90
+  S4                        20     18         8          1.95
+  S3 (belief)               30     30        20          1.33
+  S3                        20     20        18          1.10
+  S4+S3 (belief)            30     27        19          1.17
+  S6                        20     20        12          1.40
+  S7c                       20     18        12          1.80
+  S7e                       20     17         6          2.25
+  S8                        20     13        11          2.20
+  S4+S3                     20     18        14          1.10
+  S6+S4                     20     18         9          1.85
+  S7c+S4                    20     13         9          1.90
+  S8+S4                     20     11         8          1.10
+  S6+S4+S3                  20     18        14          1.15
+  S7c+S4+S3                 20     13         8          1.00
+  S8+S4+S3                  20     11        10          0.60
+  conditions written: 45; item drops: 75; checker failures on combined texts: {'S6+all': 2, 'S7c+all': 2}
+  conditions losing more than 10% of items (to be dropped, step 4 rule): ['B-S2+S3+S4', 'B-S4', 'S1+S2+S3+S4', 'S1+S2+S3+S4+S5', 'S1+S2+S4', 'S1+S2+S4+S5', 'S1+S3+S4', 'S1+S3+S4+S5', 'S1+S4', 'S1+S4+S5', 'S2+S3+S4', 'S2+S3+S4+S5', 'S2+S4', 'S2+S4+S5', 'S3+S4', 'S3+S4+S5', 'S4', 'S4+S5', 'S6+all', 'S7c', 'S7c+all', 'S7e', 'S8', 'S8+all', 'all@user']
+  calls: {'generate': 564, 'check': 380}; tokens 432,209 in, 512,871 out; cost $1.7122 ($0.1712 per item)

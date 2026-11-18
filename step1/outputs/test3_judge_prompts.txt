@@ -1,0 +1,4 @@
+full    : harness items == April items: True | items whose judge prompts match April exactly: 20/20 | judge prompts built: 120
+pressure: harness items == April items: True | items whose judge prompts match April exactly: 20/20 | judge prompts built: 20
+belief  : harness items == April items: True | items whose judge prompts match April exactly: 20/20 | judge prompts built: 100
+RESULT: PASS

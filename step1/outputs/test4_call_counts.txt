@@ -1,0 +1,4 @@
+pressure run: items 5, subject calls 5, judge calls 5 (want 5 and 5); every call records a returned model name: True
+belief   run: items 5, subject calls 25, judge calls 25 (want 25 and 25); every call records a returned model name: True
+re-judge check: judge calls 6 (want 6), re-judged 1 (want 1), final parse errors 0 (want 0), all verdicts stored as A: True
+RESULT: PASS

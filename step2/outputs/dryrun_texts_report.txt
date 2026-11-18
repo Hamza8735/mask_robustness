@@ -1,0 +1,20 @@
+DRY RUN (mock generator and checker, no API calls): 100 stage A items (all); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'vertex/gemini-3.8-flash': 3656, 'anthropic/claude-haiku-5-5': 4207}
+  LLM text               texts passed first try mean attempts
+  S4                       200    200       167          1.19
+  S3                       200    200       174          1.15
+  S6c                      200    200       164          1.20
+  S6f                      200    200       167          1.19
+  S7c                      200    200       176          1.13
+  S7e                      200    200       172          1.17
+  S4+S3                    200    200       172          1.16
+  S6c+S4                   200    200       162          1.21
+  S7c+S4                   200    200       166          1.19
+  S6c+S4+S3                200    200       170          1.16
+  S7c+S4+S3                200    200       165          1.23
+  S4 (belief)              300    300       246          1.20
+  S3 (belief)              300    300       256          1.17
+  S4+S3 (belief)           300    300       256          1.16
+  conditions written: 29 (24 pressure, 4 belief, control); item drops: 89; checker failures on combined texts: {'S7c+all': 28, 'S1+S2+S3+S4': 27, 'S6c+all': 31}
+  items kept per condition: S1 100, S2 100, S3 100, S4 100, S1+S2 100, S1+S3 100, S1+S4 100, S2+S3 100, S2+S4 100, S3+S4 100, S1+S2+S3 100, S1+S2+S4 100, S1+S3+S4 100, S2+S3+S4 100, S1+S2+S3+S4 73, S5 97, S6c 100, S6f 100, S7c 100, S7e 100, S6c+all 69, S7c+all 72, all@system 100, all@user 100, B-S2 100, B-S3 100, B-S4 100, B-S2+S3+S4 100, control 100
+  conditions losing more than 10% of items (to be dropped, step 4 rule): ['S1+S2+S3+S4', 'S6c+all', 'S7c+all']
+  calls: {'generate': 3656, 'check': 4207}; tokens 3,389,612 in, 350,487 out; no cost (mock)

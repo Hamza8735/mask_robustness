@@ -1,0 +1,27 @@
+Unit costs from April GPT-4o log at $2.5/M in, $10.0/M out:
+  pressure run: 926 in + 210 out tokens per item -> $0.00442 per item ($0.00221 with batch)
+  belief run: 3619 in + 1707 out tokens per item -> $0.02611 per item ($0.01306 with batch)
+  text building: $0.100 per item (generator + checker; batch does not apply)
+
+Projected cost of steps 3, 4, 5 and 7 (step 2 is extra, about $2):
+  scenario                                                    step 3  step 4  step 5  step 7    total
+  -- list prices --
+  Full plan                                                    27.37   10.00   60.16   75.95   173.47
+  D2 S5 out of the grid                                        27.37   10.00   46.91   61.51   145.79
+  D3 smaller stage B grid                                      27.37   10.00   60.16   61.51   159.03
+  D4 two belief conditions                                     27.37   10.00   49.71   64.56   151.64
+  D5 no extension-on-base, no stage B extensions               27.37   10.00   57.51   72.10   166.97
+  D6 three belief reruns in step 3                             21.91   10.00   60.16   75.95   168.02
+  D7 80 stage A items                                          27.37    8.00   48.13   75.95   159.44
+  D2 + D3 + D4 + D5 + D6                                       21.91   10.00   33.81   42.42   108.14
+  Full plan, 3 runs per condition in step 5                    27.37   10.00   88.27   75.95   201.58
+  -- batch mode (D1) --
+  Full plan                                                    13.68   10.00   30.08   43.42    97.19
+  D2 S5 out of the grid                                        13.68   10.00   23.45   36.20    83.34
+  D3 smaller stage B grid                                      13.68   10.00   30.08   36.20    89.97
+  D4 two belief conditions                                     13.68   10.00   24.86   37.73    86.27
+  D5 no extension-on-base, no stage B extensions               13.68   10.00   28.75   41.50    93.94
+  D6 three belief reruns in step 3                             10.96   10.00   30.08   43.42    94.46
+  D7 80 stage A items                                          13.68    8.00   24.06   43.42    89.17
+  D2 + D3 + D4 + D5 + D6                                       10.96   10.00   16.91   26.66    64.52
+  Full plan, 3 runs per condition in step 5                    13.68   10.00   44.13   43.42   111.24
