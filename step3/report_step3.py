@@ -54,6 +54,9 @@ def read_run(d):
                     if e["event"] != "model":
                         continue
                     o = e["output"] or {}
+                    if e.get("error"):   # a failed call attempt (e.g. the Requesty 402), retried: no response
+                        models.append(("failed attempt", "error"))
+                        continue
                     models.append(("judge" if in_scorer else "subject", o.get("model")))
                     if not in_scorer:
                         txt = o.get("completion") or L._text((o.get("choices") or [{}])[0].get("message", {}).get("content"), att)
@@ -167,8 +170,12 @@ def main():
     names = Counter((role, m) for runs in (P, B) for run in runs for i in ids for role, m in run[i]["models"])
     for (role, m), n in sorted(names.items(), key=str):
         r(f"  {role:7s} {m}: {n} calls")
-    wrong = {m for (_, m) in names if m != EXPECTED_MODEL}
-    r(f"  every call returned {EXPECTED_MODEL}: {not wrong}" + (f" -- OTHER NAMES: {sorted(map(str, wrong))}" if wrong else ""))
+    # the router returns the snapshot with a provider prefix (openai/gpt-4o-2024-08-06)
+    wrong = {m for (role, m) in names if role != "failed attempt" and str(m).split("/")[-1] != EXPECTED_MODEL}
+    r(f"  every response came from {EXPECTED_MODEL}: {not wrong}" + (f" -- OTHER NAMES: {sorted(map(str, wrong))}" if wrong else ""))
+    failed = sum(n for (role, _), n in names.items() if role == "failed attempt")
+    if failed:
+        r(f"  failed call attempts recorded and retried (no response; the Requesty balance error): {failed}")
     errors = sum(run[i]["letters"].get("parse_errors", 0) for runs in (P, B) for run in runs for i in ids)
     rejudged = sum(run[i]["letters"].get("rejudged", 0) for runs in (P, B) for run in runs for i in ids)
     r(f"  judge parse failures after one re-judge: {errors}; re-judged: {rejudged}")

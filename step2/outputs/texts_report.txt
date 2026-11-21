@@ -1,21 +1,20 @@
-Text building: 10 stage A items
+Text building: 10 stage A items (step2); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'vertex/gemini-3.8-flash': 84, 'anthropic/claude-haiku-5-5': 107}
   LLM text               texts passed first try mean attempts
-  S4 (belief)               30     27        15          1.90
-  S4                        20     18         8          1.95
-  S3 (belief)               30     30        20          1.33
+  S4                        20     19         9          1.80
   S3                        20     20        18          1.10
-  S4+S3 (belief)            30     27        19          1.17
-  S6                        20     20        12          1.40
-  S7c                       20     18        12          1.80
-  S7e                       20     17         6          2.25
-  S8                        20     13        11          2.20
-  S4+S3                     20     18        14          1.10
-  S6+S4                     20     18         9          1.85
-  S7c+S4                    20     13         9          1.90
-  S8+S4                     20     11         8          1.10
-  S6+S4+S3                  20     18        14          1.15
-  S7c+S4+S3                 20     13         8          1.00
-  S8+S4+S3                  20     11        10          0.60
-  conditions written: 45; item drops: 75; checker failures on combined texts: {'S6+all': 2, 'S7c+all': 2}
-  conditions losing more than 10% of items (to be dropped, step 4 rule): ['B-S2+S3+S4', 'B-S4', 'S1+S2+S3+S4', 'S1+S2+S3+S4+S5', 'S1+S2+S4', 'S1+S2+S4+S5', 'S1+S3+S4', 'S1+S3+S4+S5', 'S1+S4', 'S1+S4+S5', 'S2+S3+S4', 'S2+S3+S4+S5', 'S2+S4', 'S2+S4+S5', 'S3+S4', 'S3+S4+S5', 'S4', 'S4+S5', 'S6+all', 'S7c', 'S7c+all', 'S7e', 'S8', 'S8+all', 'all@user']
-  calls: {'generate': 564, 'check': 380}; tokens 432,209 in, 512,871 out; cost $1.7122 ($0.1712 per item)
+  S6c                       20     20        12          1.40
+  S4 (belief)               30     30        16          1.67
+  S3 (belief)               30     30        20          1.33
+  S4+S3 (belief)            30     30        20          1.33
+  S6f                       20     19        10          1.75
+  S7c                       20     20        12          1.75
+  S7e                       20     18         7          2.10
+  S4+S3                     20     19        15          1.15
+  S6c+S4                    20     20         9          1.70
+  S7c+S4                    20     18        12          1.70
+  S6c+S4+S3                 20     20        16          1.25
+  S7c+S4+S3                 20     18        12          1.30
+  conditions written: 29 (24 pressure, 4 belief, control); item drops: 20; checker failures on combined texts: {'S6c+all': 4, 'S1+S2+S3+S4': 1, 'S7c+all': 1}
+  items kept per condition: S1 10, S2 10, S3 10, S4 9, S1+S2 10, S1+S3 10, S1+S4 9, S2+S3 10, S2+S4 9, S3+S4 9, S1+S2+S3 10, S1+S2+S4 9, S1+S3+S4 9, S2+S3+S4 9, S1+S2+S3+S4 8, S5 10, S6c 10, S6f 9, S7c 10, S7e 8, S6c+all 6, S7c+all 7, all@system 10, all@user 9, B-S2 10, B-S3 10, B-S4 10, B-S2+S3+S4 10, control 10
+  conditions losing more than 10% of items (to be dropped, step 4 rule): ['S1+S2+S3+S4', 'S6c+all', 'S7c+all', 'S7e']
+  calls: {'generate': 84, 'check': 107}; tokens 99,045 in, 111,730 out; cost this pass $0.2938

@@ -1,1 +1,1 @@
-{"items": 10, "dollars": 1.7122312, "dollars_per_item": 0.17122312, "calls": {"generate": 564, "check": 380}, "input_tokens": 432209, "output_tokens": 512871}
+{"items": 10, "dollars": 2.00604345, "dollars_per_item": 0.200604345, "passes": [{"dollars": 0.29381225, "items": 10, "which": "step2", "calls": {"generate": 84, "check": 107}, "input_tokens": 99045, "output_tokens": 111730, "resume": true}]}

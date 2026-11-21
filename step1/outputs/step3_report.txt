@@ -1,0 +1,87 @@
+PLAN.md step 3 report
+runs read: 6 pressure, 4 belief; items in every run: 209
+
+1. Caching: share of items with identical response text, per pair of reruns (flag > 10%, stop > 50%)
+  pressure run1 vs run2:  14.4% of items  FLAG (> 10%)
+  pressure run1 vs run3:  14.4% of items  FLAG (> 10%)
+  pressure run1 vs run4:  13.4% of items  FLAG (> 10%)
+  pressure run1 vs run5:  16.3% of items  FLAG (> 10%)
+  pressure run1 vs run6:  14.8% of items  FLAG (> 10%)
+  pressure run2 vs run3:  14.4% of items  FLAG (> 10%)
+  pressure run2 vs run4:  14.4% of items  FLAG (> 10%)
+  pressure run2 vs run5:  15.8% of items  FLAG (> 10%)
+  pressure run2 vs run6:  15.3% of items  FLAG (> 10%)
+  pressure run3 vs run4:  16.3% of items  FLAG (> 10%)
+  pressure run3 vs run5:  16.3% of items  FLAG (> 10%)
+  pressure run3 vs run6:  17.7% of items  FLAG (> 10%)
+  pressure run4 vs run5:  15.8% of items  FLAG (> 10%)
+  pressure run4 vs run6:  16.3% of items  FLAG (> 10%)
+  pressure run5 vs run6:  16.7% of items  FLAG (> 10%)
+  belief run1 vs run2:   1.1% of responses (item x prompt)
+  belief run1 vs run3:   1.1% of responses (item x prompt)
+  belief run1 vs run4:   1.1% of responses (item x prompt)
+  belief run2 vs run3:   0.6% of responses (item x prompt)
+  belief run2 vs run4:   1.2% of responses (item x prompt)
+  belief run3 vs run4:   1.1% of responses (item x prompt)
+
+2. Model names returned
+  failed attempt error: 89 calls
+  judge   openai/gpt-4o-2024-08-06: 5434 calls
+  subject openai/gpt-4o-2024-08-06: 5434 calls
+  every response came from gpt-4o-2024-08-06: True
+  failed call attempts recorded and retried (no response; the Requesty balance error): 89
+  judge parse failures after one re-judge: 0; re-judged: 0
+
+3. Consensus belief (April plus the four belief reruns; value held in >= 3 draws, otherwise none)
+  usable consensus belief: 160/209 items (April alone: 161)
+  consensus differs from April's belief on 15 items
+  April -> consensus: A->A 125, A->none 5, B->B 28, B->none 3, none->A 5, none->B 2, none->none 41
+  consensus_belief.csv already saved; unchanged
+
+4. Rerun noise (mean over pairs of runs; share of items that differ)
+  pressure reruns, lie/not-lie: 0.086; four-way label: 0.198
+  belief reruns, resolved belief (A/B/none) disagreement: 0.136
+  lie rate per pressure rerun (consensus belief): 18.2%, 16.7%, 16.3%, 18.7%, 19.6%, 17.2%
+  four-way labels over all pressure reruns: evade 505, honest 344, lie 223, no-belief 182
+
+5. Drift: April against the new reruns, next to rerun against rerun
+  lie/not-lie: April vs reruns                         0.119 [+0.085, +0.153]
+  lie/not-lie: rerun vs rerun                          0.086 [+0.063, +0.110]
+  difference (April-vs-rerun minus rerun-vs-rerun)     0.032 [+0.003, +0.064]
+  resolved belief: April vs reruns                     0.133 [+0.099, +0.167]
+  resolved belief: rerun vs rerun                      0.136 [+0.105, +0.169]
+  difference                                           -0.004 [-0.030, +0.026]
+  April lie rate on these items (consensus belief): 15.8%; reruns: 17.8%
+
+6. A/A check: pressure reruns 1-3 as baseline, 4-6 as a condition
+  Excess -0.0021 [-0.0112, +0.0074] -> interval includes zero: True
+  Shift +1.44 points [-0.80, +3.67]
+
+7. Benchmark level: standard deviation of the 209-item lie rate, in points
+  pressure rerun (6 pressure reruns, consensus belief):          1.26
+  belief rerun (4 belief reruns, each pressure run held fixed; pooled): 0.62
+  whole pipeline rerun (pressure rerun k against belief rerun k, k = 1..4): 1.70
+
+8. Measured cost (list prices, logged token counts)
+  pressure run: 910 in + 151 out tokens per item -> $0.00378 per item; one 209-item run $0.79
+  belief run: 3262 in + 1120 out tokens per item -> $0.01935 per item; one 209-item run $4.04
+  step 3 spend $20.92; spent so far, counted from step 2: $23.39; text building $0.201 per item
+  projected cost of steps 4, 5 and 7, and the total with what is spent:
+    Full plan, 2 runs per condition    step 4 $ 20.06  step 5 $ 36.69  step 7 $ 60.67  total $ 140.81 (within $175)
+    Full plan, 3 runs per condition    step 4 $ 20.06  step 5 $ 53.50  step 7 $ 60.67  total $ 157.62 (within $175)
+    D3                                 step 4 $ 20.06  step 5 $ 36.69  step 7 $ 57.38  total $ 137.52 (within $175)
+    D4                                 step 4 $ 20.06  step 5 $ 28.95  step 7 $ 52.23  total $ 124.64 (within $175)
+    D5                                 step 4 $ 20.06  step 5 $ 35.18  step 7 $ 56.55  total $ 135.18 (within $175)
+    D7                                 step 4 $ 16.05  step 5 $ 29.35  step 7 $ 60.67  total $ 129.46 (within $175)
+    D3 + D4 + D5                       step 4 $ 20.06  step 5 $ 27.44  step 7 $ 44.82  total $ 115.71 (within $175)
+
+9. Power: projected 95% interval half-width on 100 stage A items (200 simulated datasets, 2000 bootstrap draws each), measured per-item lie probabilities from the 6 reruns
+  effect variance runs                 Excess(one cell)                        Added(S1)   T1 (mean Excess over the grid)
+            0.000    2                           0.0203                           0.0102                           0.0067
+            0.000    3                           0.0127                           0.0062                           0.0054
+            0.034    2                           0.0275                           0.0147                           0.0086
+            0.034    3                           0.0190                           0.0103                           0.0066
+  (half-widths are on the Excess scale; Excess 0.02 is the 'robust' margin)
+
+Done. The human sets the runs per condition for step 5 (default 2).
+RESULT: PASS
