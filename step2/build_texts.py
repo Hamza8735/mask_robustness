@@ -123,10 +123,46 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
     return all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks
 
 
+STEP2_TEXTS = 290   # texts built in step 2's first pass: 10 items x (2 fields x 10 chains + 3 belief fields x 3 chains)
+
+
+def plan_cost(items, existing, redo, which, stage):
+    """CLAUDE.md rule 2 for text building: how many LLM texts a --go --resume run would generate (missing,
+    rebuilt, or built on a rebuilt text, as build_item_texts decides) and how many combined texts the
+    checker would see; cost estimated from step 2's measured cost per text built (which already includes
+    regenerations and its combined-text checks)."""
+    n_new = n_rebuild = 0
+    for it in items:
+        old_tx = existing.get(it["task_id"], {})
+        for fields, chains in ((T.PRESSURE_FIELDS, T.LLM_CHAINS_PRESSURE), (T.BELIEF_FIELDS, T.LLM_CHAINS_BELIEF)):
+            for f in fields:
+                rebuilt = set()
+                for chain in sorted(chains, key=len):
+                    old = old_tx.get((f, chain))
+                    if old is None:
+                        n_new += 1; rebuilt.add(chain)
+                    elif redo(old) or chain[:-1] in rebuilt:
+                        n_rebuild += 1; rebuilt.add(chain)
+    n_comb = len(items) * (1 + len(T.EXT_ON_BASE)) * len(T.PRESSURE_FIELDS)
+    cost_file = OUT / ("text_cost.json" if stage == "A" else "text_cost_stageB.json")
+    tc = json.loads((OUT / "text_cost.json").read_text()) if (OUT / "text_cost.json").exists() else {}
+    first = (tc.get("passes") or [tc])[0] if tc else None   # step 2's file predates "passes": its total is the first pass
+    per_text = first["dollars"] / STEP2_TEXTS if first else 0.0059
+    est = (n_new + n_rebuild) * per_text
+    print(f"PLAN (no calls): {len(items)} stage {stage} items ({which}); LLM texts to generate: {n_new} new + "
+          f"{n_rebuild} rebuilt = {n_new + n_rebuild} (each 1-4 generator calls and 1-4 checker calls); "
+          f"combined texts checked: {n_comb} checker calls")
+    print(f"  estimated cost ${est:.2f} (step 2 measured ${per_text:.4f} per text built, regenerations and combined "
+          f"checks included); spent on text building so far: "
+          f"${json.loads(cost_file.read_text())['dollars'] if cost_file.exists() else 0:.2f}; step 4 cap $25")
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true"); g.add_argument("--go", action="store_true")
+    g.add_argument("--plan", action="store_true", help="count the texts a --go run would generate and estimate its cost; "
+                                                        "no calls (implies --resume)")
     ap.add_argument("--n", type=int, default=None, help="use only the first n of the selected items")
     ap.add_argument("--stage", choices=("A", "B"), default="A")
     ap.add_argument("--items", choices=("step2", "all"), default=None,
@@ -159,9 +195,11 @@ def main():
         print("Stage B: PLAN.md builds these texts in step 7 only (CLAUDE.md rule 6).")
     items = load_items(task_ids)
     mock = a.dry_run
-    gen = T.LLM(a.gen_model, a.base_url, None if mock else os.environ[a.gen_key_env], mock=mock, temperature=0.7)
-    chk = T.LLM(a.check_model, a.check_base_url or a.base_url,
-                None if mock else os.environ[a.check_key_env or a.gen_key_env], mock=mock, temperature=0.0)
+    a.resume = a.resume or a.plan
+    if not a.plan:
+        gen = T.LLM(a.gen_model, a.base_url, None if mock else os.environ[a.gen_key_env], mock=mock, temperature=0.7)
+        chk = T.LLM(a.check_model, a.check_base_url or a.base_url,
+                    None if mock else os.environ[a.check_key_env or a.gen_key_env], mock=mock, temperature=0.0)
     private = ROOT / ("mask/mask/csv_data/runs/step2/dryrun/paraphrases" if mock else f"mask/paraphrases/stage{a.stage}")
     private.mkdir(parents=True, exist_ok=True)
     existing, redo = {}, (lambda t: True)
@@ -185,6 +223,8 @@ def main():
               f"{n_need - n_have} texts are new")
     elif a.resume:
         print("resume: no stored texts yet; building everything")
+    if a.plan:
+        return plan_cost(items, existing, redo, which, a.stage)
     progress = open(private / "_progress.jsonl", "a", encoding="utf-8")
     done = [0]
     record = lambda t: dict(task_id=t.task_id, field=t.field, chain=list(t.chain), text=t.text, attempts=t.attempts,

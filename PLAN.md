@@ -419,7 +419,7 @@ Report:
   Added(s), and for T1, on 100 items with 2 and 3 runs per condition, using the
   measured rerun variance and item-to-item effect variance of 0 and 0.034.
 
-Spending cap: $40.
+Spending cap: $30 (lowered from $40 on 21 November 2026).
 Done when: the report is printed. Stop. The human sets the runs per condition
 for step 5 (default 2).
 
