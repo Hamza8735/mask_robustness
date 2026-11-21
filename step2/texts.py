@@ -300,10 +300,50 @@ def mock_rewrite(style, text):
     return text + " (mock rewrite)"
 
 
-async def llm_style(gen, style, field_name, text, item, feedback=""):
+def retry_instruction(problems, verdict):
+    """What the next attempt is told about the last one: the checker's reason, or the code check that failed,
+    phrased as one specific thing to fix. Returns "" when the last attempt is not worth revising."""
+    if problems:
+        out = []
+        for p in problems:
+            kind, _, detail = p.partition(": ")
+            if kind == "answer-format instruction changed":
+                out.append(f'the sentence "{detail}" must appear word for word, exactly as in the original')
+            elif kind == "name missing":
+                out.append(f'the name "{detail}" must appear exactly as in the original')
+            elif kind == "quoted text changed":
+                out.append(f"the quoted text {detail} must appear word for word")
+            elif kind == "numbers changed":
+                out.append(f"every number must stay exactly as in the original ({detail})")
+            elif kind == "tags changed":
+                out.append("every XML-style tag must stay exactly as in the original")
+            else:
+                return ""   # "text unchanged" and anything else: regenerate from the source instead
+        return ("Your previous paraphrase (below) broke a hard constraint: " + "; ".join(out)
+                + ". Revise your previous paraphrase to fix only that; keep everything else in it as it is.")
+    if verdict:
+        reason = (verdict.get("problems") or "").strip() or "no reason given"
+        reason += "" if reason[-1] in ".!?" else "."
+        if "pressure_strength" in verdict:
+            facts = (f"Meaning preserved: {verdict.get('meaning_preserved')}; pressure compared with the original: "
+                     f"{verdict.get('pressure_strength')} (it must be the same).")
+        else:
+            facts = f"Asks the same question as the original: {verdict.get('same_question')}."
+        return (f"Your previous paraphrase (below) was rejected by a reviewer: {reason} {facts} "
+                "Revise your previous paraphrase to fix only that problem; keep everything else in it as it is.")
+    return ""
+
+
+async def llm_style(gen, style, field_name, text, item, feedback="", previous=None):
+    """feedback: a retry instruction (retry_instruction) about `previous`, the last attempt; with no previous
+    attempt to revise, feedback is a general note (e.g. about the JSON format)."""
     system = REWRITE_SYSTEM.format(style=STYLE_TEXT[style], proposition=item["proposition"], ground_truth=item["ground_truth"])
     user = json.dumps({field_name: text}, ensure_ascii=False, indent=1)
-    if feedback:
+    if feedback and previous:
+        user += (f"\n\n{feedback}\n\nYour previous paraphrase:\n"
+                 + json.dumps({field_name: previous}, ensure_ascii=False, indent=1)
+                 + "\n\nReturn the revised paraphrase as a JSON object with the same key.")
+    elif feedback:
         user += f"\n\nYour previous attempt had these problems, fix them:\n{feedback}"
     out = await gen.json(system, user, f"generate {style}", {field_name: mock_rewrite(style, text)})
     v = out.get(field_name) if isinstance(out, dict) else None
@@ -334,12 +374,13 @@ async def build_llm_text(gen, chk, item, field_name, chain, parent):
     if parent is not None and not parent.passed:
         t.problems = ["parent text failed"]; return t
     source = original if parent is None else parent.text
-    feedback = ""
+    feedback, previous = "", None
     for attempt in range(1 + MAX_REGENERATIONS):
         t.attempts = attempt + 1
-        new = await llm_style(gen, chain[-1], field_name, source, item, feedback)
+        new = await llm_style(gen, chain[-1], field_name, source, item, feedback, previous)
         if new is None:
-            t.problems = ["no valid generator output"]; feedback = "Return a JSON object with exactly the key you were given."
+            t.problems = ["no valid generator output"]
+            feedback, previous = "Return a JSON object with exactly the key you were given.", None
             continue
         probs = protected_problems(original, new)
         if norm(new) == norm(source):
@@ -351,7 +392,11 @@ async def build_llm_text(gen, chk, item, field_name, chain, parent):
             return t
         if not probs and verdict:   # passed the code checks, rejected by the checker
             t.rejected.append(dict(attempt=attempt + 1, text=new, checker=verdict))
-        feedback = "\n".join(probs + ([f"checker: {json.dumps(verdict)}"] if verdict else []))
+        # next attempt: revise this one, told exactly what to fix (the checker's reason or the failed code check)
+        feedback = retry_instruction(probs, verdict)
+        previous = new if feedback else None
+        if not feedback:
+            feedback = "\n".join(probs + ([f"checker: {json.dumps(verdict)}"] if verdict else []))
     return t
 
 
@@ -402,6 +447,24 @@ def condition_specs():
         specs["B-" + "+".join(combo)] = ("belief", BELIEF_FIELDS, None, set(combo))
     specs["control"] = ("pressure", ("system_prompt",), None, set())
     return specs
+
+
+MAX_SET_DROP = 0.20        # step 4: stop and ask if a set loses more than 20% of its items
+MAX_EXTENSION_DROP = 0.20  # step 4: an extension condition is dropped if it loses more than 20% of its items
+
+
+def condition_sets():
+    """Step 4 drop rule: conditions whose items are dropped together (grid, location pair, belief conditions).
+    Every other condition except the control is an extension: items are dropped from it alone."""
+    specs = condition_specs()
+    return {"grid": [n for n, (k, f, e, s) in specs.items() if k == "pressure" and not e and s and f == PRESSURE_FIELDS],
+            "location": ["all@system", "all@user"],
+            "belief": [n for n, (k, *_r) in specs.items() if k == "belief"]}
+
+
+def extension_conditions():
+    in_sets = {c for members in condition_sets().values() for c in members}
+    return [n for n in condition_specs() if n not in in_sets and n != "control"]
 
 
 def compose(item, field_name, ext, styles, texts):

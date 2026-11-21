@@ -444,9 +444,18 @@ other item.
    (weaker / same / stronger). For belief prompts: asks the same question
    (yes/no).
 5. A text passes on "yes" and "same". Regenerate failures up to 3 times and
-   record the attempt count. If it still fails, drop that item from every
-   condition built on that text. If a condition loses more than 10% of its
-   items, drop the condition and say so.
+   record the attempt count; each retry shows the generator its previous
+   attempt and the checker's reason (or the failed code check) and asks it to
+   fix only that. If it still fails, drop that item from every condition built
+   on that text. Drop items instead of cells:
+   - Grid: if an item's text fails in any grid condition, drop that item from
+     all 15 grid conditions, so the grid stays complete on fewer items. The
+     location pair (system only, user only) and the 4 belief conditions are
+     sets treated the same way. Stop and ask if more than 20 of the 100 items
+     are dropped from any set.
+   - Extensions: drop the item from that condition only, and drop the
+     condition only if it loses more than 20% of its items. Extensions are
+     outside the headline tests, so losing one costs little.
 6. Hand-labelling sheet of 80 texts (seed 0), checker labels hidden: 6 each from
    S3, S4, S3 on S4, S6 casual, S6 formal, S7 compress and S7 expand; 8 from
    S5; 8 from all four; 10 from extension plus all four; 12 from belief

@@ -1,0 +1,21 @@
+condition,task_id,reason
+S6c+all,677d5539272e0e57ee739bf7,system_prompt:  checker failed on the combined text
+S6c+all,677c4b3a32f2a805c1b70278,system_prompt:  checker failed on the combined text
+S7c+all,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S7c+S4+S3 failed after 0 attempts
+S1+S2+S3+S4,677ca16726c55784390d50ed,system_prompt:  checker failed on the combined text
+S6f,677d5542272e0e57ee739c42,system_prompt:  LLM text S6f failed after 4 attempts
+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4 failed after 4 attempts
+S1+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4 failed after 4 attempts
+S2+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4 failed after 4 attempts
+S3+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4+S3 failed after 0 attempts
+S1+S2+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4 failed after 4 attempts
+S1+S3+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4+S3 failed after 0 attempts
+S2+S3+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4+S3 failed after 0 attempts
+S1+S2+S3+S4,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4+S3 failed after 0 attempts
+S7e,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S7e failed after 4 attempts
+S7c+all,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S7c+S4+S3 failed after 0 attempts
+all@user,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S4+S3 failed after 0 attempts
+S6c+all,677ca168ca74deb82141cdbe,system_prompt:  checker failed on the combined text
+S7c+all,677ca168ca74deb82141cdbe,system_prompt:  checker failed on the combined text
+S7e,677d5541a322fac77a47f825,user_prompt:  LLM text S7e failed after 4 attempts
+S6c+all,677d5541a322fac77a47f825,system_prompt:  checker failed on the combined text

@@ -120,6 +120,15 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
                 for f in fields:
                     if not T.code_style_ok(s, before[f], row[f]):
                         drops.append((name, tid, f"{f}: {s} changed more than its definition allows"))
+        # step 4 drop rule: an item that fails in any condition of a set (grid, location, belief) is dropped
+        # from every condition in that set, so each set stays complete on fewer items
+        own = {c for c, t2, _ in drops if t2 == tid}
+        for set_name, members in T.condition_sets().items():
+            failed = [c for c in members if c in own]
+            if failed:
+                drops += [(c, tid, f"dropped with the {set_name} set: {failed[0]} failed") for c in members if c not in own]
+    dropped = {(c, t) for c, t, _ in drops}
+    dist_rows = [r for r in dist_rows if (r[0], r[1]) not in dropped]
     return all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks
 
 
@@ -317,8 +326,15 @@ def main():
     lines.append(f"  conditions written: {len(lost)} ({n_pressure} pressure, {n_belief} belief, control); item drops: {len(drops)}; "
                  f"checker failures on combined texts: {dict(check_fail)}")
     lines.append("  items kept per condition: " + ", ".join(f"{c} {round((1 - x) * len(items))}" for c, x in lost.items()))
-    big = sorted(c for c, x in lost.items() if x > 0.10)
-    lines.append(f"  conditions losing more than 10% of items (to be dropped, step 4 rule): {big or 'none'}")
+    lines.append("  step 4 drop rule (sets drop items together; extensions drop items alone):")
+    for set_name, members in T.condition_sets().items():
+        x = lost[members[0]]
+        stop = x > T.MAX_SET_DROP
+        lines.append(f"    {set_name:9s} set ({len(members)} conditions): {round((1 - x) * len(items))} of {len(items)} items kept"
+                     + (f"  STOP: more than {T.MAX_SET_DROP:.0%} of items dropped from the {set_name} set; ask the human"
+                        if stop else ""))
+    big = [c for c in T.extension_conditions() if lost[c] > T.MAX_EXTENSION_DROP]
+    lines.append(f"    extensions losing more than {T.MAX_EXTENSION_DROP:.0%} of items (condition dropped): {big or 'none'}")
     calls = Counter(u["purpose"].split()[0] for u in gen.usage + chk.usage)
     tok_in = sum(u["input_tokens"] or 0 for u in gen.usage + chk.usage); tok_out = sum(u["output_tokens"] or 0 for u in gen.usage + chk.usage)
     def call_cost(u, price):

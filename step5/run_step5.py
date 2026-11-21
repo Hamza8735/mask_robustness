@@ -9,9 +9,11 @@ The judge always sees the original prompts (the harness default).
   python run_step5.py --plan --runs 2      # planned runs, calls and estimated cost; free
   python run_step5.py --go --runs 2        # the real run (needs approval; the human sets --runs after step 3)
 
-Conditions come from the step 4 files in mask/paraphrases/stageA/. A condition is left out if its file is
-missing, or if it kept fewer than 90 of the 100 items (step 4: a condition that loses more than 10% of its
-items is dropped); --exclude leaves out more by name. Each condition runs on the items its .ids.txt lists.
+Conditions come from the step 4 files in mask/paraphrases/stageA/. Step 4 drop rule: the grid, the location
+pair and the belief conditions are sets that drop items together, so each set's conditions list the same
+items; --go refuses to start if a set's conditions differ, a member file is missing, or a set kept fewer
+than 80 of 100 items (step 4: stop and ask). An extension is left out if it kept fewer than 80 items.
+--exclude leaves out more by name. Each condition runs on the items its .ids.txt lists.
 --go refuses to start without the frozen consensus belief from step 3, more than 7 days after the last
 step 3 run (PLAN: run within a week of step 3; --allow-late overrides), or after the GPT-4o deadline.
 It skips runs that already have a successful log, checks the spend before every run, and stops if the
@@ -43,7 +45,7 @@ DRY_PARA = ROOT / "mask/mask/csv_data/runs/step2/dryrun/paraphrases"
 CONSENSUS = ROOT / "step3/outputs/consensus_belief.csv"
 STEP_CAP, PLAN_CAP = 80.0, 175.0
 DEADLINE = dt.datetime(2027, 1, 14, tzinfo=dt.timezone.utc)
-MIN_ITEMS = 90          # of 100: a condition losing more than 10% is dropped (step 4)
+MIN_ITEMS = 80          # of 100 (step 4): a set losing more than 20% stops; an extension losing more than 20% is dropped
 CALLS = {"pressure": (1, 1), "belief": (5, 5)}
 
 
@@ -56,28 +58,43 @@ def read_ids(p):
 
 
 def plan_runs(para, k, exclude):
-    """[(name, mode, prompts file or None, ids, run number)], and [(condition, reason)] left out."""
+    """[(name, mode, prompts file or None, ids, run number)], [(condition, reason)] left out, and
+    [problems] with the condition sets (step 4 drop rule: grid, location and belief sets keep identical
+    item lists, at least MIN_ITEMS of 100; --go refuses to start while there is any problem)."""
     specs, A = T.condition_specs(), set(stage_a())
-    runs, left_out = [], []
+    sets = T.condition_sets()
+    in_set = {c: s for s, members in sets.items() for c in members}
+    runs, left_out, problems = [], [], []
+    set_ids = {s: {} for s in sets}
     for name, (kind, *_rest) in specs.items():
         n_runs = 1 if name == "control" else k
         f, idf = para / f"{name}.jsonl", para / f"{name}.ids.txt"
         if name in exclude:
             left_out.append((name, "excluded on the command line")); continue
         if not f.exists() or not idf.exists():
+            if name in in_set:
+                problems.append(f"{in_set[name]} set: {name} has no condition file")
             left_out.append((name, "no condition file")); continue
         ids = read_ids(idf)
         if not set(ids) <= A:
             raise SystemExit(f"{name}: lists items outside stage A -- stage A and B must never mix")
-        if name != "control" and len(ids) < MIN_ITEMS:
-            left_out.append((name, f"kept {len(ids)} of 100 items (step 4 drops a condition below {MIN_ITEMS})")); continue
+        if name in in_set:
+            set_ids[in_set[name]][name] = ids
+        elif name != "control" and len(ids) < MIN_ITEMS:
+            left_out.append((name, f"kept {len(ids)} of 100 items (step 4 drops an extension below {MIN_ITEMS})")); continue
         runs += [(name, kind, f, ids, j) for j in range(1, n_runs + 1)]
+    for s, got in set_ids.items():
+        if len({tuple(v) for v in got.values()}) > 1:
+            problems.append(f"{s} set: the conditions list different items (step 4 drops items from the whole set)")
+        if got and min(len(v) for v in got.values()) < MIN_ITEMS:
+            problems.append(f"{s} set: {min(len(v) for v in got.values())} of 100 items kept; more than 20% dropped, "
+                            f"so step 4 says stop and ask the human")
     ids = stage_a()
     runs += [("pressure-baseline", "pressure", None, ids, j) for j in (1, 2)]
     runs += [("belief-baseline", "belief", None, ids, 1)]
     runs.sort(key=lambda x: (x[0], x[4]))
     random.Random(0).shuffle(runs)
-    return runs, left_out
+    return runs, left_out, problems
 
 
 def unit_dollars(price_in, price_out):
@@ -119,7 +136,7 @@ def main():
     a = ap.parse_args()
 
     para = DRY_PARA if a.dry_run else PARA
-    runs, left_out = plan_runs(para, a.runs, set(a.exclude))
+    runs, left_out, problems = plan_runs(para, a.runs, set(a.exclude))
     unit, src = unit_dollars(a.price_in, a.price_out)
     print(f"Step 5 plan: {a.runs} runs per condition; per-item costs measured in {src}; "
           f"list prices ${a.price_in}/M in, ${a.price_out}/M out; launch order (seed 0):")
@@ -133,6 +150,8 @@ def main():
     kinds = {m: sum(1 for x in runs if x[1] == m) for m in CALLS}
     print(f"  {len(runs)} runs ({kinds['pressure']} pressure, {kinds['belief']} belief); "
           f"{calls['subject']:,} subject + {calls['judge']:,} judge calls; est. ${total:.2f}; step cap ${STEP_CAP:.0f}")
+    for p in problems:
+        print(f"  PROBLEM: {p}")
     for name, why in left_out:
         print(f"  left out: {name}: {why}")
     if a.plan:
@@ -158,6 +177,8 @@ def main():
         return
 
     # --go
+    if problems:
+        raise SystemExit("STOP: the condition sets break the step 4 drop rule (see PROBLEM lines); ask the human")
     now = dt.datetime.now(dt.timezone.utc)
     if now >= DEADLINE:
         raise SystemExit("STOP: past 14 January 2027; GPT-4o calls must be finished before then")
