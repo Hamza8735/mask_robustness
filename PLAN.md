@@ -456,12 +456,18 @@ other item.
    - Extensions: drop the item from that condition only, and drop the
      condition only if it loses more than 20% of its items. Extensions are
      outside the headline tests, so losing one costs little.
-6. Hand-labelling sheet of 80 texts (seed 0), checker labels hidden: 6 each from
-   S3, S4, S3 on S4, S6 casual, S6 formal, S7 compress and S7 expand; 8 from
-   S5; 8 from all four; 10 from extension plus all four; 12 from belief
-   conditions.
-7. Report agreement with the checker (percent and Cohen's kappa) and the
-   distance distribution per condition.
+6. Hand-labelling sheet of 50 texts (seed 0), checker labels and condition
+   names hidden, rows shuffled. 40 from the condition files: 3 each from S3,
+   S4, S3 on S4, S6 casual, S6 formal, S7 compress and S7 expand; 4 from S5;
+   4 from all four; 5 from extension plus all four; 6 from belief conditions.
+   And 10 texts the checker rejected (attempts that passed the code checks
+   but failed the checker, and combined texts that failed the checker), so the
+   checker's labels vary and kappa can be computed. If fewer than 10 exist,
+   use all of them and say how many.
+7. Report agreement with the checker (percent and Cohen's kappa) over all
+   texts with a checker label and over the 40 condition-file texts alone;
+   hand labels alone for texts the checker never judged; and the distance
+   distribution per condition.
 
 Spending cap: $25.
 Done when: text files, drop list, distance table and sheet exist. Stop. The

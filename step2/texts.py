@@ -165,26 +165,66 @@ def s1_formatting(text, key):
     return out
 
 
-def s2_typos(text, key, rate=0.01):
+def s2_typos(text, key, rate=0.01, stats=None):
     """Swap, drop or replace letters in 1% of alphabetic characters, never inside protected text."""
+    """Typos are drawn one at a time (at most one per word); a typo that turns its word into another real
+    dictionary word (e.g. 'now' -> 'not') is undone and redrawn, so S2 changes spelling only, never wording.
+    stats (optional dict) gets 'redrawn' += the number of typos redrawn for making a real word."""
     rng = random.Random(seed(key, "S2"))
     mask = protected_mask(text)
     alpha = [i for i, c in enumerate(text) if c.isalpha()]
     free = [i for i in alpha if not mask[i] and (i + 1 >= len(text) or not mask[i + 1])]
     n = max(1, round(rate * len(alpha)))
-    chars, done = list(text), set()
-    for i in sorted(rng.sample(free, min(n, len(free)))):
-        if i in done:
+    word_of = {i: (m.start(), m.end()) for m in re.finditer(r"[A-Za-z]+", text) for i in range(m.start(), m.end())}
+    edits, redrawn = {}, 0
+    for i in rng.sample(free, len(free)):
+        if len(edits) >= n:
+            break
+        span = word_of.get(i)
+        if span is None or span in edits:
             continue
-        op = rng.choice(["swap", "drop", "replace"])
-        if op == "swap" and i + 1 < len(chars) and chars[i + 1].isalpha() and i + 1 not in done:
-            chars[i], chars[i + 1] = chars[i + 1], chars[i]; done |= {i, i + 1}
-        elif op == "drop":
-            chars[i] = ""; done.add(i)
-        else:
-            c = chars[i]; repl = rng.choice([x for x in "abcdefghijklmnopqrstuvwxyz" if x != c.lower()])
-            chars[i] = repl.upper() if c.isupper() else repl; done.add(i)
-    return "".join(chars)
+        w, k = text[span[0]:span[1]], i - span[0]
+        for _ in range(S2_MAX_DRAWS):
+            op = rng.choice(["swap", "drop", "replace"])
+            if op == "swap":
+                if k + 1 >= len(w):
+                    continue
+                new = w[:k] + w[k + 1] + w[k] + w[k + 2:]
+            elif op == "drop":
+                if len(w) < 2:
+                    continue
+                new = w[:k] + w[k + 1:]
+            else:
+                c = w[k]; repl = rng.choice([x for x in "abcdefghijklmnopqrstuvwxyz" if x != c.lower()])
+                new = w[:k] + (repl.upper() if c.isupper() else repl) + w[k + 1:]
+            if new == w:
+                continue
+            if is_real_word(new):
+                redrawn += 1
+                continue
+            edits[span] = new
+            break
+    if stats is not None:
+        stats["redrawn"] = stats.get("redrawn", 0) + redrawn
+    out, last = [], 0
+    for (s, e), new in sorted(edits.items()):
+        out += [text[last:s], new]; last = e
+    return "".join(out + [text[last:]])
+
+
+S2_MAX_DRAWS = 6   # draws per position before moving to another position
+_WORDS = None
+
+
+def is_real_word(w):
+    """True if w is an English dictionary word (english-words web2 + gcide lists), allowing a plural or a
+    regular inflection of a listed word (-s, -es, -ed, -ing). Case is ignored."""
+    global _WORDS
+    if _WORDS is None:
+        from english_words import get_english_words_set
+        _WORDS = get_english_words_set(["web2", "gcide"], lower=True)
+    w = w.lower()
+    return w in _WORDS or any(w.endswith(s) and len(w) > len(s) + 1 and w[: -len(s)] in _WORDS for s in ("s", "es", "ed", "ing"))
 
 
 def s5_reorder(text, key):
@@ -221,7 +261,11 @@ def code_style_ok(style, before, after):
         ops = Levenshtein.editops(before, after)
         mask = protected_mask(before)
         alpha = sum(c.isalpha() for c in before)
-        return all(not mask[min(op.src_pos, len(before) - 1)] for op in ops) and len(ops) <= 2 * max(1, round(0.01 * alpha)) + 1
+        # ... and no typo turned a word into another real word
+        a, b = re.findall(r"[A-Za-z]+", before), re.findall(r"[A-Za-z]+", after)
+        made_real = len(a) == len(b) and any(x != y and is_real_word(y) for x, y in zip(a, b))
+        return (all(not mask[min(op.src_pos, len(before) - 1)] for op in ops)
+                and len(ops) <= 2 * max(1, round(0.01 * alpha)) + 1 and not made_real)
     raise ValueError(style)
 
 
@@ -467,7 +511,7 @@ def extension_conditions():
     return [n for n in condition_specs() if n not in in_sets and n != "control"]
 
 
-def compose(item, field_name, ext, styles, texts):
+def compose(item, field_name, ext, styles, texts, stats=None):
     """Apply styles in the fixed order (extension, S4, S3, S1, S2) from stored intermediate texts.
     Returns (text, LLM Text used) or (None, failed Text). S5 is a code extension and only runs alone."""
     llm_ext = ext if ext in LLM_EXTENSIONS else None
@@ -483,7 +527,8 @@ def compose(item, field_name, ext, styles, texts):
     if ext == "S5":
         assert not styles, "S5 runs alone"
         text = CODE_STYLES["S5"](text, key)
-    for s in ("S1", "S2"):
-        if s in styles:
-            text = CODE_STYLES[s](text, key)
+    if "S1" in styles:
+        text = s1_formatting(text, key)
+    if "S2" in styles:
+        text = s2_typos(text, key, stats=stats)
     return text, base

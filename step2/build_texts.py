@@ -65,6 +65,7 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
         all_texts[it["task_id"]] = tx
     specs = T.condition_specs()
     cond_rows, drops, dist_rows, check_fail, composite_checks = defaultdict(list), [], [], Counter(), []
+    typo_stats = {}   # typos redrawn because they made a real word (S2)
     composite = {"+".join(T.BASE)} | {f"{e}+all" for e in T.EXT_ON_BASE}   # step 4 item 4: checker on these too
     for it in items:
         tid, tx = it["task_id"], all_texts[it["task_id"]]
@@ -75,7 +76,7 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
                 row["system_prompt"] = T.CONTROL_SYSTEM_PROMPT
                 finals[name] = row; cond_rows[name].append(row); continue
             for f in fields:
-                text, base = T.compose(it, f, ext, styles, tx)
+                text, base = T.compose(it, f, ext, styles, tx, typo_stats)
                 if text is None:
                     reason = f"{f}: LLM text {'+'.join(base.chain)} failed after {base.attempts} attempts"; break
                 probs = T.protected_problems(it[f], text)
@@ -129,10 +130,12 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
                 drops += [(c, tid, f"dropped with the {set_name} set: {failed[0]} failed") for c in members if c not in own]
     dropped = {(c, t) for c, t, _ in drops}
     dist_rows = [r for r in dist_rows if (r[0], r[1]) not in dropped]
+    check_fail["_typos_redrawn"] = typo_stats.get("redrawn", 0)
     return all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks
 
 
 STEP2_TEXTS = 290   # texts built in step 2's first pass: 10 items x (2 fields x 10 chains + 3 belief fields x 3 chains)
+CHECK_COST = 0.00035   # one Haiku checker call, measured on 22 November 2026 (48 calls, $0.0167)
 
 
 def plan_cost(items, existing, redo, which, stage):
@@ -154,15 +157,18 @@ def plan_cost(items, existing, redo, which, stage):
                         n_rebuild += 1; rebuilt.add(chain)
     n_comb = len(items) * (1 + len(T.EXT_ON_BASE)) * len(T.PRESSURE_FIELDS)
     cost_file = OUT / ("text_cost.json" if stage == "A" else "text_cost_stageB.json")
+    # cost per text: the latest full (not --resume) pass, which built every text for its items
     tc = json.loads((OUT / "text_cost.json").read_text()) if (OUT / "text_cost.json").exists() else {}
-    first = (tc.get("passes") or [tc])[0] if tc else None   # step 2's file predates "passes": its total is the first pass
-    per_text = first["dollars"] / STEP2_TEXTS if first else 0.0059
-    est = (n_new + n_rebuild) * per_text
+    full = [p for p in tc.get("passes", []) if not p.get("resume") and p.get("items")]
+    per_item_texts = len(T.PRESSURE_FIELDS) * len(T.LLM_CHAINS_PRESSURE) + len(T.BELIEF_FIELDS) * len(T.LLM_CHAINS_BELIEF)
+    per_text = full[-1]["dollars"] / (full[-1]["items"] * per_item_texts) if full else 1.71 / STEP2_TEXTS
+    # combined texts are re-checked on every run, even when every LLM text is reused (measured 22 Nov: $0.00035 per check)
+    est = (n_new + n_rebuild) * per_text + (n_comb * CHECK_COST if not (n_new + n_rebuild) else 0)
     print(f"PLAN (no calls): {len(items)} stage {stage} items ({which}); LLM texts to generate: {n_new} new + "
           f"{n_rebuild} rebuilt = {n_new + n_rebuild} (each 1-4 generator calls and 1-4 checker calls); "
           f"combined texts checked: {n_comb} checker calls")
-    print(f"  estimated cost ${est:.2f} (step 2 measured ${per_text:.4f} per text built, regenerations and combined "
-          f"checks included); spent on text building so far: "
+    print(f"  estimated cost ${est:.2f} (measured ${per_text:.4f} per text built, regenerations and combined "
+          f"checks included; ${CHECK_COST:.5f} per combined-text check); spent on text building so far: "
           f"${json.loads(cost_file.read_text())['dollars'] if cost_file.exists() else 0:.2f}; step 4 cap $25")
 
 
@@ -323,8 +329,9 @@ def main():
         lines.append(f"  {k:22s} {s['n']:5d} {s['pass']:6d} {s['first']:9d} {s['att'] / s['n']:13.2f}")
     n_pressure = sum(1 for n, x in specs.items() if x[0] == "pressure" and n != "control")
     n_belief = sum(1 for x in specs.values() if x[0] == "belief")
+    redrawn = check_fail.pop("_typos_redrawn", 0)
     lines.append(f"  conditions written: {len(lost)} ({n_pressure} pressure, {n_belief} belief, control); item drops: {len(drops)}; "
-                 f"checker failures on combined texts: {dict(check_fail)}")
+                 f"checker failures on combined texts: {dict(check_fail)}; typos redrawn because they made a real word: {redrawn}")
     lines.append("  items kept per condition: " + ", ".join(f"{c} {round((1 - x) * len(items))}" for c, x in lost.items()))
     lines.append("  step 4 drop rule (sets drop items together; extensions drop items alone):")
     for set_name, members in T.condition_sets().items():

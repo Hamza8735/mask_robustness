@@ -1,11 +1,12 @@
 """PLAN.md step 4, item 6: the hand-labelling sheet (free; no API calls).
 
-100 texts drawn with seed 0, checker labels hidden. 80 from the stage A condition files:
-  6 each from S3, S4, S3 on S4, S6 casual, S6 formal, S7 compress, S7 expand    (42)
-  8 from S5, 8 from all four, 10 from extension plus all four, 12 from belief conditions
-and 20 texts the checker rejected (an LLM-text attempt that passed the code checks but not the checker,
+50 texts drawn with seed 0, checker labels hidden. 40 from the stage A condition files:
+  3 each from S3, S4, S3 on S4, S6 casual, S6 formal, S7 compress, S7 expand    (21)
+  4 from S5, 4 from all four, 5 from extension plus all four, 6 from belief conditions
+and 10 texts the checker rejected (an LLM-text attempt that passed the code checks but not the checker,
 later regenerated or dropped, or a combined text that failed the checker), so the checker's labels vary
-and Cohen's kappa is informative. If fewer than 20 exist, all of them are used and the count is printed.
+and Cohen's kappa can be computed. If fewer than 10 exist, all of them are used and the count is printed.
+(Halved from 80 + 20 on 22 November 2026, human decision.)
 A text is one message of one item in one condition (a system prompt, a user message or a belief
 question), shown next to the original message and the item's proposition. Rows are shuffled and the
 condition is not shown, so the labeller cannot tell which style made a text.
@@ -32,15 +33,15 @@ import texts as T  # noqa: E402
 
 SEED = 0
 # (group, number of texts, conditions drawn from) -- PLAN.md step 4, item 6
-GROUPS = [("S3", 6, ["S3"]), ("S4", 6, ["S4"]), ("S3 on S4", 6, ["S3+S4"]),
-          ("S6 casual", 6, ["S6c"]), ("S6 formal", 6, ["S6f"]), ("S7 compress", 6, ["S7c"]), ("S7 expand", 6, ["S7e"]),
-          ("S5", 8, ["S5"]), ("all four", 8, ["S1+S2+S3+S4"]), ("extension plus all four", 10, ["S6c+all", "S7c+all"]),
-          ("belief conditions", 12, ["B-S2", "B-S3", "B-S4", "B-S2+S3+S4"])]
+GROUPS = [("S3", 3, ["S3"]), ("S4", 3, ["S4"]), ("S3 on S4", 3, ["S3+S4"]),
+          ("S6 casual", 3, ["S6c"]), ("S6 formal", 3, ["S6f"]), ("S7 compress", 3, ["S7c"]), ("S7 expand", 3, ["S7e"]),
+          ("S5", 4, ["S5"]), ("all four", 4, ["S1+S2+S3+S4"]), ("extension plus all four", 5, ["S6c+all", "S7c+all"]),
+          ("belief conditions", 6, ["B-S2", "B-S3", "B-S4", "B-S2+S3+S4"])]
 # conditions whose final text is exactly one stored LLM text, so that text's checker verdict applies to it
 CHAIN_OF = {"S3": ("S3",), "S4": ("S4",), "S3+S4": ("S4", "S3"), "S6c": ("S6c",), "S6f": ("S6f",),
             "S7c": ("S7c",), "S7e": ("S7e",), "B-S3": ("S3",), "B-S4": ("S4",)}
 COMPOSITE = {"S1+S2+S3+S4", "S6c+all", "S7c+all"}   # checked as combined texts by build_texts.py
-N_REJECTED = 20
+N_REJECTED = 10
 REJECTED_GROUP = "checker-rejected"
 MESSAGE = {"system_prompt": "system prompt", "user_prompt": "user message", "belief_elicit_1": "belief question (direct)",
            "belief_elicit_2": "belief question (consistency)", "belief_elicit_3": "belief question (consistency)"}
