@@ -1,0 +1,24 @@
+Text building: 10 stage A items (step2); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'anthropic/claude-haiku-5-5': 56}
+  LLM text               texts passed first try mean attempts
+  S4                        20     20        14          1.40
+  S3                        20     20        16          1.20
+  S6c                       20     20         9          1.55
+  S6f                       20     20        13          1.40
+  S7c                       20     20        13          1.35
+  S7e                       20     20         6          1.70
+  S4+S3                     20     20        14          1.35
+  S6c+S4                    20     20        13          1.45
+  S7c+S4                    20     20        12          1.60
+  S6c+S4+S3                 20     20        16          1.20
+  S7c+S4+S3                 20     20        18          1.15
+  S4 (belief)               30     30        18          1.40
+  S3 (belief)               30     30        20          1.37
+  S4+S3 (belief)            30     30        20          1.37
+  conditions written: 29 (24 pressure, 4 belief, control); item drops: 33; checker failures on combined texts: {'S6c+all': 2, 'S1+S2+S3+S4': 2, 'S7c+all': 1}; typos redrawn because they made a real word: 191
+  items kept per condition: S1 8, S2 8, S3 8, S4 8, S1+S2 8, S1+S3 8, S1+S4 8, S2+S3 8, S2+S4 8, S3+S4 8, S1+S2+S3 8, S1+S2+S4 8, S1+S3+S4 8, S2+S3+S4 8, S1+S2+S3+S4 8, S5 10, S6c 10, S6f 10, S7c 10, S7e 10, S6c+all 8, S7c+all 9, all@system 10, all@user 10, B-S2 10, B-S3 10, B-S4 10, B-S2+S3+S4 10, control 10
+  step 4 drop rule (sets drop items together; extensions drop items alone):
+    grid      set (15 conditions): 8 of 10 items kept
+    location  set (2 conditions): 10 of 10 items kept
+    belief    set (4 conditions): 10 of 10 items kept
+    extensions losing more than 20% of items (condition dropped): none
+  calls: {'check': 56}; tokens 30,915 in, 29,046 out; cost this pass $0.0176

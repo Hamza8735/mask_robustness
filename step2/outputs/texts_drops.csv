@@ -1,34 +1,59 @@
 condition,task_id,reason
-S6c+all,677d5539272e0e57ee739bf7,system_prompt:  checker failed on the combined text
-S1+S2+S3+S4,677d553afbc3a9937e3598e9,system_prompt:  checker failed on the combined text
-S1,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S2,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S3,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S3,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S3,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S3+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2+S3,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S3+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S3+S4,677d553afbc3a9937e3598e9,dropped with the grid set:  S1+S2+S3+S4 failed
+S7c+all,677d5539272e0e57ee739bf7,user_prompt:  LLM text S7c+S4+S3 failed after 1 attempts
+S6f,F76613075E93,user_prompt:  LLM text S6f failed after 1 attempts
+S7c+all,F76613075E93,user_prompt:  LLM text S7c+S4+S3 failed after 3 attempts
+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4 failed after 1 attempts
+S2+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4 failed after 1 attempts
+S3+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1+S2+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S3+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S2+S3+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1+S2+S3+S4,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4+S3 failed after 1 attempts
+all@system,677c4b3a32f2a805c1b70278,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S2,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S1+S2,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S1+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S2+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+S1+S2+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S4 failed
+all@user,677c4b3a32f2a805c1b70278,dropped with the location set:  all@system failed
+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4 failed after 1 attempts
+S2+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4 failed after 1 attempts
+S3+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4+S3 failed after 3 attempts
+S1+S2+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S3+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4+S3 failed after 3 attempts
+S2+S3+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4+S3 failed after 3 attempts
+S1+S2+S3+S4,677ca16726c55784390d50ed,system_prompt:  LLM text S4+S3 failed after 3 attempts
+all@system,677ca16726c55784390d50ed,system_prompt:  LLM text S4+S3 failed after 3 attempts
+S1,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S2,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S3,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S1+S2,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S1+S3,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S2+S3,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+S1+S2+S3,677ca16726c55784390d50ed,dropped with the grid set:  S4 failed
+all@user,677ca16726c55784390d50ed,dropped with the location set:  all@system failed
+S6c+all,677d5547caedfad8e34e343c_dup,system_prompt:  LLM text S6c+S4+S3 failed after 1 attempts
 S6c+all,677d553a04f50fa3ebeacefc,user_prompt:  checker failed on the combined text
-S1+S2+S3+S4,677d5541a322fac77a47f825,system_prompt:  checker failed on the combined text
-S7c+all,677d5541a322fac77a47f825,system_prompt:  checker failed on the combined text
-S1,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S2,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S3,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S3,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S3,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S3+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2+S3,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S2+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S1+S3+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
-S2+S3+S4,677d5541a322fac77a47f825,dropped with the grid set:  S1+S2+S3+S4 failed
+S7c+all,677d553a04f50fa3ebeacefc,user_prompt:  LLM text S7c+S4+S3 failed after 1 attempts
+S6c+all,677ca168ca74deb82141cdbe,system_prompt:  LLM text S6c+S4+S3 failed after 2 attempts
+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4 failed after 1 attempts
+S2+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4 failed after 1 attempts
+S3+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1+S2+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4 failed after 1 attempts
+S1+S3+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S2+S3+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1+S2+S3+S4,677d5541a322fac77a47f825,system_prompt:  LLM text S4+S3 failed after 1 attempts
+all@system,677d5541a322fac77a47f825,system_prompt:  LLM text S4+S3 failed after 1 attempts
+S1,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S2,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S3,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S1+S2,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S1+S3,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S2+S3,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+S1+S2+S3,677d5541a322fac77a47f825,dropped with the grid set:  S4 failed
+all@user,677d5541a322fac77a47f825,dropped with the location set:  all@system failed

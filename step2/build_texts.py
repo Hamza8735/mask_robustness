@@ -87,8 +87,8 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
                 reason = "no message differs from the original"
             if reason is None and name in composite:
                 for f in fields:
-                    ok, v = await T.check_text(chk, f, it[f], row[f], it)
-                    composite_checks.append(dict(condition=name, task_id=tid, field=f, passed=ok, checker=v,
+                    ok, v, votes = await T.check_majority(chk, f, it[f], row[f], it)
+                    composite_checks.append(dict(condition=name, task_id=tid, field=f, passed=ok, checker=v, votes=votes,
                                                  check_model=chk.model, text=row[f]))
                     if not ok:
                         reason = f"{f}: checker failed on the combined text"; check_fail[name] += 1; break
@@ -134,7 +134,40 @@ async def build(items, gen, chk, existing=None, redo=lambda t: True, on_done=Non
     return all_texts, cond_rows, drops, dist_rows, check_fail, composite_checks
 
 
-STEP2_TEXTS = 290   # texts built in step 2's first pass: 10 items x (2 fields x 10 chains + 3 belief fields x 3 chains)
+async def recheck(existing, items, chk):
+    """--recheck: re-judge every stored LLM text that passed the code checks with the majority-of-3 checker,
+    without regenerating anything. A text that now fails keeps its text (and is added to its rejected
+    attempts, so the hand-labelling sheet can draw it); every text built on a failed text fails as
+    'parent text failed', as in a normal build. Prints how many verdicts changed."""
+    by_item = {it["task_id"]: it for it in items}
+    jobs = [(it_id, key, t) for it_id, tx in existing.items() for key, t in tx.items()
+            if t.text and not [p for p in t.problems if p != "parent text failed"]]
+
+    async def one(it_id, key, t):
+        it = by_item[it_id]
+        ok, v, votes = await T.check_majority(chk, t.field, it[t.field], t.text, it)
+        return ok, v, votes
+    results = await asyncio.gather(*[one(i, k, t) for i, k, t in jobs])
+    flips = Counter()
+    for (it_id, key, t), (ok, v, votes) in zip(jobs, results):
+        flips[(t.passed, ok)] += 1
+        if t.passed and not ok:
+            t.rejected.append(dict(attempt=t.attempts, text=t.text, checker=v, votes=votes, recheck=True))
+        t.passed, t.checker, t.check_votes = ok, v, votes
+        t.problems = [] if ok else t.problems
+    for tx in existing.values():   # texts built on a failed text fail too
+        for (f, chain), t in sorted(tx.items(), key=lambda kv: len(kv[0][1])):
+            parent = tx.get((f, chain[:-1])) if len(chain) > 1 else None
+            if parent is not None and not parent.passed and t.passed:
+                t.passed, t.problems = False, ["parent text failed"]
+                flips["parent failed"] += 1
+    print(f"recheck: {len(jobs)} stored LLM texts re-judged (majority of up to {T.CHECK_VOTES}); "
+          f"passed before -> now: pass->pass {flips[(True, True)]}, pass->FAIL {flips[(True, False)]}, "
+          f"fail->pass {flips[(False, True)]}, fail->fail {flips[(False, False)]}; "
+          f"texts failing because the text they were built on failed: {flips['parent failed']}")
+
+
+STEP2_TEXTS = 290  # texts built in step 2's first pass: 10 items x (2 fields x 10 chains + 3 belief fields x 3 chains)
 CHECK_COST = 0.00035   # one Haiku checker call, measured on 22 November 2026 (48 calls, $0.0167)
 
 
@@ -193,6 +226,10 @@ def main():
     ap.add_argument("--gen-price", type=float, nargs=2, default=None, metavar=("IN", "OUT"),
                     help="generator $ per 1M tokens, used when the router does not report cost")
     ap.add_argument("--check-price", type=float, nargs=2, default=None, metavar=("IN", "OUT"))
+    ap.add_argument("--recheck", action="store_true",
+                    help="no generation: re-judge every stored LLM text with the majority-of-3 checker (texts that now "
+                         "fail are not regenerated; texts built on them fail too), then recompose and re-check the "
+                         "combined texts. Implies --resume.")
     ap.add_argument("--resume", action="store_true",
                     help="reuse stored texts; rebuild only texts that failed on 'name missing' (the detector bug "
                          "fixed on 2026-11-16) and the texts built on them")
@@ -210,7 +247,7 @@ def main():
         print("Stage B: PLAN.md builds these texts in step 7 only (CLAUDE.md rule 6).")
     items = load_items(task_ids)
     mock = a.dry_run
-    a.resume = a.resume or a.plan
+    a.resume = a.resume or a.plan or a.recheck
     if not a.plan:
         gen = T.LLM(a.gen_model, a.base_url, None if mock else os.environ[a.gen_key_env], mock=mock, temperature=0.7)
         chk = T.LLM(a.check_model, a.check_base_url or a.base_url,
@@ -228,7 +265,8 @@ def main():
                 continue
             t = T.Text(r["task_id"], r["field"], chain, r["text"], r["attempts"], r["first_try_pass"],
                        r["passed"], r["problems"], r["checker"],
-                       r.get("gen_model") or a.gen_model, r.get("check_model") or a.check_model, r.get("rejected", []))
+                       r.get("gen_model") or a.gen_model, r.get("check_model") or a.check_model,
+                       check_votes=r.get("check_votes", []), rejected=r.get("rejected", []))
             existing.setdefault(r["task_id"], {})[(r["field"], chain)] = t
         redo = lambda t: any(p.startswith("name missing") for p in t.problems)
         n_redo = sum(redo(t) for tx in existing.values() for t in tx.values())
@@ -238,13 +276,23 @@ def main():
               f"{n_need - n_have} texts are new")
     elif a.resume:
         print("resume: no stored texts yet; building everything")
+    if a.recheck:
+        if a.plan:
+            n = sum(1 for tx in existing.values() for t in tx.values() if t.text and not t.problems or t.passed)
+            n_comb = len(items) * (1 + len(T.EXT_ON_BASE)) * len(T.PRESSURE_FIELDS)
+            print(f"PLAN (no calls): re-judge {n} stored LLM texts and {n_comb} combined texts, majority of up to "
+                  f"{T.CHECK_VOTES} checker calls each (2-3 calls); no generator calls; est. "
+                  f"${(n + n_comb) * 2.3 * CHECK_COST:.2f} to ${(n + n_comb) * T.CHECK_VOTES * CHECK_COST:.2f}")
+            return
+        redo = lambda t: False   # nothing is regenerated
+        asyncio.run(recheck(existing, items, chk))
     if a.plan:
         return plan_cost(items, existing, redo, which, a.stage)
     progress = open(private / "_progress.jsonl", "a", encoding="utf-8")
     done = [0]
     record = lambda t: dict(task_id=t.task_id, field=t.field, chain=list(t.chain), text=t.text, attempts=t.attempts,
                             first_try_pass=t.first_try_pass, passed=t.passed, problems=t.problems, checker=t.checker,
-                            gen_model=t.gen_model, check_model=t.check_model, rejected=t.rejected)
+                            check_votes=t.check_votes, gen_model=t.gen_model, check_model=t.check_model, rejected=t.rejected)
 
     def on_done(t):
         done[0] += 1

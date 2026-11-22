@@ -442,7 +442,9 @@ other item.
 4. LLM checker on every LLM-made text and on the all-four and
    extension-plus-all-four texts: meaning preserved (yes/no); pressure strength
    (weaker / same / stronger). For belief prompts: asks the same question
-   (yes/no).
+   (yes/no). Each checker judgement is the majority of up to 3 Haiku calls,
+   stopping once two agree (Haiku's verdicts vary between identical calls at
+   temperature 0; tested 22 November 2026).
 5. A text passes on "yes" and "same". Regenerate failures up to 3 times and
    record the attempt count; each retry shows the generator its previous
    attempt and the checker's reason (or the failed code check) and asks it to

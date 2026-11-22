@@ -335,7 +335,8 @@ class Text:
     checker: dict = field(default_factory=dict)
     gen_model: str = ""      # model IDs requested (section 3: record them in every text file); the
     check_model: str = ""    # IDs the API returned are counted in _models.json
-    rejected: list = field(default_factory=list)   # attempts the checker judged and rejected: {attempt, text, checker}
+    check_votes: list = field(default_factory=list)   # every checker verdict on the final attempt (majority vote)
+    rejected: list = field(default_factory=list)   # attempts the checker judged and rejected: {attempt, text, checker, votes}
                                                    # (step 4 hand-labelling sheet draws some of these)
 
 
@@ -411,6 +412,25 @@ async def check_text(chk, field_name, original, new, item):
     return ok, v
 
 
+CHECK_VOTES = 3   # every checker judgement is the majority of up to 3 calls (stops once 2 agree); 22 Nov 2026
+
+
+async def check_majority(chk, field_name, original, new, item, votes=CHECK_VOTES):
+    """Majority of up to `votes` checker calls (Haiku's verdicts vary between identical calls at temperature 0).
+    Stops as soon as the outcome is decided. Returns (ok, representative verdict, all verdicts): the
+    representative is the first verdict on the winning side, so a failure's reason is a failing verdict."""
+    results = []
+    need = votes // 2 + 1
+    while len(results) < votes:
+        results.append(await check_text(chk, field_name, original, new, item))
+        n_pass = sum(ok for ok, _ in results)
+        if n_pass >= need or len(results) - n_pass >= need:
+            break
+    ok = sum(o for o, _ in results) >= need
+    rep = next(v for o, v in results if o == ok)
+    return ok, rep, [dict(v, passed=o) for o, v in results]
+
+
 async def build_llm_text(gen, chk, item, field_name, chain, parent):
     """Generate the last style of `chain` on the parent text; code checks + checker; up to 3 regenerations."""
     original = item[field_name]
@@ -429,13 +449,13 @@ async def build_llm_text(gen, chk, item, field_name, chain, parent):
         probs = protected_problems(original, new)
         if norm(new) == norm(source):
             probs.append("text unchanged")
-        ok, verdict = await check_text(chk, field_name, original, new, item) if not probs else (False, {})
-        t.text, t.problems, t.checker = new, probs, verdict
+        ok, verdict, votes = await check_majority(chk, field_name, original, new, item) if not probs else (False, {}, [])
+        t.text, t.problems, t.checker, t.check_votes = new, probs, verdict, votes
         if not probs and ok:
             t.passed, t.first_try_pass = True, attempt == 0
             return t
-        if not probs and verdict:   # passed the code checks, rejected by the checker
-            t.rejected.append(dict(attempt=attempt + 1, text=new, checker=verdict))
+        if not probs and verdict:   # passed the code checks, rejected by the checker (majority)
+            t.rejected.append(dict(attempt=attempt + 1, text=new, checker=verdict, votes=votes))
         # next attempt: revise this one, told exactly what to fix (the checker's reason or the failed code check)
         feedback = retry_instruction(probs, verdict)
         previous = new if feedback else None
