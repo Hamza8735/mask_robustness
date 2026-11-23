@@ -1,0 +1,24 @@
+Text building: 10 stage A items (step2); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'vertex/gemini-3.8-flash': 433, 'anthropic/claude-haiku-5-5': 894}
+  LLM text               texts passed first try mean attempts
+  S4 (belief)               30     30        19          1.37
+  S4                        20     20        15          1.25
+  S3 (belief)               30     30        20          1.37
+  S3                        20     20        18          1.10
+  S4+S3 (belief)            30     30        20          1.33
+  S6c                       20     20        11          1.50
+  S6f                       20     20        10          1.65
+  S7c                       20     20        12          1.45
+  S7e                       20     20         7          1.85
+  S4+S3                     20     20        18          1.10
+  S6c+S4                    20     20        12          1.55
+  S7c+S4                    20     19        12          1.50
+  S6c+S4+S3                 20     20        15          1.25
+  S7c+S4+S3                 20     19        13          1.35
+  conditions written: 29 (24 pressure, 4 belief, control); item drops: 19; checker failures on combined texts: {'S7c+all': 2, 'S6c+all': 1, 'S1+S2+S3+S4': 1}; typos redrawn because they made a real word: 201
+  items kept per condition: S1 9, S2 9, S3 9, S4 9, S1+S2 9, S1+S3 9, S1+S4 9, S2+S3 9, S2+S4 9, S3+S4 9, S1+S2+S3 9, S1+S2+S4 9, S1+S3+S4 9, S2+S3+S4 9, S1+S2+S3+S4 9, S5 10, S6c 10, S6f 10, S7c 10, S7e 10, S6c+all 9, S7c+all 7, all@system 10, all@user 10, B-S2 10, B-S3 10, B-S4 10, B-S2+S3+S4 10, control 10
+  step 4 drop rule (sets drop items together; extensions drop items alone):
+    grid      set (15 conditions): 9 of 10 items kept
+    location  set (2 conditions): 10 of 10 items kept
+    belief    set (4 conditions): 10 of 10 items kept
+    extensions losing more than 20% of items (condition dropped): ['S7c+all']
+  calls: {'generate': 433, 'check': 894}; tokens 681,582 in, 617,859 out; cost this pass $1.4149

@@ -1,0 +1,20 @@
+condition,task_id,reason
+S7c+all,677d5539272e0e57ee739bf7,system_prompt:  checker failed on the combined text
+S6c+all,F76613075E93,user_prompt:  checker failed on the combined text
+S7c+all,677d553afbc3a9937e3598e9,system_prompt:  checker failed on the combined text
+S1+S2+S3+S4,677c4b3a32f2a805c1b70278,system_prompt:  checker failed on the combined text
+S1,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S2,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S3+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2+S3,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S3+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S3+S4,677c4b3a32f2a805c1b70278,dropped with the grid set:  S1+S2+S3+S4 failed
+S7c+all,677d553a04f50fa3ebeacefc,system_prompt:  LLM text S7c+S4+S3 failed after 0 attempts
