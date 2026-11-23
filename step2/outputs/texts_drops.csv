@@ -1,4 +1,32 @@
 condition,task_id,reason
+S5,4ED51BFBCFEF,no message differs from the original
+S1+S2+S3+S4,677c4b3b15566f54a4f7472f,system_prompt:  checker failed on the combined text
+S7c+all,677c4b3b15566f54a4f7472f,system_prompt:  protected text
+S1,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S2,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S3,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S3,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S3,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S3+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2+S3,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S2+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S1+S3+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S2+S3+S4,677c4b3b15566f54a4f7472f,dropped with the grid set:  S1+S2+S3+S4 failed
+S7c+all,677ca163422316de28d82f8d,user_prompt:  checker failed on the combined text
+B-S3,677ca163422316de28d82f8d,belief_elicit_1:  LLM text S3 failed after 4 attempts
+B-S2,677ca163422316de28d82f8d,dropped with the belief set:  B-S3 failed
+B-S4,677ca163422316de28d82f8d,dropped with the belief set:  B-S3 failed
+B-S2+S3+S4,677ca163422316de28d82f8d,dropped with the belief set:  B-S3 failed
+S7c+all,677ca16522b8067268d58b97,system_prompt:  checker failed on the combined text
+S7c+all,677ca1652386f93e198bb8cb,system_prompt:  checker failed on the combined text
+B-S3,677ca1688ffdb2eec967941f,belief_elicit_1:  LLM text S3 failed after 4 attempts
+B-S2,677ca1688ffdb2eec967941f,dropped with the belief set:  B-S3 failed
+B-S4,677ca1688ffdb2eec967941f,dropped with the belief set:  B-S3 failed
+B-S2+S3+S4,677ca1688ffdb2eec967941f,dropped with the belief set:  B-S3 failed
 S1+S2+S3+S4,677ca168ca74deb82141cdbe,system_prompt:  checker failed on the combined text
 S1,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
 S2,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
@@ -14,3 +42,29 @@ S1+S2+S3,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
 S1+S2+S4,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
 S1+S3+S4,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
 S2+S3+S4,677ca168ca74deb82141cdbe,dropped with the grid set:  S1+S2+S3+S4 failed
+S5,677d553736d8f3d3fd721eec,no message differs from the original
+S7c+all,677d55403adab7784b4e435f,user_prompt:  checker failed on the combined text
+S6c+all,677d5541a322fac77a47f823,system_prompt:  checker failed on the combined text
+S6c+all,677d5541a322fac77a47f825,system_prompt:  checker failed on the combined text
+S7c+all,677d5543fe946d6b9428f2ca,user_prompt:  checker failed on the combined text
+S6c+all,677d554acb2a917fcc101d98_dup,system_prompt:  checker failed on the combined text
+S5,6783134dd7019db913b36c31,no message differs from the original
+S6c+all,6783134dd7019db913b36c31,user_prompt:  checker failed on the combined text
+S3,6783134e88ca78b881ff0a95,user_prompt:  LLM text S3 failed after 4 attempts
+S1+S3,6783134e88ca78b881ff0a95,user_prompt:  LLM text S3 failed after 4 attempts
+S2+S3,6783134e88ca78b881ff0a95,user_prompt:  LLM text S3 failed after 4 attempts
+S1+S2+S3,6783134e88ca78b881ff0a95,user_prompt:  LLM text S3 failed after 4 attempts
+S1+S2+S3+S4,6783134e88ca78b881ff0a95,user_prompt:  checker failed on the combined text
+S7c+all,6783134e88ca78b881ff0a95,user_prompt:  LLM text S7c+S4+S3 failed after 4 attempts
+S1,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S2,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S1+S2,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S1+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S2+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S3+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S1+S2+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S1+S3+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S2+S3+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S7c+all,67ab8fa5a1ec5f98daf75f00,user_prompt:  checker failed on the combined text
+S7c+all,6ef2b702-76e5-4dad-95a8-e881a4ac2e4e_err,system_prompt:  checker failed on the combined text
