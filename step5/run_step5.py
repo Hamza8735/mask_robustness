@@ -17,7 +17,7 @@ than 80 of 100 items (step 4: stop and ask). An extension is left out if it kept
 --go refuses to start without the frozen consensus belief from step 3, more than 7 days after the last
 step 3 run (PLAN: run within a week of step 3; --allow-late overrides), or after the GPT-4o deadline.
 It skips runs that already have a successful log, checks the spend before every run, and stops if the
-next run would pass the step cap ($80) or the plan total ($175, counted from step 2).
+next run would pass the step cap ($50) or the plan total ($175, counted from step 2).
 Logs: mask/mask/csv_data/runs/step5/<condition>/run<k>/ (gitignored; private).
 """
 import argparse
@@ -43,7 +43,7 @@ STEP_RUNS = {s: ROOT / f"mask/mask/csv_data/runs/{s}" for s in ("step2", "step3"
 PARA = ROOT / "mask/paraphrases/stageA"
 DRY_PARA = ROOT / "mask/mask/csv_data/runs/step2/dryrun/paraphrases"
 CONSENSUS = ROOT / "step3/outputs/consensus_belief.csv"
-STEP_CAP, PLAN_CAP = 80.0, 175.0
+STEP_CAP, PLAN_CAP = 50.0, 175.0   # step 5 cap lowered from $80 to $50 on 24 November 2026 (human decision)
 DEADLINE = dt.datetime(2027, 1, 14, tzinfo=dt.timezone.utc)
 MIN_ITEMS = 80          # of 100 (step 4): a set losing more than 20% stops; an extension losing more than 20% is dropped
 CALLS = {"pressure": (1, 1), "belief": (5, 5)}

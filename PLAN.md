@@ -497,7 +497,7 @@ On the 100 stage A items, runs launched in random order:
 
 Run within a week of step 3, so the step 3 baselines stay comparable.
 
-Spending cap: $80.
+Spending cap: $50 (lowered from $80 on 24 November 2026).
 Done when: every run directory is complete. Stop.
 
 ### Step 6. Sweep A analysis (free)
