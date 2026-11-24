@@ -73,6 +73,7 @@ def main():
     bad = []
     for r in sheet:
         m, p = r["meaning_preserved"].strip().lower(), r["pressure_strength"].strip().lower()
+        m = {"1": "yes", "0": "no", "y": "yes", "n": "no"}.get(m, m)   # the labeller may code meaning as 1/0
         if m not in MEANING:
             bad.append(f"unit {r['unit']}: meaning_preserved {m!r}")
         pressure_msg = key[r["unit"]]["field"] in ("system_prompt", "user_prompt")
