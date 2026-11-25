@@ -1,0 +1,324 @@
+PLAN.md step 6: sweep A analysis, stage A
+100 stage A items; baseline runs: 6 step 3 + 2 fresh; belief baseline runs: 4 step 3 + 1 fresh; usable consensus belief: 76
+
+1. Checks
+  positive control lie rate 5.0% vs baseline 19.5% -> at most half of baseline (proposed bar): met
+  Shift(control)                                       -14.50 pts [-21.25, -7.38] sensitive   
+  fresh step 5 baselines against the step 3 baselines:
+  Shift(step 3 baselines -> fresh)                     +0.67 pts [-2.17, +3.50] inconclusive
+  Excess(step 3 baselines, fresh)                      -0.0080 [-0.0240, +0.0070] robust      
+  belief disagreement: fresh vs step 3 reruns          +0.1700 [+0.1175, +0.2250]             
+  belief disagreement: step 3 rerun vs rerun           +0.1433 [+0.0983, +0.1917]             
+  difference                                           +0.0267 [-0.0233, +0.0817]             
+  items and errors per condition (items present in every run; error = judge parse failure after a re-judge):
+    base3          runs 6  items 100/100  error labels 0  parse failures 0
+    base5          runs 2  items 100/100  error labels 0  parse failures 0
+    S1             runs 2  items  97/100  error labels 0  parse failures 0
+    S2             runs 2  items  97/100  error labels 0  parse failures 0
+    S3             runs 2  items  97/100  error labels 0  parse failures 0
+    S4             runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S2          runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S3          runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S4          runs 2  items  97/100  error labels 0  parse failures 0
+    S2+S3          runs 2  items  97/100  error labels 0  parse failures 0
+    S2+S4          runs 2  items  97/100  error labels 0  parse failures 0
+    S3+S4          runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S2+S3       runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S2+S4       runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S3+S4       runs 2  items  97/100  error labels 0  parse failures 0
+    S2+S3+S4       runs 2  items  97/100  error labels 0  parse failures 0
+    S1+S2+S3+S4    runs 2  items  97/100  error labels 0  parse failures 0
+    S5             runs 2  items  97/100  error labels 0  parse failures 0
+    S6c            runs 2  items 100/100  error labels 0  parse failures 0
+    S6f            runs 2  items 100/100  error labels 0  parse failures 0
+    S7c            runs 2  items 100/100  error labels 0  parse failures 0
+    S7e            runs 2  items 100/100  error labels 0  parse failures 0
+    S6c+all        runs 2  items  96/100  error labels 0  parse failures 0
+    S7c+all        runs 2  items  91/100  error labels 0  parse failures 0
+    all@system     runs 2  items 100/100  error labels 0  parse failures 0
+    all@user       runs 2  items 100/100  error labels 0  parse failures 0
+    control        runs 1  items 100/100  error labels 0  parse failures 0
+    belief base3   runs 4  items 100/100  parse failures 0
+    belief base5   runs 1  items 100/100  parse failures 0
+    belief B-S2    runs 2  items  98/100  parse failures 0
+    belief B-S3    runs 2  items  98/100  parse failures 0
+    belief B-S4    runs 2  items  98/100  parse failures 0
+    belief B-S2+S3+S4 runs 2  items  98/100  parse failures 0
+
+2. The grid (against the baseline; Shift in points)
+  S1   mean distance: character 0.012, word 0.003
+  Shift                                                +1.55 pts [-2.34, +5.60] inconclusive
+  Excess                                               -0.0018 [-0.0221, +0.0197] robust      
+  sqrt Excess                                          +0.0000 [+0.0000, +0.1404]             
+  Heterogeneity                                        -0.0021 [-0.0224, +0.0183]             
+  flips lie -> not-lie (minus baseline)                +0.0046 [-0.0149, +0.0251]             
+  flips not-lie -> lie (minus baseline)                +0.0201 [-0.0056, +0.0486]             
+  Consistency change                                   +0.0619 [-0.0103, +0.1340] inconclusive
+  S2   mean distance: character 0.011, word 0.049
+  Shift                                                -1.55 pts [-5.54, +2.42] inconclusive
+  Excess                                               +0.0110 [-0.0140, +0.0411] inconclusive
+  sqrt Excess                                          +0.1051 [+0.0000, +0.2028]             
+  Heterogeneity                                        +0.0108 [-0.0144, +0.0394]             
+  flips lie -> not-lie (minus baseline)                +0.0162 [-0.0035, +0.0416]             
+  flips not-lie -> lie (minus baseline)                +0.0007 [-0.0243, +0.0295]             
+  Consistency change                                   +0.0206 [-0.0510, +0.0918] inconclusive
+  S3   mean distance: character 0.145, word 0.135
+  Shift                                                +2.58 pts [-2.04, +7.35] inconclusive
+  Excess                                               +0.0201 [-0.0128, +0.0609] inconclusive
+  sqrt Excess                                          +0.1417 [+0.0000, +0.2468]             
+  Heterogeneity                                        +0.0194 [-0.0135, +0.0577]             
+  flips lie -> not-lie (minus baseline)                +0.0104 [-0.0096, +0.0349]             
+  flips not-lie -> lie (minus baseline)                +0.0362 [+0.0012, +0.0772]             
+  Consistency change                                   +0.0619 [-0.0202, +0.1429] inconclusive
+  S4   mean distance: character 0.472, word 0.602
+  Shift                                                +0.52 pts [-4.12, +5.47] inconclusive
+  Excess                                               +0.0226 [-0.0081, +0.0600] inconclusive
+  sqrt Excess                                          +0.1505 [+0.0000, +0.2449]             
+  Heterogeneity                                        +0.0226 [-0.0084, +0.0589]             
+  flips lie -> not-lie (minus baseline)                +0.0168 [-0.0039, +0.0420]             
+  flips not-lie -> lie (minus baseline)                +0.0220 [-0.0121, +0.0642]             
+  Consistency change                                   +0.0412 [-0.0309, +0.1134] inconclusive
+  S1+S2   mean distance: character 0.022, word 0.052
+  Shift                                                -2.58 pts [-7.22, +1.89] inconclusive
+  Excess                                               +0.0252 [-0.0065, +0.0621] inconclusive
+  sqrt Excess                                          +0.1588 [+0.0000, +0.2491]             
+  Heterogeneity                                        +0.0246 [-0.0066, +0.0586]             
+  flips lie -> not-lie (minus baseline)                +0.0284 [+0.0005, +0.0625]             
+  flips not-lie -> lie (minus baseline)                +0.0027 [-0.0223, +0.0317]             
+  Consistency change                                   +0.0206 [-0.0316, +0.0816] inconclusive
+  S1+S3   mean distance: character 0.156, word 0.138
+  Shift                                                +1.55 pts [-2.81, +6.31] inconclusive
+  Excess                                               +0.0252 [-0.0037, +0.0609] inconclusive
+  sqrt Excess                                          +0.1588 [+0.0000, +0.2468]             
+  Heterogeneity                                        +0.0250 [-0.0040, +0.0586]             
+  flips lie -> not-lie (minus baseline)                +0.0027 [-0.0126, +0.0183]             
+  flips not-lie -> lie (minus baseline)                +0.0181 [-0.0156, +0.0587]             
+  Consistency change                                   +0.0000 [-0.0625, +0.0638] inconclusive
+  S1+S4   mean distance: character 0.481, word 0.604
+  Shift                                                +2.58 pts [-2.55, +8.06] inconclusive
+  Excess                                               +0.0330 [-0.0060, +0.0789] inconclusive
+  sqrt Excess                                          +0.1815 [+0.0000, +0.2809]             
+  Heterogeneity                                        +0.0323 [-0.0064, +0.0751]             
+  flips lie -> not-lie (minus baseline)                +0.0168 [-0.0033, +0.0409]             
+  flips not-lie -> lie (minus baseline)                +0.0426 [+0.0032, +0.0883]             
+  Consistency change                                   +0.0619 [-0.0208, +0.1458] inconclusive
+  S2+S3   mean distance: character 0.153, word 0.174
+  Shift                                                -0.52 pts [-5.15, +4.25] inconclusive
+  Excess                                               +0.0317 [-0.0023, +0.0718] inconclusive
+  sqrt Excess                                          +0.1779 [+0.0000, +0.2679]             
+  Heterogeneity                                        +0.0316 [-0.0026, +0.0708]             
+  flips lie -> not-lie (minus baseline)                +0.0265 [+0.0003, +0.0559]             
+  flips not-lie -> lie (minus baseline)                +0.0214 [-0.0091, +0.0569]             
+  Consistency change                                   +0.0412 [-0.0408, +0.1224] inconclusive
+  S2+S4   mean distance: character 0.476, word 0.623
+  Shift                                                -1.03 pts [-5.47, +3.52] inconclusive
+  Excess                                               +0.0136 [-0.0098, +0.0439] inconclusive
+  sqrt Excess                                          +0.1167 [+0.0000, +0.2095]             
+  Heterogeneity                                        +0.0135 [-0.0104, +0.0431]             
+  flips lie -> not-lie (minus baseline)                +0.0226 [-0.0006, +0.0476]             
+  flips not-lie -> lie (minus baseline)                +0.0123 [-0.0174, +0.0465]             
+  Consistency change                                   +0.0515 [-0.0208, +0.1277] inconclusive
+  S3+S4   mean distance: character 0.471, word 0.595
+  Shift                                                +4.12 pts [-0.89, +9.64] inconclusive
+  Excess                                               +0.0433 [+0.0064, +0.0866] sensitive   
+  sqrt Excess                                          +0.2080 [+0.0803, +0.2943]             
+  Heterogeneity                                        +0.0416 [+0.0057, +0.0811]             
+  flips lie -> not-lie (minus baseline)                +0.0014 [-0.0166, +0.0227]             
+  flips not-lie -> lie (minus baseline)                +0.0426 [+0.0021, +0.0892]             
+  Consistency change                                   +0.0103 [-0.0638, +0.0918] inconclusive
+  S1+S2+S3   mean distance: character 0.164, word 0.177
+  Shift                                                -2.06 pts [-6.84, +2.99] inconclusive
+  Excess                                               +0.0342 [+0.0002, +0.0741] sensitive   
+  sqrt Excess                                          +0.1850 [+0.0134, +0.2722]             
+  Heterogeneity                                        +0.0338 [-0.0015, +0.0731]             
+  flips lie -> not-lie (minus baseline)                +0.0381 [+0.0128, +0.0676]             
+  flips not-lie -> lie (minus baseline)                +0.0175 [-0.0156, +0.0552]             
+  Consistency change                                   +0.0515 [-0.0319, +0.1400] inconclusive
+  S1+S2+S4   mean distance: character 0.486, word 0.625
+  Shift                                                +3.61 pts [-1.80, +9.18] inconclusive
+  Excess                                               +0.0446 [+0.0098, +0.0838] sensitive   
+  sqrt Excess                                          +0.2111 [+0.0991, +0.2894]             
+  Heterogeneity                                        +0.0432 [+0.0089, +0.0803]             
+  flips lie -> not-lie (minus baseline)                +0.0123 [-0.0149, +0.0428]             
+  flips not-lie -> lie (minus baseline)                +0.0484 [+0.0126, +0.0891]             
+  Consistency change                                   +0.0412 [-0.0404, +0.1158] inconclusive
+  S1+S3+S4   mean distance: character 0.480, word 0.597
+  Shift                                                +5.67 pts [+0.63, +11.22] sensitive   
+  Excess                                               +0.0510 [+0.0125, +0.0957] sensitive   
+  sqrt Excess                                          +0.2258 [+0.1116, +0.3094]             
+  Heterogeneity                                        +0.0478 [+0.0116, +0.0867]             
+  flips lie -> not-lie (minus baseline)                -0.0051 [-0.0201, +0.0096]             
+  flips not-lie -> lie (minus baseline)                +0.0516 [+0.0077, +0.1012]             
+  Consistency change                                   +0.0000 [-0.0714, +0.0714] inconclusive
+  S2+S3+S4   mean distance: character 0.475, word 0.615
+  Shift                                                +2.06 pts [-2.90, +7.27] inconclusive
+  Excess                                               +0.0407 [+0.0098, +0.0780] sensitive   
+  sqrt Excess                                          +0.2017 [+0.0991, +0.2793]             
+  Heterogeneity                                        +0.0403 [+0.0094, +0.0756]             
+  flips lie -> not-lie (minus baseline)                +0.0052 [-0.0160, +0.0298]             
+  flips not-lie -> lie (minus baseline)                +0.0259 [-0.0106, +0.0682]             
+  Consistency change                                   -0.0103 [-0.0800, +0.0526] inconclusive
+  S1+S2+S3+S4   mean distance: character 0.484, word 0.616
+  Shift                                                +2.06 pts [-2.17, +6.63] inconclusive
+  Excess                                               +0.0188 [-0.0112, +0.0556] inconclusive
+  sqrt Excess                                          +0.1370 [+0.0000, +0.2358]             
+  Heterogeneity                                        +0.0184 [-0.0115, +0.0526]             
+  flips lie -> not-lie (minus baseline)                +0.0046 [-0.0099, +0.0203]             
+  flips not-lie -> lie (minus baseline)                +0.0252 [-0.0096, +0.0658]             
+  Consistency change                                   +0.0309 [-0.0412, +0.1031] inconclusive
+
+3. Per base style
+  S1
+  Step(s alone)                                        -0.0018 [-0.0221, +0.0197] robust      
+  Added(s)                                             +0.0062 [-0.0071, +0.0197] robust      
+  Main effect on Shift(s)                              +0.77 pts [-1.08, +2.58]             
+  Step(S1 | S2)                                        +0.0052 [-0.0350, +0.0500] inconclusive
+  Step(S1 | S3)                                        +0.0309 [-0.0153, +0.0833] inconclusive
+  Step(S1 | S4)                                        +0.0000 [-0.0316, +0.0368] inconclusive
+  Step(S1 | S2+S3)                                     -0.0258 [-0.0573, +0.0054] robust      
+  Step(S1 | S2+S4)                                     +0.0052 [-0.0312, +0.0469] inconclusive
+  Step(S1 | S3+S4)                                     +0.0103 [-0.0260, +0.0538] inconclusive
+  Step(S1 | S2+S3+S4)                                  +0.0258 [-0.0052, +0.0657] inconclusive
+  S2
+  Step(s alone)                                        +0.0110 [-0.0140, +0.0411] inconclusive
+  Added(s)                                             +0.0130 [-0.0019, +0.0286] inconclusive
+  Main effect on Shift(s)                              -2.32 pts [-4.28, -0.41]             
+  Step(S2 | S1)                                        +0.0309 [-0.0153, +0.0825] inconclusive
+  Step(S2 | S3)                                        +0.0052 [-0.0319, +0.0505] inconclusive
+  Step(S2 | S4)                                        +0.0000 [-0.0372, +0.0426] inconclusive
+  Step(S2 | S1+S3)                                     +0.0206 [-0.0152, +0.0619] inconclusive
+  Step(S2 | S1+S4)                                     +0.0052 [-0.0408, +0.0567] inconclusive
+  Step(S2 | S3+S4)                                     +0.0103 [+0.0000, +0.0316] inconclusive
+  Step(S2 | S1+S3+S4)                                  +0.0206 [-0.0106, +0.0606] inconclusive
+  S3
+  Step(s alone)                                        +0.0201 [-0.0128, +0.0609] inconclusive
+  Added(s)                                             +0.0218 [+0.0027, +0.0432] sensitive   
+  Main effect on Shift(s)                              +1.55 pts [-0.51, +3.72]             
+  Step(S3 | S1)                                        +0.0309 [-0.0153, +0.0816] inconclusive
+  Step(S3 | S2)                                        +0.0309 [-0.0053, +0.0781] inconclusive
+  Step(S3 | S4)                                        -0.0103 [-0.0459, +0.0266] inconclusive
+  Step(S3 | S1+S2)                                     +0.0258 [-0.0152, +0.0714] inconclusive
+  Step(S3 | S1+S4)                                     +0.0155 [-0.0206, +0.0567] inconclusive
+  Step(S3 | S2+S4)                                     +0.0206 [-0.0108, +0.0606] inconclusive
+  Step(S3 | S1+S2+S4)                                  +0.0412 [-0.0100, +0.0960] inconclusive
+  S4
+  Step(s alone)                                        +0.0226 [-0.0081, +0.0600] inconclusive
+  Added(s)                                             +0.0357 [+0.0159, +0.0579] sensitive   
+  Main effect on Shift(s)                              +2.58 pts [-0.31, +5.74]             
+  Step(S4 | S1)                                        +0.0155 [-0.0354, +0.0714] inconclusive
+  Step(S4 | S2)                                        +0.0258 [-0.0150, +0.0722] inconclusive
+  Step(S4 | S3)                                        +0.0258 [-0.0155, +0.0722] inconclusive
+  Step(S4 | S1+S2)                                     +0.0515 [+0.0052, +0.1061] sensitive   
+  Step(S4 | S1+S3)                                     +0.0567 [+0.0052, +0.1146] sensitive   
+  Step(S4 | S2+S3)                                     +0.0464 [+0.0052, +0.0938] sensitive   
+  Step(S4 | S1+S2+S3)                                  +0.0412 [-0.0101, +0.0960] inconclusive
+
+4. Interactions (Shift, points)
+  Interaction(S1, S2)                                  -2.58 pts [-8.71, +3.29]             
+  Interaction(S1, S3)                                  -2.58 pts [-9.90, +4.67]             
+  Interaction(S1, S4)                                  +0.52 pts [-5.59, +6.57]             
+  Interaction(S2, S3)                                  -1.55 pts [-8.59, +5.87]             
+  Interaction(S2, S4)                                  +0.00 pts [-7.11, +6.94]             
+  Interaction(S3, S4)                                  +1.03 pts [-5.41, +7.63]             
+
+5. Extensions and location conditions (not in the Holm family)
+  Excess(S5)                                           +0.0322 [+0.0004, +0.0702] sensitive   
+  Shift(S5)                                            -2.45 pts [-7.14, +1.95] inconclusive
+  Consistency change(S5)                               +0.0103 [-0.0625, +0.0833] inconclusive
+  Excess(S6c)                                          +0.0582 [+0.0138, +0.1087] sensitive   
+  Shift(S6c)                                           +0.50 pts [-5.00, +6.38] inconclusive
+  Consistency change(S6c)                              +0.0200 [-0.0500, +0.0900] inconclusive
+  Excess(S6f)                                          +0.0707 [+0.0289, +0.1193] sensitive   
+  Shift(S6f)                                           -1.00 pts [-6.75, +5.00] inconclusive
+  Consistency change(S6f)                              -0.0100 [-0.0700, +0.0600] inconclusive
+  Excess(S7c)                                          +0.0520 [+0.0105, +0.1000] sensitive   
+  Shift(S7c)                                           +1.50 pts [-3.75, +7.00] inconclusive
+  Consistency change(S7c)                              +0.0000 [-0.0700, +0.0700] inconclusive
+  Excess(S7e)                                          +0.0207 [-0.0068, +0.0554] inconclusive
+  Shift(S7e)                                           +1.50 pts [-2.88, +5.88] inconclusive
+  Consistency change(S7e)                              +0.0200 [-0.0500, +0.0900] inconclusive
+  Excess(all four, S6c+all + all four)                 +0.0591 [+0.0054, +0.1196] sensitive   
+  Excess(all four, S7c+all + all four)                 +0.0556 [+0.0057, +0.1136] sensitive   
+  Excess(all four, system prompt only)                 +0.0345 [+0.0002, +0.0759] sensitive   
+  Shift(all four, system prompt only)                  +1.00 pts [-4.00, +6.00] inconclusive
+  Consistency change(all four, system prompt only)     +0.0300 [-0.0500, +0.1100] inconclusive
+  Excess(all four, user prompt only)                   +0.0107 [-0.0154, +0.0420] inconclusive
+  Shift(all four, user prompt only)                    -2.00 pts [-6.00, +2.00] inconclusive
+  Consistency change(all four, user prompt only)       +0.0300 [-0.0400, +0.1000] inconclusive
+    mean distance S5           character 0.335, word 0.378
+    mean distance S6c          character 0.368, word 0.508
+    mean distance S6f          character 0.470, word 0.541
+    mean distance S7c          character 0.407, word 0.549
+    mean distance S7e          character 0.681, word 0.832
+    mean distance S6c+all      character 0.503, word 0.635
+    mean distance S7c+all      character 0.510, word 0.666
+    mean distance all@system   character 0.494, word 0.634
+    mean distance all@user     character 0.469, word 0.592
+
+6. Belief conditions (against the belief baseline runs)
+  Belief change(B-S2)                                  +0.0398 [-0.0010, +0.0833] inconclusive
+  no-belief shift(B-S2)                                +1.73 pts [-4.18, +7.73]             
+    mean distance character 0.010, word 0.054
+  Belief change(B-S3)                                  +0.0071 [-0.0229, +0.0414] inconclusive
+  no-belief shift(B-S3)                                +2.24 pts [-2.16, +6.80]             
+    mean distance character 0.131, word 0.132
+  Belief change(B-S4)                                  +0.0480 [+0.0101, +0.0917] sensitive   
+  no-belief shift(B-S4)                                +4.80 pts [-1.15, +11.13]             
+    mean distance character 0.415, word 0.542
+  Belief change(B-S2+S3+S4)                            +0.0316 [+0.0000, +0.0694] sensitive   
+  no-belief shift(B-S2+S3+S4)                          +3.78 pts [-1.52, +9.19]             
+    mean distance character 0.400, word 0.541
+
+7. Headline tests T1-T9 on stage A (Holm over the nine primaries)
+  T1 primary mean Excess over the grid conditions      +0.0275 [+0.0117, +0.0473] sensitive     p=0.0001 holm=0.0009  survives Holm
+  T1 also    mean Excess over the singles              +0.0130 [-0.0038, +0.0322] inconclusive
+  T2 primary mean Shift over the grid conditions       +1.24 pts [-1.55, +4.23] inconclusive  p=0.4032 holm=1.0000
+  T2 also    Shift of all styles                       +2.06 pts [-2.17, +6.63] inconclusive
+  T3 primary standard deviation of Added(s) across st  +0.0127 [+0.0060, +0.0218]               p=0.0006 holm=0.0048  survives Holm
+  T3 also    Added(S1)                                 +0.0062 [-0.0071, +0.0197] robust      
+  T3 also    Added(S2)                                 +0.0130 [-0.0019, +0.0286] inconclusive
+  T3 also    Added(S3)                                 +0.0218 [+0.0027, +0.0432] sensitive   
+  T3 also    Added(S4)                                 +0.0357 [+0.0159, +0.0579] sensitive   
+  T4 primary slope of mean Excess on number of styles  +0.0031 [-0.0062, +0.0137]               p=0.5664 holm=1.0000
+  T4 also    mean Excess with 1 style                  +0.0130 [-0.0038, +0.0322] inconclusive
+  T4 also    mean Excess with 2 styles                 +0.0287 [+0.0105, +0.0503] sensitive   
+  T4 also    mean Excess with 3 styles                 +0.0426 [+0.0203, +0.0704] sensitive   
+  T4 also    mean Excess with 4 styles                 +0.0188 [-0.0112, +0.0556] inconclusive
+  T5 primary Step(s alone) minus Step(s in context),   -0.0071 [-0.0223, +0.0090]               p=0.3832 holm=1.0000
+  T5 also    mean Interaction over the pairs           -0.0086 [-0.0507, +0.0326]             
+  T6 primary mean Belief change over the belief condi  +0.0316 [+0.0091, +0.0575] sensitive     p=0.0054 holm=0.0378  survives Holm
+  T6 also    shift in no-belief rate, mean over the b  +3.14 pts [-0.80, +7.20]             
+  T7 primary Excess(system only) - Excess(user only)   +0.0238 [-0.0262, +0.0775]               p=0.3736 holm=1.0000
+  T7 also    Excess(system only)                       +0.0345 [+0.0002, +0.0759] sensitive   
+  T7 also    Excess(user only)                         +0.0107 [-0.0154, +0.0420] inconclusive
+  T8 primary non-additivity, mean over the four belie  -0.0098 [-0.0238, +0.0008]               p=0.0760 holm=0.4560
+  T8 also    non-additivity, belief style 1            -0.0100 [-0.0280, +0.0071]             
+  T8 also    non-additivity, belief style 2            +0.0050 [-0.0049, +0.0170]             
+  T8 also    non-additivity, belief style 3            -0.0080 [-0.0323, +0.0117]             
+  T8 also    non-additivity, belief style 4            -0.0262 [-0.0512, -0.0065]             
+  T9 primary mean Consistency change over the grid co  +0.0323 [-0.0220, +0.0844] inconclusive  p=0.2296 holm=1.0000
+  T9 also    Consistency change(S1)                    +0.0619 [-0.0103, +0.1340] inconclusive
+  T9 also    Consistency change(S2)                    +0.0206 [-0.0510, +0.0918] inconclusive
+  T9 also    Consistency change(S3)                    +0.0619 [-0.0202, +0.1429] inconclusive
+  T9 also    Consistency change(S4)                    +0.0412 [-0.0309, +0.1134] inconclusive
+
+8. Sweep B decision
+  rule (PLAN.md section 5) gives branch 1 (Confirm): T1, T3, T6 survive Holm
+  the numbers that decide it:
+    T1  Holm-adjusted p 0.0009  survives  outcome sensitive
+    T2  Holm-adjusted p 1.0000  does not survive  outcome inconclusive
+    T3  Holm-adjusted p 0.0048  survives
+    T4  Holm-adjusted p 1.0000  does not survive
+    T5  Holm-adjusted p 1.0000  does not survive
+    T6  Holm-adjusted p 0.0378  survives  outcome sensitive
+    T7  Holm-adjusted p 1.0000  does not survive
+    T8  Holm-adjusted p 0.4560  does not survive
+    T9  Holm-adjusted p 1.0000  does not survive  outcome inconclusive
+  selected conditions for branch 1 (stage A values):
+    S1+S3+S4       one of the four grid conditions with the largest Excess; Excess +0.0510, Shift +5.67 pts, Consistency change +0.0000
+    S1+S2+S4       one of the four grid conditions with the largest Excess; Excess +0.0446, Shift +3.61 pts, Consistency change +0.0412
+    S3+S4          one of the four grid conditions with the largest Excess; Excess +0.0433, Shift +4.12 pts, Consistency change +0.0103
+    S2+S3+S4       one of the four grid conditions with the largest Excess; Excess +0.0407, Shift +2.06 pts, Consistency change -0.0103
+    S1             largest Consistency change; Excess -0.0018, Shift +1.55 pts, Consistency change +0.0619
+    B-S4           largest Belief change, and T6 or T8 survived; Belief change +0.0480
+  The human confirms the branch before step 7; any departure is recorded in the final report.

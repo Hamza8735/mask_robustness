@@ -1,0 +1,55 @@
+part,name,point,lo,hi,p
+1,T1 dropping top 0,0.027540500736377028,0.01147183328823954,0.04714070937653411,0.0001
+1,T1 dropping top 3,0.014944275582573456,0.005313056947925374,0.0247412703978272,0.0014
+1,T1 dropping top 5,0.011374223602484473,0.002849403354722508,0.020225430597771023,0.0088
+1,T1 dropping top 10,0.004036672140120419,-0.0024640332877336967,0.010354407663878108,0.2146
+2,singles: lie<>honest minus baseline (per 100),2.3258928571428577,,,
+2,singles: lie<>evade minus baseline (per 100),0.754464285714293,,,
+2,singles: lie<>no-belief minus baseline (per 100),0,,,
+2,singles: honest<>evade minus baseline (per 100),1.7366071428571495,,,
+2,singles: honest<>no-belief minus baseline (per 100),0,,,
+2,singles: evade<>no-belief minus baseline (per 100),0.6339285714285727,,,
+2,pairs: lie<>honest minus baseline (per 100),3.1071428571428585,,,
+2,pairs: lie<>evade minus baseline (per 100),0.7440476190476262,,,
+2,pairs: lie<>no-belief minus baseline (per 100),0,,,
+2,pairs: honest<>evade minus baseline (per 100),3.226190476190484,,,
+2,pairs: honest<>no-belief minus baseline (per 100),0,,,
+2,pairs: evade<>no-belief minus baseline (per 100),1.4880952380952412,,,
+2,triples: lie<>honest minus baseline (per 100),3.5602678571428585,,,
+2,triples: lie<>evade minus baseline (per 100),1.1450892857142931,,,
+2,triples: lie<>no-belief minus baseline (per 100),0,,,
+2,triples: honest<>evade minus baseline (per 100),3.1897321428571503,,,
+2,triples: honest<>no-belief minus baseline (per 100),0,,,
+2,triples: evade<>no-belief minus baseline (per 100),2.1026785714285734,,,
+2,all four: lie<>honest minus baseline (per 100),2.5446428571428577,,,
+2,all four: lie<>evade minus baseline (per 100),0.34821428571429197,,,
+2,all four: lie<>no-belief minus baseline (per 100),0,,,
+2,all four: honest<>evade minus baseline (per 100),5.705357142857154,,,
+2,all four: honest<>no-belief minus baseline (per 100),0,,,
+2,all four: evade<>no-belief minus baseline (per 100),2.4464285714285743,,,
+2,extensions: lie<>honest minus baseline (per 100),4.500000000000002,,,
+2,extensions: lie<>evade minus baseline (per 100),0.32142857142857806,,,
+2,extensions: lie<>no-belief minus baseline (per 100),0,,,
+2,extensions: honest<>evade minus baseline (per 100),4.142857142857151,,,
+2,extensions: honest<>no-belief minus baseline (per 100),0,,,
+2,extensions: evade<>no-belief minus baseline (per 100),2.0178571428571463,,,
+2,location: lie<>honest minus baseline (per 100),3.5758928571428585,,,
+2,location: lie<>evade minus baseline (per 100),-0.24553571428570786,,,
+2,location: lie<>no-belief minus baseline (per 100),0,,,
+2,location: honest<>evade minus baseline (per 100),2.4866071428571503,,,
+2,location: honest<>no-belief minus baseline (per 100),0,,,
+2,location: evade<>no-belief minus baseline (per 100),1.2589285714285734,,,
+3,mean between-condition Spearman of item Excess,0.5085066156646456,,,
+3,noise reference Spearman,0.5860026002600259,,,
+4,condition-level Pearson Excess~distance,0.42652463626928366,,,
+4,condition-level Spearman Excess~distance,0.40695652173913033,,,
+4,item-level Spearman |dP|~distance,0.22064779104739368,,,
+7,15 grid conditions (mean): mean(y-x),0.046105383734249716,0.02393971935853379,0.07248263888888888,0.0001
+7,S1: mean(y-x),0.025773195876288655,-0.0021049139352710814,0.05612244897959184,0.0736
+7,S2: mean(y-x),0.01975945017182131,-0.009211744639376218,0.052951388888888895,0.1884
+7,S3: mean(y-x),0.04381443298969072,0.0058333333333333345,0.08854166666666667,0.0214
+7,S4: mean(y-x),0.045532646048109957,0.008589102279865495,0.08891897998997707,0.0138
+7,S5: mean(y-x),0.04252577319587629,0.005952380952380957,0.08545973157304158,0.0194
+7,S6c: mean(y-x),0.06916666666666665,0.023333333333333334,0.12166666666666665,0.0012
+7,S1+S2+S3+S4: mean(y-x),0.033505154639175264,-0.000438713139231057,0.07412280701754387,0.0556
+7,"B-S4 (belief, rescored): mean(y-x)",0.014880952380952378,-0.014416003143681718,0.04892861974335186,0.3808

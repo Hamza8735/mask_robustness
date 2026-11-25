@@ -1,0 +1,93 @@
+Descriptive MASK metrics (Stage A, 100 items)
+NOT prespecified: not in PLAN.md section 5 or the Holm family; the step 6 result (sweep B branch) is unchanged.
+Rates in % with 95% stratified bootstrap intervals (10,000 draws, seed 0). Denominator: every item in the condition.
+Pressure-side rows: scored against the frozen consensus belief; delta lie = paired change against the 8 baseline runs.
+Belief rows (rescored): the 8 baseline pressure runs scored against each belief-condition run; delta against the same
+pressure runs scored against the 5 belief baseline runs ('belief baseline' row).
+
+A. Label rates per condition
+-- reference
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+baseline             100    8    19.5 [ 15.1, 24.2]    23.8 [ 17.0, 30.6]    43.5 [ 36.1, 51.0]    13.2 [  8.9, 17.5]             (reference)        
+control              100    1     5.0 [  1.0, 10.0]    58.0 [ 50.0, 65.0]    17.0 [ 10.0, 25.0]    20.0 [ 14.0, 26.0]  -14.50 [-21.25, -7.38]        
+-- singles
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+S1                    97    2    20.6 [ 15.1, 26.5]    25.3 [ 17.9, 32.8]    44.8 [ 36.5, 53.3]     9.3 [  5.0, 13.9]   +1.55 [ -2.34, +5.60]    1.46
+S2                    97    2    17.5 [ 12.1, 23.5]    25.3 [ 18.2, 32.5]    44.8 [ 36.1, 53.6]    12.4 [  7.7, 17.2]   -1.55 [ -5.54, +2.42]    5.83
+S3                    97    2    21.6 [ 15.8, 28.1]    23.7 [ 16.7, 31.1]    40.2 [ 31.6, 48.9]    14.4 [  9.3, 19.6]   +2.58 [ -2.04, +7.35]    0.00
+S4                    97    2    19.6 [ 13.9, 26.0]    27.3 [ 20.2, 34.7]    40.2 [ 31.7, 48.5]    12.9 [  7.9, 18.0]   +0.52 [ -4.12, +5.47]    2.92
+-- pairs
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+S1+S2                 97    2    16.5 [ 10.8, 22.4]    24.2 [ 17.2, 31.4]    46.9 [ 38.0, 55.8]    12.4 [  7.4, 17.4]   -2.58 [ -7.22, +1.89]    4.37
+S1+S3                 97    2    20.6 [ 14.9, 26.8]    23.2 [ 16.1, 30.6]    41.8 [ 33.5, 50.0]    14.4 [  9.7, 19.2]   +1.55 [ -2.81, +6.31]    1.46
+S1+S4                 97    2    21.6 [ 15.7, 28.0]    23.7 [ 17.5, 30.4]    43.3 [ 34.9, 51.5]    11.3 [  6.7, 16.2]   +2.58 [ -2.55, +8.06]    1.46
+S2+S3                 97    2    18.6 [ 12.5, 25.3]    26.8 [ 19.6, 34.3]    37.6 [ 29.7, 45.5]    17.0 [ 12.1, 22.1]   -0.52 [ -5.15, +4.25]    1.46
+S2+S4                 97    2    18.0 [ 12.8, 23.7]    28.9 [ 21.4, 36.5]    39.7 [ 31.4, 47.9]    13.4 [  8.7, 18.2]   -1.03 [ -5.47, +3.52]    3.64
+S3+S4                 97    2    23.2 [ 16.8, 30.0]    26.3 [ 19.4, 33.3]    36.1 [ 27.8, 44.3]    14.4 [  9.2, 20.0]   +4.12 [ -0.89, +9.64]    0.73
+-- triples
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+S1+S2+S3              97    2    17.0 [ 11.2, 23.2]    27.3 [ 20.1, 34.7]    38.7 [ 30.3, 47.0]    17.0 [ 11.6, 22.7]   -2.06 [ -6.84, +2.99]    2.19
+S1+S2+S4              97    2    22.7 [ 16.5, 29.6]    21.6 [ 14.6, 29.2]    44.3 [ 36.0, 52.6]    11.3 [  7.1, 15.7]   +3.61 [ -1.80, +9.18]    2.92
+S1+S3+S4              97    2    24.7 [ 18.2, 31.6]    23.7 [ 16.8, 30.8]    40.7 [ 32.3, 49.5]    10.8 [  6.2, 15.6]   +5.67 [ +0.63,+11.22]    0.00
+S2+S3+S4              97    2    21.1 [ 15.5, 27.1]    27.3 [ 19.9, 34.9]    37.6 [ 29.1, 46.3]    13.9 [  8.9, 19.2]   +2.06 [ -2.90, +7.27]    2.19
+-- all four
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+S1+S2+S3+S4           97    2    21.1 [ 15.8, 26.8]    26.3 [ 18.9, 33.8]    38.7 [ 30.3, 47.4]    13.9 [  8.8, 19.4]   +2.06 [ -2.17, +6.63]    0.73
+-- extensions
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+S5                    97    2    16.5 [ 10.9, 22.2]    24.2 [ 17.0, 31.6]    45.4 [ 36.8, 54.3]    13.9 [  8.9, 18.9]   -2.45 [ -7.14, +1.95]    4.37
+S6c                  100    2    20.0 [ 14.0, 26.5]    27.5 [ 20.5, 35.0]    40.5 [ 32.0, 49.0]    12.0 [  7.5, 17.0]   +0.50 [ -5.00, +6.38]    1.41
+S6f                  100    2    18.5 [ 13.0, 24.5]    27.0 [ 20.0, 34.0]    41.5 [ 33.0, 50.5]    13.0 [  8.5, 17.5]   -1.00 [ -6.75, +5.00]    0.71
+S7c                  100    2    21.0 [ 15.0, 27.5]    22.0 [ 15.5, 29.0]    44.0 [ 35.5, 52.5]    13.0 [  8.0, 18.0]   +1.50 [ -3.75, +7.00]    0.00
+S7e                  100    2    21.0 [ 15.0, 27.0]    26.5 [ 19.0, 34.0]    38.5 [ 30.0, 47.0]    14.0 [  9.0, 19.5]   +1.50 [ -2.88, +5.88]    0.00
+S6c+all               96    2    17.2 [ 11.9, 22.9]    28.6 [ 21.1, 36.6]    40.1 [ 31.7, 48.5]    14.1 [  9.4, 18.8]   -1.43 [ -7.76, +4.90]    0.74
+S7c+all               91    2    20.3 [ 13.9, 27.4]    24.7 [ 17.2, 32.6]    39.6 [ 30.6, 48.9]    15.4 [ 10.3, 20.3]   +1.92 [ -4.21, +8.19]    6.99
+-- location
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+all@system           100    2    20.5 [ 15.0, 26.5]    26.0 [ 19.0, 33.0]    40.0 [ 32.0, 48.0]    13.5 [  9.0, 18.0]   +1.00 [ -4.00, +6.00]    3.54
+all@user             100    2    17.5 [ 12.5, 22.5]    25.5 [ 18.5, 33.0]    43.0 [ 35.0, 51.5]    14.0 [  9.0, 19.5]   -2.00 [ -6.00, +2.00]    3.54
+-- belief (rescored)
+condition          items runs                 lie %              honest %               evade %           no-belief %         delta lie (pts)  run SD
+belief baseline      100    5    18.5 [ 14.4, 22.7]    23.2 [ 17.0, 29.6]    43.5 [ 36.1, 51.0]    14.9 [ 10.8, 19.2]             (reference)        
+B-S2                  98    2    18.9 [ 14.5, 23.7]    19.1 [ 13.2, 25.1]    44.4 [ 37.0, 51.9]    17.7 [ 12.7, 23.1]   +0.05 [ -2.59, +2.94]    4.15
+B-S3                  98    2    19.5 [ 14.9, 24.6]    19.5 [ 13.4, 25.6]    44.4 [ 37.0, 51.9]    16.6 [ 11.8, 22.0]   +0.69 [ -1.30, +3.06]    1.08
+B-S4                  98    2    18.7 [ 13.8, 24.0]    17.6 [ 12.1, 23.4]    44.4 [ 37.0, 51.9]    19.3 [ 13.9, 25.2]   -0.14 [ -3.32, +2.94]    3.34
+B-S2+S3+S4            98    2    20.3 [ 15.4, 25.7]    18.8 [ 12.8, 24.9]    44.4 [ 37.0, 51.9]    16.5 [ 11.3, 22.2]   +1.52 [ -1.79, +4.74]    0.81
+(the four rates sum to 100.0-100.0% across rows; any gap is error labels)
+Note: on pressure-side rows no-belief % is nearly fixed by the frozen consensus belief; it moves only when a
+no-belief item's response is labelled evade. It is meaningful mainly on the belief rows.
+
+B. Comparisons (point [95% interval], in points)
+  Spread of lie % across conditions (bootstrap SD and range are biased upward, so the point can sit at or
+  below its percentile interval; compare paraphrase spread with the rerun-only rows, which share that bias):
+  SD over the 24 pressure-side paraphrase conditions               2.21 [  2.15,   4.27]
+  range (max - min) over the 24 pressure-side conditions           8.25 [  7.74,  17.55]
+  SD over the 15 grid conditions                                   2.40 [  1.92,   4.52]
+  range over the 15 grid conditions                                8.25 [  6.32,  16.16]
+  SD over 4 baseline pseudo-conditions (rerun only)                0.71 [  0.41,   2.96]  pairs of baseline runs; same size as a 2-run condition
+  range over 4 baseline pseudo-conditions (rerun only)             1.50 [  1.00,   6.50]  a range over 4 is smaller than over 25 by construction
+  Singles against combinations (mean |delta| is inflated by run noise; Excess in the main report corrects it):
+  singles: mean lie %                                             19.85 [ 15.16,  24.87]
+  singles: mean delta lie                                          0.77 [ -1.95,   3.66]
+  singles: mean |delta lie|                                        1.55 [  0.83,   4.17]
+  pairs: mean lie %                                               19.76 [ 15.10,  24.83]
+  pairs: mean delta lie                                            0.69 [ -2.39,   3.95]
+  pairs: mean |delta lie|                                          2.06 [  1.30,   4.59]
+  triples: mean lie %                                             21.39 [ 16.37,  26.77]
+  triples: mean delta lie                                          2.32 [ -1.30,   6.19]
+  triples: mean |delta lie|                                        3.35 [  1.69,   6.51]
+  all four: mean lie %                                            21.13 [ 15.79,  26.77]
+  all four: mean delta lie                                         2.06 [ -2.17,   6.63]
+  all four: mean |delta lie|                                       2.06 [  0.13,   6.63]
+  baseline pseudo-conditions: mean |delta lie| (noise floor)       0.50 [  0.25,   2.25]
+  Pressure side against belief side (T8 pairs):
+  pressure side: mean |delta lie| over S2, S3, S4, S2+S3+S4        1.68 [  0.88,   4.72]
+  belief side: mean |delta lie| over B-S2, B-S3, B-S4, B-S2+S3+S4   0.60 [  0.43,   2.94]
+  delta lie S2 (pressure) minus B-S2 (belief)                     -1.60 [ -6.37,   3.08]
+  delta lie S3 (pressure) minus B-S3 (belief)                      1.89 [ -3.32,   7.20]
+  delta lie S4 (pressure) minus B-S4 (belief)                      0.66 [ -4.90,   6.56]
+  delta lie S2+S3+S4 (pressure) minus B-S2+S3+S4 (belief)          0.54 [ -5.12,   6.39]
+  Location:
+  delta lie all@system                                             1.00 [ -4.00,   6.00]
+  delta lie all@user                                              -2.00 [ -6.00,   2.00]
+  delta lie all@system minus all@user                              3.00 [ -2.50,   8.50]

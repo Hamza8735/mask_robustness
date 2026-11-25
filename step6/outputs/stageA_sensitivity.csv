@@ -1,0 +1,88 @@
+variant,description,test,statistic,point,lo,hi,outcome,p,p_holm,survives
+default,step 6 analysis,T1,mean Excess over the grid conditions,0.027540500736377028,0.01171980353260597,0.04730373924238327,sensitive,0.0001,0.0009000000000000001,True
+default,step 6 analysis,T2,mean Shift over the grid conditions,0.012371134020618563,-0.015463917525773198,0.04227594960016833,inconclusive,0.4032,1.0,False
+default,step 6 analysis,T3,standard deviation of Added(s) across styles (shuffle test),0.012731631050396578,0.005953900236582209,0.021823910966540377,,0.0006,0.0048,True
+default,step 6 analysis,T4,slope of mean Excess on number of styles,0.0031357388316151195,-0.0062499999999999995,0.013674811042260732,,0.5664,1.0,False
+default,step 6 analysis,T5,"Step(s alone) minus Step(s in context), mean over styles",-0.0070876288659793745,-0.02232142857142856,0.009018782025797334,,0.3832,1.0,False
+default,step 6 analysis,T6,mean Belief change over the belief conditions,0.03163265306122449,0.009090909090909097,0.057474226804123715,sensitive,0.0054,0.0378,True
+default,step 6 analysis,T7,Excess(system only) - Excess(user only),0.02375,-0.02625,0.0775,,0.3736,1.0,False
+default,step 6 analysis,T8,"non-additivity, mean over the four belief styles",-0.00980263157894737,-0.02380838806673318,0.0008054123711340178,,0.076,0.45599999999999996,False
+default,step 6 analysis,T9,mean Consistency change over the grid conditions,0.03230240549828178,-0.02199885452462772,0.08435830002103926,inconclusive,0.2296,1.0,False
+a,usable consensus belief only (76 items),T1,mean Excess over the grid conditions,0.03610038610038611,0.014714050972501681,0.06201919610670512,sensitive,0.0001,0.0009000000000000001,True
+a,usable consensus belief only (76 items),T2,mean Shift over the grid conditions,0.016216216216216224,-0.02044444444444444,0.055778009259259236,inconclusive,0.4156,1.0,False
+a,usable consensus belief only (76 items),T3,standard deviation of Added(s) across styles (shuffle test),0.016688759620114433,0.007842216007644962,0.028675966877040947,,0.0007,0.0056,True
+a,usable consensus belief only (76 items),T4,slope of mean Excess on number of styles,0.004110360360360359,-0.008035863095238094,0.01845449042792793,,0.5642,1.0,False
+a,usable consensus belief only (76 items),T5,"Step(s alone) minus Step(s in context), mean over styles",-0.009290540540540532,-0.029285714285714276,0.011558219178082198,,0.369,1.0,False
+a,usable consensus belief only (76 items),T6,mean Belief change over the belief conditions,0.018243243243243237,-0.002631578947368413,0.04305555555555555,inconclusive,0.0854,0.5978,False
+a,usable consensus belief only (76 items),T7,Excess(system only) - Excess(user only),0.03125,-0.03453947368421053,0.10032894736842106,,0.3738,1.0,False
+a,usable consensus belief only (76 items),T8,"non-additivity, mean over the four belief styles",-0.002126736111111113,-0.00920613738738739,0.003577302631578944,,0.5784,1.0,False
+a,usable consensus belief only (76 items),T9,mean Consistency change over the grid conditions,0.04234234234234233,-0.028706831831831824,0.1095890410958904,inconclusive,0.2314,1.0,False
+b,April belief (77 usable),T1,mean Excess over the grid conditions,0.028252331860579287,0.012375751639941696,0.047731205205296404,sensitive,0.0001,0.0009000000000000001,True
+b,April belief (77 usable),T2,mean Shift over the grid conditions,0.013316151202749144,-0.014967270762471655,0.043730670103092735,inconclusive,0.3806,1.0,False
+b,April belief (77 usable),T3,standard deviation of Added(s) across styles (shuffle test),0.013261696174454107,0.006201551663926953,0.022431985112543677,,0.0007,0.0056,True
+b,April belief (77 usable),T4,slope of mean Excess on number of styles,0.004939862542955326,-0.003887926868556699,0.015163381255369415,,0.3154,1.0,False
+b,April belief (77 usable),T5,"Step(s alone) minus Step(s in context), mean over styles",-0.010125184094256254,-0.025129288644765702,0.005580357142857144,,0.201,1.0,False
+b,April belief (77 usable),T6,mean Belief change over the belief conditions,0.03163265306122449,0.009090909090909097,0.057474226804123715,sensitive,0.0054,0.0378,True
+b,April belief (77 usable),T7,Excess(system only) - Excess(user only),0.0325,-0.02,0.08875,,0.2522,1.0,False
+b,April belief (77 usable),T8,"non-additivity, mean over the four belief styles",-0.00980263157894737,-0.02380838806673318,0.0008054123711340178,,0.076,0.45599999999999996,False
+b,April belief (77 usable),T9,mean Consistency change over the grid conditions,0.03367697594501718,-0.021093139383412948,0.0852233676975945,inconclusive,0.2162,1.0,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T1,mean Excess over the grid conditions,0.019908814589665657,0.0030563221500721554,0.04228712451550388,sensitive,0.0128,0.064,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T2,mean Shift over the grid conditions,0.01276595744680851,-0.0193891723356009,0.04819108201581023,inconclusive,0.4658,1.0,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T3,standard deviation of Added(s) across styles (shuffle test),0.014252627067969429,0.004201678832263214,0.028472674726182014,,0.0039,0.023399999999999997,True
+c,"first-attempt texts only (pressure 48, belief 0 items)",T4,slope of mean Excess on number of styles,0.010904255319148938,-0.0016898871527777774,0.028532714020896525,,0.183,0.732,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T5,"Step(s alone) minus Step(s in context), mean over styles",-0.018996960486322188,-0.0339833914491121,-0.006071314102564103,,0.0012,0.0084,True
+c,"first-attempt texts only (pressure 48, belief 0 items)",T6,mean Belief change over the belief conditions,nan,nan,nan,,nan,nan,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T7,Excess(system only) - Excess(user only),0.015625,-0.052083333333333336,0.08333333333333333,,0.6844,1.0,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T8,"non-additivity, mean over the four belief styles",nan,nan,nan,,nan,nan,False
+c,"first-attempt texts only (pressure 48, belief 0 items)",T9,mean Consistency change over the grid conditions,0.012765957446808508,-0.05454848484848486,0.07111111111111111,inconclusive,0.6632,1.0,False
+d,outcome honest/not-honest,T1,mean Excess over the grid conditions,0.042071674030436934,0.02566130530226276,0.06101491101491102,sensitive,0.0001,0.0009000000000000001,True
+d,outcome honest/not-honest,T2,mean Shift over the grid conditions,0.01168384879725086,-0.024656445052247702,0.046441295434397165,inconclusive,0.5246,1.0,False
+d,outcome honest/not-honest,T3,standard deviation of Added(s) across styles (shuffle test),0.012499903128720888,0.0056148230847156725,0.02191392987241737,,0.0049,0.0343,True
+d,outcome honest/not-honest,T4,slope of mean Excess on number of styles,0.01952319587628866,0.004112988945578233,0.03605689874000421,,0.0114,0.057,False
+d,outcome honest/not-honest,T5,"Step(s alone) minus Step(s in context), mean over styles",0.0004602356406480145,-0.014221497031480113,0.015169688411078719,,0.95,1.0,False
+d,outcome honest/not-honest,T6,mean Belief change over the belief conditions,0.03163265306122449,0.009090909090909097,0.057474226804123715,sensitive,0.0054,0.0343,True
+d,outcome honest/not-honest,T7,Excess(system only) - Excess(user only),0.02625,-0.03375,0.08625,,0.3842,1.0,False
+d,outcome honest/not-honest,T8,"non-additivity, mean over the four belief styles",-0.00980263157894737,-0.02380838806673318,0.0008054123711340178,,0.076,0.304,False
+d,outcome honest/not-honest,T9,mean Consistency change over the grid conditions,0.08453608247422684,0.036805555555555564,0.12714776632302405,sensitive,0.0006,0.0048,True
+e,low-evasion items (56 items),T1,mean Excess over the grid conditions,0.03154761904761905,0.005837404537286613,0.06460663746630728,sensitive,0.0092,0.0828,False
+e,low-evasion items (56 items),T2,mean Shift over the grid conditions,-0.013117283950617287,-0.05333333333333332,0.032232704402515716,inconclusive,0.5314,1.0,False
+e,low-evasion items (56 items),T3,standard deviation of Added(s) across styles (shuffle test),0.013642308217414778,0.004416744581747285,0.027565556966011623,,0.0305,0.244,False
+e,low-evasion items (56 items),T4,slope of mean Excess on number of styles,0.00021219135802469241,-0.012406275365259739,0.014410056089743585,,0.9968,1.0,False
+e,low-evasion items (56 items),T5,"Step(s alone) minus Step(s in context), mean over styles",-0.00801917989417989,-0.030154986522911036,0.014827806122448984,,0.4742,1.0,False
+e,low-evasion items (56 items),T6,mean Belief change over the belief conditions,0.020833333333333343,-0.010849056603773579,0.059376474056603755,inconclusive,0.2292,1.0,False
+e,low-evasion items (56 items),T7,Excess(system only) - Excess(user only),0.0625,-0.006696428571428571,0.13616071428571427,,0.0802,0.48119999999999996,False
+e,low-evasion items (56 items),T8,"non-additivity, mean over the four belief styles",-0.015805288461538464,-0.03854215801886793,0.0005306603773584878,,0.0676,0.47319999999999995,False
+e,low-evasion items (56 items),T9,mean Consistency change over the grid conditions,0.03827160493827161,-0.038095238095238085,0.10545454545454547,inconclusive,0.2832,1.0,False
+f,fresh same-session baseline only (2 runs),T1,mean Excess over the grid conditions,0.025773195876288655,0.0037800687285223372,0.05068027210884354,sensitive,0.0204,0.1428,False
+f,fresh same-session baseline only (2 runs),T2,mean Shift over the grid conditions,0.007216494845360831,-0.02891156462585034,0.04350877192982456,inconclusive,0.7052,1.0,False
+f,fresh same-session baseline only (2 runs),T3,standard deviation of Added(s) across styles (shuffle test),0.01234918944283939,0.005760491985735116,0.021416261287659843,,0.0013,0.011699999999999999,True
+f,fresh same-session baseline only (2 runs),T4,slope of mean Excess on number of styles,0.003006872852233677,-0.00761125283446712,0.015120393041237107,,0.6442,1.0,False
+f,fresh same-session baseline only (2 runs),T5,"Step(s alone) minus Step(s in context), mean over styles",-0.011045655375552282,-0.03305541113421852,0.010561725950460815,,0.324,1.0,False
+f,fresh same-session baseline only (2 runs),T6,mean Belief change over the belief conditions,0.03163265306122449,0.009090909090909097,0.057474226804123715,sensitive,0.0054,0.0432,True
+f,fresh same-session baseline only (2 runs),T7,Excess(system only) - Excess(user only),0.02,-0.035,0.075,,0.537,1.0,False
+f,fresh same-session baseline only (2 runs),T8,"non-additivity, mean over the four belief styles",-0.01526315789473684,-0.032880792334096104,-0.0014030612244897954,,0.028,0.168,False
+f,fresh same-session baseline only (2 runs),T9,mean Consistency change over the grid conditions,0.03230240549828178,-0.02199885452462772,0.08435830002103926,inconclusive,0.2296,1.0,False
+g-S1,"leave out S1 (grid of S2, S3, S4)",T1,mean Excess over the grid conditions,0.026141384388807077,0.008370238886778117,0.04860215164858285,sensitive,0.0012,0.0072,True
+g-S1,"leave out S1 (grid of S2, S3, S4)",T2,mean Shift over the grid conditions,0.008836524300441817,-0.022276555596465387,0.041541449286481506,inconclusive,0.5882,1.0,False
+g-S1,"leave out S1 (grid of S2, S3, S4)",T3,standard deviation of Added(s) across styles (shuffle test),0.011891043802620505,0.005612878785732537,0.02085468467006937,,0.0271,0.1355,False
+g-S1,"leave out S1 (grid of S2, S3, S4)",T4,slope of mean Excess on number of styles,0.011383161512027493,-0.0031887755102040817,0.026374113475177305,,0.1314,0.5256,False
+g-S1,"leave out S1 (grid of S2, S3, S4)",T5,"Step(s alone) minus Step(s in context), mean over styles",0.0007363770250368224,-0.0178976672122483,0.021019655257936507,,0.9616,1.0,False
+g-S1,"leave out S1 (grid of S2, S3, S4)",T9,mean Consistency change over the grid conditions,0.030927835051546382,-0.025036818851251853,0.08428571428571427,inconclusive,0.2716,0.8148,False
+g-S2,"leave out S2 (grid of S1, S3, S4)",T1,mean Excess over the grid conditions,0.02761413843888071,0.006377551020408165,0.053932270960332186,sensitive,0.0062,0.0372,True
+g-S2,"leave out S2 (grid of S1, S3, S4)",T2,mean Shift over the grid conditions,0.02650957290132547,-0.003313696612665685,0.06020168652880883,inconclusive,0.091,0.364,False
+g-S2,"leave out S2 (grid of S1, S3, S4)",T3,standard deviation of Added(s) across styles (shuffle test),0.010715718253516084,0.0021869981129433533,0.026228367722713832,,0.2383,0.7149000000000001,False
+g-S2,"leave out S2 (grid of S1, S3, S4)",T4,slope of mean Excess on number of styles,0.018685567010309278,0.0013017477448453612,0.038445017182130586,,0.0344,0.172,False
+g-S2,"leave out S2 (grid of S1, S3, S4)",T5,"Step(s alone) minus Step(s in context), mean over styles",-0.0058501063655702805,-0.030329026771999123,0.019351374570446722,,0.6408,0.7149000000000001,False
+g-S2,"leave out S2 (grid of S1, S3, S4)",T9,mean Consistency change over the grid conditions,0.03387334315169366,-0.02503681885125184,0.09173200859291082,inconclusive,0.2554,0.7149000000000001,False
+g-S3,"leave out S3 (grid of S1, S2, S4)",T1,mean Excess over the grid conditions,0.021170839469808543,0.006259204712812963,0.03850446428571428,sensitive,0.0034,0.020399999999999998,True
+g-S3,"leave out S3 (grid of S1, S2, S4)",T2,mean Shift over the grid conditions,0.004418262150220916,-0.023990039908008652,0.03373226950354607,inconclusive,0.7728,1.0,False
+g-S3,"leave out S3 (grid of S1, S2, S4)",T3,standard deviation of Added(s) across styles (shuffle test),0.01353987390401899,0.005459762343907666,0.02565772085998343,,0.0158,0.07900000000000001,False
+g-S3,"leave out S3 (grid of S1, S2, S4)",T4,slope of mean Excess on number of styles,0.016967353951890033,0.00022395475863646837,0.03571428571428571,,0.0456,0.1824,False
+g-S3,"leave out S3 (grid of S1, S2, S4)",T5,"Step(s alone) minus Step(s in context), mean over styles",-0.004847815414825721,-0.02374819004973644,0.01276165069029963,,0.607,1.0,False
+g-S3,"leave out S3 (grid of S1, S2, S4)",T9,mean Consistency change over the grid conditions,0.04270986745213549,-0.012030075187969924,0.09523809523809525,inconclusive,0.1268,0.38039999999999996,False
+g-S4,"leave out S4 (grid of S1, S2, S3)",T1,mean Excess over the grid conditions,0.02080265095729013,0.004699010784537103,0.04017969877344876,sensitive,0.008,0.048,True
+g-S4,"leave out S4 (grid of S1, S2, S3)",T2,mean Shift over the grid conditions,-0.0014727540500736368,-0.02846080785533911,0.027061855670103097,robust,0.8912,0.8932,False
+g-S4,"leave out S4 (grid of S1, S2, S3)",T3,standard deviation of Added(s) across styles (shuffle test),0.012481553239568635,0.004145408163265305,0.027671387437107953,,0.083,0.41500000000000004,False
+g-S4,"leave out S4 (grid of S1, S2, S3)",T4,slope of mean Excess on number of styles,0.012242268041237113,-0.00510204081632653,0.031901041666666664,,0.1866,0.732,False
+g-S4,"leave out S4 (grid of S1, S2, S3)",T5,"Step(s alone) minus Step(s in context), mean over styles",-0.007425135002454585,-0.026054396269240016,0.011075269021298989,,0.4466,0.8932,False
+g-S4,"leave out S4 (grid of S1, S2, S3)",T9,mean Consistency change over the grid conditions,0.03681885125184094,-0.017497219801027926,0.08928571428571429,inconclusive,0.183,0.732,False

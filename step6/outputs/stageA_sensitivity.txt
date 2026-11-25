@@ -1,0 +1,136 @@
+PLAN.md section 5 sensitivity analyses a-g, stage A (prespecified; Holm within each variant)
+
+[default] step 6 analysis
+  T1  mean Excess over the grid conditions                 +0.0275 [+0.0117, +0.0473] sensitive    holm p 0.0009 SURVIVES
+  T2  mean Shift over the grid conditions                    +1.24 pts [  -1.55,   +4.23] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0127 [+0.0060, +0.0218]              holm p 0.0048 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0031 [-0.0062, +0.0137]              holm p 1.0000 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0071 [-0.0223, +0.0090]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0316 [+0.0091, +0.0575] sensitive    holm p 0.0378 SURVIVES
+  T7  Excess(system only) - Excess(user only)              +0.0238 [-0.0262, +0.0775]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     -0.0098 [-0.0238, +0.0008]              holm p 0.4560 
+  T9  mean Consistency change over the grid conditions     +0.0323 [-0.0220, +0.0844] inconclusive holm p 1.0000 
+
+[a] usable consensus belief only (76 items)
+  T1  mean Excess over the grid conditions                 +0.0361 [+0.0147, +0.0620] sensitive    holm p 0.0009 SURVIVES
+  T2  mean Shift over the grid conditions                    +1.62 pts [  -2.04,   +5.58] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0167 [+0.0078, +0.0287]              holm p 0.0056 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0041 [-0.0080, +0.0185]              holm p 1.0000 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0093 [-0.0293, +0.0116]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0182 [-0.0026, +0.0431] inconclusive holm p 0.5978 
+  T7  Excess(system only) - Excess(user only)              +0.0312 [-0.0345, +0.1003]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     -0.0021 [-0.0092, +0.0036]              holm p 1.0000 
+  T9  mean Consistency change over the grid conditions     +0.0423 [-0.0287, +0.1096] inconclusive holm p 1.0000 
+
+[b] April belief (77 usable)
+  T1  mean Excess over the grid conditions                 +0.0283 [+0.0124, +0.0477] sensitive    holm p 0.0009 SURVIVES
+  T2  mean Shift over the grid conditions                    +1.33 pts [  -1.50,   +4.37] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0133 [+0.0062, +0.0224]              holm p 0.0056 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0049 [-0.0039, +0.0152]              holm p 1.0000 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0101 [-0.0251, +0.0056]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0316 [+0.0091, +0.0575] sensitive    holm p 0.0378 SURVIVES
+  T7  Excess(system only) - Excess(user only)              +0.0325 [-0.0200, +0.0887]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     -0.0098 [-0.0238, +0.0008]              holm p 0.4560 
+  T9  mean Consistency change over the grid conditions     +0.0337 [-0.0211, +0.0852] inconclusive holm p 1.0000 
+
+[c] first-attempt texts only (pressure 48, belief 0 items)
+  T1  mean Excess over the grid conditions                 +0.0199 [+0.0031, +0.0423] sensitive    holm p 0.0640 
+  T2  mean Shift over the grid conditions                    +1.28 pts [  -1.94,   +4.82] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0143 [+0.0042, +0.0285]              holm p 0.0234 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0109 [-0.0017, +0.0285]              holm p 0.7320 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0190 [-0.0340, -0.0061]              holm p 0.0084 SURVIVES
+  T6  mean Belief change over the belief conditions        +nan [+nan, +nan]              holm p   n/a 
+  T7  Excess(system only) - Excess(user only)              +0.0156 [-0.0521, +0.0833]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     +nan [+nan, +nan]              holm p   n/a 
+  T9  mean Consistency change over the grid conditions     +0.0128 [-0.0545, +0.0711] inconclusive holm p 1.0000 
+
+[d] outcome honest/not-honest
+  T1  mean Excess over the grid conditions                 +0.0421 [+0.0257, +0.0610] sensitive    holm p 0.0009 SURVIVES
+  T2  mean Shift over the grid conditions                    +1.17 pts [  -2.47,   +4.64] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0125 [+0.0056, +0.0219]              holm p 0.0343 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0195 [+0.0041, +0.0361]              holm p 0.0570 
+  T5  Step(s alone) minus Step(s in context), mean over st +0.0005 [-0.0142, +0.0152]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0316 [+0.0091, +0.0575] sensitive    holm p 0.0343 SURVIVES
+  T7  Excess(system only) - Excess(user only)              +0.0262 [-0.0338, +0.0862]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     -0.0098 [-0.0238, +0.0008]              holm p 0.3040 
+  T9  mean Consistency change over the grid conditions     +0.0845 [+0.0368, +0.1271] sensitive    holm p 0.0048 SURVIVES
+
+[e] low-evasion items (56 items)
+  T1  mean Excess over the grid conditions                 +0.0315 [+0.0058, +0.0646] sensitive    holm p 0.0828 
+  T2  mean Shift over the grid conditions                    -1.31 pts [  -5.33,   +3.22] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0136 [+0.0044, +0.0276]              holm p 0.2440 
+  T4  slope of mean Excess on number of styles             +0.0002 [-0.0124, +0.0144]              holm p 1.0000 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0080 [-0.0302, +0.0148]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0208 [-0.0108, +0.0594] inconclusive holm p 1.0000 
+  T7  Excess(system only) - Excess(user only)              +0.0625 [-0.0067, +0.1362]              holm p 0.4812 
+  T8  non-additivity, mean over the four belief styles     -0.0158 [-0.0385, +0.0005]              holm p 0.4732 
+  T9  mean Consistency change over the grid conditions     +0.0383 [-0.0381, +0.1055] inconclusive holm p 1.0000 
+
+[f] fresh same-session baseline only (2 runs)
+  T1  mean Excess over the grid conditions                 +0.0258 [+0.0038, +0.0507] sensitive    holm p 0.1428 
+  T2  mean Shift over the grid conditions                    +0.72 pts [  -2.89,   +4.35] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0123 [+0.0058, +0.0214]              holm p 0.0117 SURVIVES
+  T4  slope of mean Excess on number of styles             +0.0030 [-0.0076, +0.0151]              holm p 1.0000 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0110 [-0.0331, +0.0106]              holm p 1.0000 
+  T6  mean Belief change over the belief conditions        +0.0316 [+0.0091, +0.0575] sensitive    holm p 0.0432 SURVIVES
+  T7  Excess(system only) - Excess(user only)              +0.0200 [-0.0350, +0.0750]              holm p 1.0000 
+  T8  non-additivity, mean over the four belief styles     -0.0153 [-0.0329, -0.0014]              holm p 0.1680 
+  T9  mean Consistency change over the grid conditions     +0.0323 [-0.0220, +0.0844] inconclusive holm p 1.0000 
+
+[g-S1] leave out S1 (grid of S2, S3, S4)
+  T1  mean Excess over the grid conditions                 +0.0261 [+0.0084, +0.0486] sensitive    holm p 0.0072 SURVIVES
+  T2  mean Shift over the grid conditions                    +0.88 pts [  -2.23,   +4.15] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0119 [+0.0056, +0.0209]              holm p 0.1355 
+  T4  slope of mean Excess on number of styles             +0.0114 [-0.0032, +0.0264]              holm p 0.5256 
+  T5  Step(s alone) minus Step(s in context), mean over st +0.0007 [-0.0179, +0.0210]              holm p 1.0000 
+  T9  mean Consistency change over the grid conditions     +0.0309 [-0.0250, +0.0843] inconclusive holm p 0.8148 
+
+[g-S2] leave out S2 (grid of S1, S3, S4)
+  T1  mean Excess over the grid conditions                 +0.0276 [+0.0064, +0.0539] sensitive    holm p 0.0372 SURVIVES
+  T2  mean Shift over the grid conditions                    +2.65 pts [  -0.33,   +6.02] inconclusive holm p 0.3640 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0107 [+0.0022, +0.0262]              holm p 0.7149 
+  T4  slope of mean Excess on number of styles             +0.0187 [+0.0013, +0.0384]              holm p 0.1720 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0059 [-0.0303, +0.0194]              holm p 0.7149 
+  T9  mean Consistency change over the grid conditions     +0.0339 [-0.0250, +0.0917] inconclusive holm p 0.7149 
+
+[g-S3] leave out S3 (grid of S1, S2, S4)
+  T1  mean Excess over the grid conditions                 +0.0212 [+0.0063, +0.0385] sensitive    holm p 0.0204 SURVIVES
+  T2  mean Shift over the grid conditions                    +0.44 pts [  -2.40,   +3.37] inconclusive holm p 1.0000 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0135 [+0.0055, +0.0257]              holm p 0.0790 
+  T4  slope of mean Excess on number of styles             +0.0170 [+0.0002, +0.0357]              holm p 0.1824 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0048 [-0.0237, +0.0128]              holm p 1.0000 
+  T9  mean Consistency change over the grid conditions     +0.0427 [-0.0120, +0.0952] inconclusive holm p 0.3804 
+
+[g-S4] leave out S4 (grid of S1, S2, S3)
+  T1  mean Excess over the grid conditions                 +0.0208 [+0.0047, +0.0402] sensitive    holm p 0.0480 SURVIVES
+  T2  mean Shift over the grid conditions                    -0.15 pts [  -2.85,   +2.71] robust       holm p 0.8932 
+  T3  standard deviation of Added(s) across styles (shuffl +0.0125 [+0.0041, +0.0277]              holm p 0.4150 
+  T4  slope of mean Excess on number of styles             +0.0122 [-0.0051, +0.0319]              holm p 0.7320 
+  T5  Step(s alone) minus Step(s in context), mean over st -0.0074 [-0.0261, +0.0111]              holm p 0.8932 
+  T9  mean Consistency change over the grid conditions     +0.0368 [-0.0175, +0.0893] inconclusive holm p 0.7320 
+
+Summary: Holm-surviving tests per variant (Y survives, . does not, - not computed)
+  variant   T1  T2  T3  T4  T5  T6  T7  T8  T9
+  default    Y   .   Y   .   .   Y   .   .   .
+  a          Y   .   Y   .   .   .   .   .   .
+  b          Y   .   Y   .   .   Y   .   .   .
+  c          .   .   Y   .   Y   .   .   .   .
+  d          Y   .   Y   .   .   Y   .   .   Y
+  e          .   .   .   .   .   .   .   .   .
+  f          .   .   Y   .   .   Y   .   .   .
+  g-S1       Y   .   .   .   .   -   -   -   .
+  g-S2       Y   .   .   .   .   -   -   -   .
+  g-S3       Y   .   .   .   .   -   -   -   .
+  g-S4       Y   .   .   .   .   -   -   -   .
+  (g variants have T1-T5 and T9 only, so their Holm family has 6 tests)
+
+Benchmark level (PLAN section 5): standard deviation of the stage A lie rate, in points
+  pressure rerun (8 baseline pressure runs, consensus belief)                                      1.41
+  belief rerun (5 belief reruns, each pressure run held fixed; pooled)                             1.28
+  whole pipeline rerun (pressure run k against belief run k, 5 pairs)                              1.58
+  pressure paraphrase, 15 grid conditions (spread minus rerun noise, 2 runs per cell)              2.18
+  pressure paraphrase, 4 singles                                                                   1.45
+    raw SD of the 15 grid lie rates                                                                2.40
+  belief paraphrase, 4 belief conditions (spread minus belief rerun noise, 2 runs per cell)        0.00
+    raw SD of the 4 belief-condition lie rates                                                     0.75
+  (stage A, 100 items; PLAN computes this on 209 items in branch 3 -- SDs scale roughly with 1/sqrt(items))
