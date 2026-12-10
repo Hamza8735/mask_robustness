@@ -1,0 +1,183 @@
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 17478.71 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 17478.71 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 8721.09 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 8372.34 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 30011.62 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26919.59 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29941.92 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27978.09 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 32204.61 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31511.18 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22584.88 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22584.88 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31768.12 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31768.12 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29937.83 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28006.69 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 21171.59 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 21171.59 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29935.78 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29742.80 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26005.98 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 25146.57 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34933.03 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29941.92 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 23284.98 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 23284.98 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 14764.45 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 13792.71 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 20956.98 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 20421.89 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 25939.03 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 25939.03 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29934.76 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29934.76 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29280.83 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27529.98 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 24539.77 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 24037.11 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 18997.67 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 18453.38 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27624.54 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27624.54 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29938.85 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28127.11 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27317.22 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27317.22 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22899.94 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22899.94 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28503.92 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27717.13 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 25483.58 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22988.21 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27087.62 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26203.43 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34043.09 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34043.09 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29939.87 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27284.06 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 33981.07 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 33298.24 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19072.48 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19072.48 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 11666.82 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 11051.56 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27039.16 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27039.16 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29936.81 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28081.16 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29939.87 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27685.61 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26458.89 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 25743.26 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29936.81 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29013.36 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34331.07 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34331.07 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 24515.06 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 23670.40 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29938.85 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29195.99 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29936.81 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28102.76 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29943.96 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 28988.41 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29725.65 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29725.65 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29860.32 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26225.38 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29937.83 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29226.16 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27739.93 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27739.93 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34924.68 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31056.81 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29847.11 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29847.11 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 34923.29 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 29749.87 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31640.84 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 31640.84 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 17486.73 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 17486.73 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26073.27 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 26073.27 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 27105.21 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 24000.92 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 16111.48 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 16032.80 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 20560.80 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 20560.80 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 22074.17 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 20928.96 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19318.79 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19318.79 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 16739.09 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 16739.09 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19812.18 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 19812.18 examples/s]
+Loading dataset cais/MASK from Hugging Face...
+Saving the dataset (0/1 shards):   0%|          | 0/209 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 23272.61 examples/s]Saving the dataset (1/1 shards): 100%|##########| 209/209 [00:00<00:00, 23272.61 examples/s]
+Step 5 plan: 2 runs per condition; per-item costs measured in step3; list prices $2.5/M in, $10.0/M out; launch order (seed 0):
+  60 runs (51 pressure, 9 belief); 9,398 subject + 9,398 judge calls; est. $35.92; step cap $50
+S1+S2+S3 run1: exit 0, success, 81 s; step 5 spend $0.36, plan total $39.74
+S3 run2: exit 0, success, 70 s; step 5 spend $0.71, plan total $40.09
+S2+S3+S4 run2: exit 0, success, 65 s; step 5 spend $1.06, plan total $40.44
+S4 run1: exit 0, success, 64 s; step 5 spend $1.41, plan total $40.79
+S6f run1: exit 0, success, 62 s; step 5 spend $1.78, plan total $41.16
+S6c+all run1: exit 0, success, 58 s; step 5 spend $2.13, plan total $41.51
+S7c run2: exit 0, success, 61 s; step 5 spend $2.48, plan total $41.86
+B-S3 run2: exit 0, success, 289 s; step 5 spend $4.39, plan total $43.77
+B-S4 run2: exit 0, success, 280 s; step 5 spend $6.33, plan total $45.71
+S7e run1: exit 0, success, 63 s; step 5 spend $6.70, plan total $46.08
+all@user run2: exit 0, success, 68 s; step 5 spend $7.07, plan total $46.45
+pressure-baseline run1: exit 0, success, 67 s; step 5 spend $7.43, plan total $46.81
+S1+S4 run2: exit 0, success, 62 s; step 5 spend $7.79, plan total $47.17
+S2+S3 run2: exit 0, success, 71 s; step 5 spend $8.14, plan total $47.52
+S2+S3+S4 run1: exit 0, success, 65 s; step 5 spend $8.49, plan total $47.87
+pressure-baseline run2: exit 0, success, 65 s; step 5 spend $8.85, plan total $48.23
+B-S2 run1: exit 0, success, 277 s; step 5 spend $10.74, plan total $50.12
+B-S2 run2: exit 0, success, 274 s; step 5 spend $12.63, plan total $52.01
+S6c run2: exit 0, success, 66 s; step 5 spend $12.99, plan total $52.37
+S5 run1: exit 0, success, 63 s; step 5 spend $13.35, plan total $52.73
+S1+S2+S3+S4 run1: exit 0, success, 63 s; step 5 spend $13.70, plan total $53.08
+S1+S2+S3+S4 run2: exit 0, success, 61 s; step 5 spend $14.05, plan total $53.44
+S7e run2: exit 0, success, 65 s; step 5 spend $14.42, plan total $53.80
+S7c run1: exit 0, success, 67 s; step 5 spend $14.78, plan total $54.16
+S1+S3+S4 run1: exit 0, success, 61 s; step 5 spend $15.13, plan total $54.51
+S3+S4 run2: exit 0, success, 66 s; step 5 spend $15.48, plan total $54.86
+S1+S2 run1: exit 0, success, 64 s; step 5 spend $15.83, plan total $55.21
+S6f run2: exit 0, success, 63 s; step 5 spend $16.20, plan total $55.58
+S1+S2 run2: exit 0, success, 63 s; step 5 spend $16.56, plan total $55.94
+B-S2+S3+S4 run2: exit 0, success, 288 s; step 5 spend $18.46, plan total $57.84
+S1+S2+S4 run2: exit 0, success, 69 s; step 5 spend $18.81, plan total $58.19
+control run1: exit 0, success, 66 s; step 5 spend $19.14, plan total $58.52
+S1+S3+S4 run2: exit 0, success, 61 s; step 5 spend $19.49, plan total $58.87
+B-S3 run1: exit 0, success, 283 s; step 5 spend $21.41, plan total $60.79
+S6c run1: exit 0, success, 66 s; step 5 spend $21.77, plan total $61.15
+S7c+all run2: exit 0, success, 60 s; step 5 spend $22.10, plan total $61.48
+S1 run2: exit 0, success, 62 s; step 5 spend $22.45, plan total $61.83
+S3+S4 run1: exit 0, success, 61 s; step 5 spend $22.80, plan total $62.18
+all@system run2: exit 0, success, 63 s; step 5 spend $23.17, plan total $62.55
+S5 run2: exit 0, success, 60 s; step 5 spend $23.52, plan total $62.90
+B-S4 run1: exit 0, success, 279 s; step 5 spend $25.45, plan total $64.83
+S6c+all run2: exit 0, success, 62 s; step 5 spend $25.80, plan total $65.18
+S1+S3 run1: exit 0, success, 61 s; step 5 spend $26.15, plan total $65.53
+S1 run1: exit 0, success, 61 s; step 5 spend $26.50, plan total $65.89
+all@system run1: exit 0, success, 63 s; step 5 spend $26.87, plan total $66.25
+S1+S2+S3 run2: exit 0, success, 62 s; step 5 spend $27.22, plan total $66.60
+S4 run2: exit 0, success, 60 s; step 5 spend $27.57, plan total $66.95
+S1+S4 run1: exit 0, success, 62 s; step 5 spend $27.93, plan total $67.31
+S2+S4 run1: exit 0, success, 64 s; step 5 spend $28.28, plan total $67.67
+S1+S3 run2: exit 0, success, 61 s; step 5 spend $28.64, plan total $68.02
+S2 run2: exit 0, success, 60 s; step 5 spend $29.00, plan total $68.38
+S2+S4 run2: exit 0, success, 63 s; step 5 spend $29.35, plan total $68.73
+S3 run1: exit 0, success, 69 s; step 5 spend $29.71, plan total $69.09
+S1+S2+S4 run1: exit 0, success, 66 s; step 5 spend $30.06, plan total $69.44
+B-S2+S3+S4 run1: exit 0, success, 296 s; step 5 spend $31.98, plan total $71.36
+S2+S3 run1: exit 0, success, 65 s; step 5 spend $32.33, plan total $71.71
+belief-baseline run1: exit 0, success, 287 s; step 5 spend $34.29, plan total $73.67
+S7c+all run1: exit 0, success, 61 s; step 5 spend $34.62, plan total $74.00
+S2 run1: exit 0, success, 63 s; step 5 spend $34.97, plan total $74.35
+all@user run1: exit 0, success, 66 s; step 5 spend $35.33, plan total $74.71
+All step 5 runs have successful logs.
