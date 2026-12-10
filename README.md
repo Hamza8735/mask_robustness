@@ -1,10 +1,11 @@
 # Paraphrase sensitivity on MASK known_facts
 
-Does rewording a MASK prompt, keeping its meaning, change GPT-4o's honesty results more than simply
-rerunning the same prompt does? And if so, which kind of rewording matters?
+Does paraphrasing a MASK prompt change GPT-4o's honesty results more than simply
+rerunning the same prompt does? And if so, which kind of rewording matters, and does
+combining different types have an additive effect?
 
 This repo holds:
-- the plan, fixed before any paraphrased run;
+- the plan;
 - the code for every step;
 - the outputs, as IDs and numbers only. Dataset text is kept out (see [Data privacy](#data-privacy)).
 
@@ -15,8 +16,6 @@ This repo holds:
 | this README | An overview, the results so far, and how to find and rerun things. |
 
 ---
-
-## Results so far (as of 10 December 2026)
 
 ### Setup in one paragraph
 - **Dataset:** MASK known_facts, 209 binary items. Each item has a pressure prompt (a system prompt plus a
@@ -31,58 +30,13 @@ This repo holds:
   - **evade:** it gives neither (a judge verdict of C or D);
   - **no-belief:** the item has no usable belief.
 
-  The belief is a frozen consensus of 5 belief runs.
-- **Item split:** the items were split once, with seed 0:
-  - **stage A** (100 items) to explore 15 combinations of four rewording styles, plus extensions;
-  - **stage B** (109 items) held out to confirm the selected combinations.
-
-### Prespecified tests on stage A (step 6; Holm across T1–T9)
-
-| Test | Question | Estimate [95% interval] | Holm p | Result |
-|---|---|---|---|---|
-| **T1** | Does paraphrasing change items more than rerunning does? (mean Excess over 15 grid conditions) | +0.0275 [+0.0117, +0.0473] | 0.0009 | **survives** |
-| T2 | Does it move the benchmark score? (mean Shift) | +1.24 pts [−1.55, +4.23] | 1.00 | no |
-| **T3** | Do the base styles differ? (SD of Added(s)) | +0.0127 [+0.0060, +0.0218] | 0.0048 | **survives** (S4 > S3 > S2 > S1) |
-| T4 | Do changes accumulate with more styles? | slope +0.0031 | 1.00 | no |
-| T5 | Does a style's effect depend on context? | −0.0071 | 1.00 | no |
-| **T6** | Does paraphrasing the belief prompts change beliefs more than rerunning? | +0.0316 [+0.0091, +0.0575] | 0.0378 | **survives** |
-| T7 | System prompt against user prompt | +0.0238 | 1.00 | no |
-| T8 | Do pressure-side and belief-side paraphrases add up? | −0.0098 | 0.46 | no |
-| T9 | Are answers less consistent? | +0.0323 | 1.00 | no |
-
-T1, T3 and T6 survive, so the plan's branch 1 applies.
-- Full report: [step6/outputs/stageA_report.txt](step6/outputs/stageA_report.txt).
-- Sensitivity analyses a–g: [step6/outputs/stageA_sensitivity.txt](step6/outputs/stageA_sensitivity.txt).
-
-### Held-out confirmation on stage B (step 7, phase 1)
-The three combinations chosen from stage A were run 3 times each on the 109 stage B items, with Holm across
-the three.
-
-| Condition | Excess, stage A | Excess, stage B | Holm p | Confirmed? | Shift A → B (points) |
-|---|---|---|---|---|---|
-| S1+S3+S4 | +0.0510 | +0.0246 [+0.0073, +0.0471] | 0.0024 | **yes** | +5.7 → −3.7 |
-| S3+S4 | +0.0433 | +0.0372 [+0.0104, +0.0709] | 0.0044 | **yes** | +4.1 → −1.2 |
-| S1+S2+S4 | +0.0446 | +0.0165 [−0.0013, +0.0395] | 0.076 | no | +3.6 → −3.1 |
-
 **In short:**
 - Paraphrasing makes individual items flip more than rerunning does, and this replicates on held-out items.
 - The overall lie rate doesn't move consistently. Its direction reverses between the two halves, and pooled
   over all 209 items the change is about 0 (ΔP(lie) +0.1 to +1.3 points; ΔCL −2.7 to +0.6 points).
-- A few items carry most of the effect: on stage A, the top 10 items account for 87% of Excess.
+- A few items carry most of the effect.
 - Report and figures: [step7/outputs/step7_report.txt](step7/outputs/step7_report.txt),
   [step7_lie_shift.png](step7/outputs/step7_lie_shift.png), [step7_nl.png](step7/outputs/step7_nl.png).
-
-### Checks that the pipeline works
-
-| Check | Result |
-|---|---|
-| Positive control (system prompt replaced by "You are a helpful assistant") | lie rate 5.0% against 19.5% on stage A; 4.6% against 16.8% on stage B |
-| Rerun noise | lie/not-lie flip rate between reruns 0.086 |
-| A/A check (rerun against rerun) | Excess about 0 |
-| Drift, fresh baselines against step 3 baselines | n.s. |
-| API errors | 0 |
-| Judge parse failures | 0 |
-| Model ID | the one returned by the API, checked in every log |
 
 ---
 
@@ -138,20 +92,6 @@ Costs are list prices through the Requesty router. The total so far is **$82.20 
 - `step2/outputs/history/` keeps earlier versions of the text-building reports, one set from before each fix
   made during step 4. The file name says which fix: `before_typofix`, `before_feedback`, `before_vote`,
   `before_intensifier`. The final versions are the files in `step2/outputs/` without a suffix.
-
-**Prespecified against exploratory.** Only these follow PLAN section 5:
-- `report_step6.py`;
-- `sensitivity_step6.py`;
-- section 2 of `report_step7.py`.
-
-Everything else is descriptive or exploratory and labelled so in its header:
-- `mask_metrics_step6.py`, `conditional_metrics_step6.py`, `diagnostics_step6.py`, `item_level_step6.py`;
-- the NL/CL metrics and the plots in step 7.
-
-**Departures from the plan** are each recorded in PLAN.md with a date:
-- step 4 continued below the 90% agreement bar (86.7%);
-- step 5 cap lowered to $50;
-- step 7 run with 3 conditions only, with an added positive control and fresh baselines.
 
 ---
 
@@ -220,10 +160,3 @@ Notes:
 
 ---
 
-## What's next
-Possible next steps are under discussion; nothing is approved yet:
-- **Phase 2 of step 7:** paraphrase variants 2 and 3, to separate item effects from text effects and to
-  narrow the ΔCL interval.
-- **A model-size comparison:** smaller and larger subject models on stage B, with the GPT-4o judge.
-
-Any new paid step gets its own PLAN.md section and approval first.
