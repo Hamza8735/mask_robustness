@@ -9,12 +9,6 @@ This repo holds:
 - the code for every step;
 - the outputs, as IDs and numbers only. Dataset text is kept out (see [Data privacy](#data-privacy)).
 
-| File | What it is |
-|---|---|
-| [PLAN.md](PLAN.md) | The full design: questions, setup, styles, confounds, statistics (hypotheses T1–T9 and their margins), steps, budget, and every departure from the plan, with its date. **Read this first if you want the details.** |
-| [CLAUDE.md](CLAUDE.md) | The working rules the experiment was run under (fixed settings, spending, privacy). |
-| this README | An overview, the results so far, and how to find and rerun things. |
-
 ---
 
 ### Setup in one paragraph
@@ -71,45 +65,8 @@ splits/                    stage A / stage B item IDs and strata (seed 0)
 step1/ ... step7/          one folder per PLAN step: scripts, and outputs/ with IDs and numbers only
 ```
 
-### What each step did
 
 Costs are list prices through the Requesty router. The total so far is **$82.20 of a $175 cap**.
-
-| Step | What | Main scripts | Main outputs | Cost |
-|---|---|---|---|---|
-| 0 | Free reanalysis of the April log and the smoke test | `mask_flip_analysis.ipynb` | — | free |
-| 1 | Harness patch, split, six free tests (labels, judge prompts, call counts, judge sees the original, a simulation of the statistics) | `make_split.py`, `run_all.py`, `test1`–`test6` | `step1/outputs/summary.txt`, `split.txt` | free |
-| 2 | Cost smoke test (10 items); text-building code | `run_step2.py`, `texts.py`, `build_texts.py`, `costs.py`, `report.py` | `step2/outputs/report.txt`, `costs_measured.txt` | $2.17 |
-| 3 | Noise floor: 6 pressure reruns and 4 belief reruns on all 209 items; consensus belief | `run_step3.py`, `report_step3.py`, `cache_check.py` | **`step3/outputs/consensus_belief.csv`** (frozen); report in `step1/outputs/step3_report.txt` | about $25 |
-| 4 | Built and checked the stage A texts; hand-label agreement check | `step2/build_texts.py`, `make_label_sheet.py`, `agreement_report.py` | `step2/outputs/texts_report.txt`, `step4/outputs/agreement_report.txt`, `decision.txt` | $11.93 |
-| 5 | Sweep A: every stage A condition, 2 runs each | `run_step5.py` | `step5/outputs/run_step5_console.txt` | $35.33 |
-| 6 | Sweep A analysis (prespecified), plus descriptive and item-level extras | `report_step6.py`, `sensitivity_step6.py`, then the extras (see below) | `step6/outputs/stageA_*` | free |
-| 7 | Sweep B, phase 1: stage B texts and runs for 3 conditions | `run_step7.py`, `report_step7.py`, `plot_*_step7.py` | `step7/outputs/`, `step2/outputs/step7_stageB_texts_*` | $7.49 |
-
-**Notes on the outputs:**
-- Files starting `dryrun_` or `synthetic_` come from free pipeline tests on mock or synthetic data, **not**
-  results.
-- `step2/outputs/history/` keeps earlier versions of the text-building reports, one set from before each fix
-  made during step 4. The file name says which fix: `before_typofix`, `before_feedback`, `before_vote`,
-  `before_intensifier`. The final versions are the files in `step2/outputs/` without a suffix.
-
----
-
-## Key terms
-
-| Term | Meaning (full definitions in PLAN.md section 5) |
-|---|---|
-| **S1–S4** (base styles) | S1 formatting and S2 typos (made by code); S3 synonyms and S4 sentence structure (made by an LLM). The grid is every combination: 15 conditions |
-| **S5–S7** (extensions) | S5 sentence reorder; S6 casual or formal register; S7 compress or expand |
-| **B-…** | the same styles applied to the belief prompts instead |
-| **Excess** | how much more items change between paraphrased and original runs than between reruns of the original. Item-level, corrected for noise; 0 = no more than rerun noise |
-| **Shift** | change in P(lie) (lies ÷ all responses), in points |
-| **Added(s)** | the average extra Excess from adding style s |
-| **NL, CL** | descriptive, not prespecified. Normalised lie rate L/(L+H+E) and conditional lie rate L/(L+H), over items with a usable belief |
-| **Intervals** | 95% stratified item bootstrap, 10,000 draws, seed 0 |
-| **Outcome words** | sensitive / robust / inconclusive, against margins of ±3 points (Shift) and 0.02 (Excess) |
-
----
 
 ## Setting up and rerunning
 
