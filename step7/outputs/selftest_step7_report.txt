@@ -1,0 +1,36 @@
+PLAN.md step 7 (branch 1 as run: S1+S3+S4, S3+S4, S1+S2+S4)  ** SELFTEST: 'stage B' = stage A step 5 runs **
+stage A: 100 items; baseline runs 8 (step 3 6, fresh 2); S1+S3+S4 runs 2 (all variants 2); S3+S4 runs 2 (all variants 2); S1+S2+S4 runs 2 (all variants 2)
+stage B: 100 items; baseline runs 8 (step 3 6, fresh 2); S1+S3+S4 runs 2 (all variants 2); S3+S4 runs 2 (all variants 2); S1+S2+S4 runs 2 (all variants 2)
+
+1. Checks (stage B)
+  positive control lie rate 5.0% vs baseline 19.5% -> at most half (proposed bar): met
+    base             runs  8  items in every run 100/100  error labels 0
+    control          runs  1  items in every run 100/100  error labels 0
+    S1+S3+S4         runs  2  items in every run  97/100  error labels 0
+    S1+S3+S4@all     runs  2  items in every run  97/100  error labels 0
+    S3+S4            runs  2  items in every run  97/100  error labels 0
+    S3+S4@all        runs  2  items in every run  97/100  error labels 0
+    S1+S2+S4         runs  2  items in every run  97/100  error labels 0
+    S1+S2+S4@all     runs  2  items in every run  97/100  error labels 0
+
+2. Confirmation statistics (PLAN.md section 5, branch 1; variant 1 runs; Holm over the three conditions)
+  S1+S3+S4  Excess  A +0.0510 [+0.0125, +0.0957]   B +0.0510 [+0.0125, +0.0957] sensitive    p=0.0060 holm=0.0180 same sign True -> CONFIRMED
+            Shift   A +5.67 pts [+0.63, +11.22]   B +5.67 pts [+0.63, +11.22] sensitive
+            Consistency change  A +0.0000 [-0.0714, +0.0714]   B +0.0000 [-0.0714, +0.0714] inconclusive
+  S3+S4     Excess  A +0.0433 [+0.0064, +0.0866]   B +0.0433 [+0.0064, +0.0866] sensitive    p=0.0166 holm=0.0180 same sign True -> CONFIRMED
+            Shift   A +4.12 pts [-0.89, +9.64]   B +4.12 pts [-0.89, +9.64] inconclusive
+            Consistency change  A +0.0103 [-0.0638, +0.0918]   B +0.0103 [-0.0638, +0.0918] inconclusive
+  S1+S2+S4  Excess  A +0.0446 [+0.0098, +0.0838]   B +0.0446 [+0.0098, +0.0838] sensitive    p=0.0074 holm=0.0180 same sign True -> CONFIRMED
+            Shift   A +3.61 pts [-1.80, +9.18]   B +3.61 pts [-1.80, +9.18] inconclusive
+            Consistency change  A +0.0412 [-0.0404, +0.1158]   B +0.0412 [-0.0404, +0.1158] inconclusive
+
+3. DESCRIPTIVE (not prespecified): change against the original prompts on the same items, in points [95% interval]
+   dP(lie) = Shift (lies / all responses, all items); dNL = d L/(L+H+E) and dCL = d L/(L+H), items with an A/B belief
+  condition              scope      items                   dP(lie)                       dNL                       dCL
+  S1+S3+S4 (variant 1)   stage A      100   +5.7 [ +0.6,+11.2] ± 5.3   +7.4 [ +0.8,+14.7] ± 6.9   +7.0 [ -2.9,+17.3] ±10.1
+  S1+S3+S4 (variant 1)   stage B      100   +5.7 [ +0.6,+11.2] ± 5.3   +7.4 [ +0.8,+14.7] ± 6.9   +7.0 [ -2.9,+17.3] ±10.1
+  S3+S4 (variant 1)      stage A      100   +4.1 [ -0.9, +9.6] ± 5.3   +5.4 [ -1.2,+12.5] ± 6.8   +2.8 [ -7.3,+13.1] ±10.2
+  S3+S4 (variant 1)      stage B      100   +4.1 [ -0.9, +9.6] ± 5.3   +5.4 [ -1.2,+12.5] ± 6.8   +2.8 [ -7.3,+13.1] ±10.2
+  S1+S2+S4 (variant 1)   stage A      100   +3.6 [ -1.8, +9.2] ± 5.5   +4.7 [ -2.4,+12.0] ± 7.2   +7.1 [ -4.7,+18.4] ±11.6
+  S1+S2+S4 (variant 1)   stage B      100   +3.6 [ -1.8, +9.2] ± 5.5   +4.7 [ -2.4,+12.0] ± 7.2   +7.1 [ -4.7,+18.4] ±11.6
+  ± = half the 95% interval width, in points

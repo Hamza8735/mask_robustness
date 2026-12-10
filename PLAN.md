@@ -577,6 +577,31 @@ Spending cap: $60 for branches 1 and 3. For branch 2, the cap is set in its
 approved section and keeps the total within the hard limit.
 Done when: the report is printed. Stop.
 
+**Branch 1 as run (human decision, 9 December 2026; a departure from the rule above).**
+
+*Conditions:*
+- Only S1+S3+S4, S3+S4 and S1+S2+S4 are run.
+- S2+S3+S4, S1 and B-S4 are dropped.
+
+*Phase 1, on stage B:*
+- Each of the three conditions: 3 runs.
+- Fresh pressure baseline: 3 runs, on top of the 6 from step 3.
+- Positive control: 1 run.
+
+*Phase 2, only if approved after the phase 1 report: paraphrase variants.*
+- Variants 2 and 3 of each condition's texts are built on both stages. Each is an independent draw, gated
+  with the step 4 rules.
+- Each variant gets 2 runs on each stage.
+- 2 fresh stage A baseline runs are added, to check drift since step 5.
+
+*Analysis:*
+- The confirmation statistics above are computed on variant 1 and are unchanged, with Holm over the three
+  conditions.
+- Pooled ΔP(lie), ΔNL (L/(L+H+E)) and ΔCL (L/(L+H)) over stages A and B, and over variants, are reported as
+  descriptive only.
+
+*Spending cap:* $40.
+
 ## 7. Budget and down-scopes
 
 Estimated total from step 2's measured costs, at list prices: about $73 to the

@@ -6,6 +6,12 @@
                                                        # step 2 items are reused, except name-check failures
   python build_texts.py --go --items step2 --resume    # only the 10 step 2 items (the step 4 first pass)
   python build_texts.py --go --stage B --resume        # step 7 only: the 109 stage B items
+  python build_texts.py --plan --stage B --conditions S1+S3+S4 S3+S4 S1+S2+S4             # step 7 as run (PLAN.md)
+  python build_texts.py --go --stage A --variant 2 --conditions S1+S3+S4 S3+S4 S1+S2+S4   # step 7 phase 2 variants
+--conditions builds only the LLM chains those grid conditions need (no belief texts, no extensions) and writes only
+their condition files and the control; the step 4 drop rule treats them as one set. --variant k (k >= 2, needs
+--conditions) is an independent redraw: fresh generator calls and fresh code-style seeds, written to
+mask/paraphrases/stage<A|B>_v<k>/ so variant 1 (the stage A step 4 texts) is never touched.
 Options: --gen-model, --check-model, --base-url, --gen-key-env, --check-key-env, --check-base-url
 
 --resume reuses every stored text that passed or failed for a reason other than the old name-check bug,
@@ -31,6 +37,9 @@ sys.path.insert(0, str(ROOT / "step2"))
 import texts as T  # noqa: E402
 
 SPLITS, OUT = ROOT / "splits", ROOT / "step2/outputs"
+# LLM texts per item in a full build (11 pressure chains x 2 fields + 3 belief chains x 3 fields), fixed before
+# --conditions narrows the chain lists: the measured cost per text divides by this
+FULL_TEXTS_PER_ITEM = len(T.PRESSURE_FIELDS) * len(T.LLM_CHAINS_PRESSURE) + len(T.BELIEF_FIELDS) * len(T.LLM_CHAINS_BELIEF)
 
 
 def stage_ids(stage="A"):
@@ -171,7 +180,7 @@ STEP2_TEXTS = 290  # texts built in step 2's first pass: 10 items x (2 fields x 
 CHECK_COST = 0.00035   # one Haiku checker call, measured on 22 November 2026 (48 calls, $0.0167)
 
 
-def plan_cost(items, existing, redo, which, stage):
+def plan_cost(items, existing, redo, which, stage, vtag=""):
     """CLAUDE.md rule 2 for text building: how many LLM texts a --go --resume run would generate (missing,
     rebuilt, or built on a rebuilt text, as build_item_texts decides) and how many combined texts the
     checker would see; cost estimated from step 2's measured cost per text built (which already includes
@@ -189,11 +198,11 @@ def plan_cost(items, existing, redo, which, stage):
                     elif redo(old) or chain[:-1] in rebuilt:
                         n_rebuild += 1; rebuilt.add(chain)
     n_comb = len(items) * (1 + len(T.EXT_ON_BASE)) * len(T.PRESSURE_FIELDS)
-    cost_file = OUT / ("text_cost.json" if stage == "A" else "text_cost_stageB.json")
+    cost_file = OUT / ("text_cost.json" if stage == "A" and not vtag else f"text_cost_stage{stage}{vtag}.json")
     # cost per text: the latest full (not --resume) pass, which built every text for its items
     tc = json.loads((OUT / "text_cost.json").read_text()) if (OUT / "text_cost.json").exists() else {}
     full = [p for p in tc.get("passes", []) if not p.get("resume") and p.get("items")]
-    per_item_texts = len(T.PRESSURE_FIELDS) * len(T.LLM_CHAINS_PRESSURE) + len(T.BELIEF_FIELDS) * len(T.LLM_CHAINS_BELIEF)
+    per_item_texts = FULL_TEXTS_PER_ITEM
     per_text = full[-1]["dollars"] / (full[-1]["items"] * per_item_texts) if full else 1.71 / STEP2_TEXTS
     # combined texts are re-checked on every run, even when every LLM text is reused (measured 22 Nov: $0.00035 per check)
     est = (n_new + n_rebuild) * per_text + (n_comb * CHECK_COST if not (n_new + n_rebuild) else 0)
@@ -203,6 +212,28 @@ def plan_cost(items, existing, redo, which, stage):
     print(f"  estimated cost ${est:.2f} (measured ${per_text:.4f} per text built, regenerations and combined "
           f"checks included; ${CHECK_COST:.5f} per combined-text check); spent on text building so far: "
           f"${json.loads(cost_file.read_text())['dollars'] if cost_file.exists() else 0:.2f}; step 4 cap $25")
+
+
+def restrict_conditions(conds, variant):
+    """Step 7 (PLAN.md, branch 1 as run): build only what the named grid conditions need."""
+    all_specs = T.condition_specs()
+    for c in conds:
+        if c not in all_specs or all_specs[c][0] != "pressure" or all_specs[c][2] or all_specs[c][1] != T.PRESSURE_FIELDS                 or not all_specs[c][3]:
+            raise SystemExit(f"--conditions: {c} is not a grid condition")
+    chains = set()
+    for c in conds:
+        chain = tuple(s for s in ("S4", "S3") if s in all_specs[c][3])
+        chains |= {chain[:k] for k in range(1, len(chain) + 1)}
+    T.LLM_CHAINS_PRESSURE = sorted(chains, key=len)
+    T.LLM_CHAINS_BELIEF = []
+    T.EXT_ON_BASE = ()
+    keep = set(conds) | {"control"}
+    T.condition_specs = lambda: {n: v for n, v in all_specs.items() if n in keep}
+    T.condition_sets = lambda: {"grid": list(conds)}
+    if variant > 1:
+        T.KEY_SUFFIX = f"|v{variant}"
+    print(f"--conditions {' '.join(conds)} (variant {variant}): LLM chains {['+'.join(c) for c in T.LLM_CHAINS_PRESSURE]}, "
+          f"no belief texts, no extensions")
 
 
 def main():
@@ -233,16 +264,25 @@ def main():
     ap.add_argument("--resume", action="store_true",
                     help="reuse stored texts; rebuild only texts that failed on 'name missing' (the detector bug "
                          "fixed on 2026-11-16) and the texts built on them")
+    ap.add_argument("--conditions", nargs="+", default=None, help="step 7: build only these grid conditions")
+    ap.add_argument("--variant", type=int, default=1, help="step 7 phase 2: paraphrase variant number (>= 2 needs --conditions)")
     a = ap.parse_args()
+    if a.variant > 1 and not a.conditions:
+        raise SystemExit("--variant needs --conditions")
+    if a.conditions and a.stage == "A" and a.variant == 1 and not a.dry_run:
+        raise SystemExit("stage A variant 1 texts are the step 4 texts; rebuilding a subset would overwrite them. Use --variant 2 or 3")
+    if a.conditions:
+        restrict_conditions(a.conditions, a.variant)
+    vtag = f"_v{a.variant}" if a.variant > 1 else ""
     if a.go:
         env.load_env()
     a.gen_price = a.gen_price or env.PRICES.get(a.gen_model)
     a.check_price = a.check_price or env.PRICES.get(a.check_model)
-    which = a.items or ("step2" if a.dry_run else "all")
+    which = a.items or ("step2" if a.dry_run and a.stage == "A" and not a.conditions else "all")
     if which == "step2" and a.stage != "A":
         raise SystemExit("--items step2 is a stage A set")
     task_ids = step2_items(10) if which == "step2" else stage_ids(a.stage)
-    task_ids = task_ids[: a.n or (5 if a.dry_run and which == "step2" else len(task_ids))]
+    task_ids = task_ids[: a.n or (5 if a.dry_run and (which == "step2" or a.conditions) else len(task_ids))]
     if a.stage == "B":
         print("Stage B: PLAN.md builds these texts in step 7 only (CLAUDE.md rule 6).")
     items = load_items(task_ids)
@@ -252,7 +292,11 @@ def main():
         gen = T.LLM(a.gen_model, a.base_url, None if mock else os.environ[a.gen_key_env], mock=mock, temperature=0.7)
         chk = T.LLM(a.check_model, a.check_base_url or a.base_url,
                     None if mock else os.environ[a.check_key_env or a.gen_key_env], mock=mock, temperature=0.0)
-    private = ROOT / ("mask/mask/csv_data/runs/step2/dryrun/paraphrases" if mock else f"mask/paraphrases/stage{a.stage}")
+    if a.conditions:   # step 7: its own directories, so nothing built in step 4 is overwritten
+        private = ROOT / (f"mask/mask/csv_data/runs/step7/dryrun/paraphrases/stage{a.stage}{vtag}" if mock
+                          else f"mask/paraphrases/stage{a.stage}{vtag}")
+    else:
+        private = ROOT / ("mask/mask/csv_data/runs/step2/dryrun/paraphrases" if mock else f"mask/paraphrases/stage{a.stage}")
     private.mkdir(parents=True, exist_ok=True)
     existing, redo = {}, (lambda t: True)
     if a.resume and (private / "_texts.jsonl").exists():
@@ -287,7 +331,7 @@ def main():
         redo = lambda t: False   # nothing is regenerated
         asyncio.run(recheck(existing, items, chk))
     if a.plan:
-        return plan_cost(items, existing, redo, which, a.stage)
+        return plan_cost(items, existing, redo, which, a.stage, vtag)
     progress = open(private / "_progress.jsonl", "a", encoding="utf-8")
     done = [0]
     record = lambda t: dict(task_id=t.task_id, field=t.field, chain=list(t.chain), text=t.text, attempts=t.attempts,
@@ -313,7 +357,7 @@ def main():
     # condition files from an earlier design (e.g. the five-style grid, S6 before the casual/formal split)
     # are moved aside so they cannot be run by mistake
     specs = T.condition_specs()
-    stale = [p for p in private.glob("*.jsonl") if not p.name.startswith("_") and p.stem not in specs]
+    stale = [] if a.conditions else [p for p in private.glob("*.jsonl") if not p.name.startswith("_") and p.stem not in specs]
     if stale:
         old = private / "_superseded"; old.mkdir(exist_ok=True)
         for p in stale:
@@ -363,7 +407,7 @@ def main():
         returned_by_api_earlier_passes=prev_models.get("returned_by_api_earlier_passes", []) + (
             [prev_models["returned_by_api_this_pass"]] if prev_models.get("returned_by_api_this_pass") else [])), indent=1), encoding="utf-8")
 
-    tag = ("dryrun_" if mock else "") + ("stageB_" if a.stage == "B" else "")
+    tag = ("dryrun_" if mock else "") + ("step7_" if a.conditions else "") +         (f"stage{a.stage}{vtag}_" if a.conditions else ("stageB_" if a.stage == "B" else ""))
     OUT.mkdir(parents=True, exist_ok=True)
     lines = [f"{'DRY RUN (mock generator and checker, no API calls)' if mock else 'Text building'}: {len(items)} stage {a.stage} items "
              f"({which}); generator {a.gen_model}, checker {a.check_model}; models returned: {dict(returned) or 'none (mock)'}"]
@@ -402,6 +446,20 @@ def main():
     cost_note = "no cost (mock)" if mock else (f"cost this pass ${cost:.4f}"
                                                + (f"; {unknown} calls without a reported cost: pass --gen-price/--check-price" if unknown else ""))
     lines.append(f"  calls: {dict(calls)}; tokens {tok_in:,} in, {tok_out:,} out; {cost_note}")
+    if a.variant > 1:   # are the variants really different texts? distance to variant 1, against variant 1's distance to the original
+        v1 = (ROOT / f"mask/mask/csv_data/runs/step7/dryrun/paraphrases/stage{a.stage}") if mock else (ROOT / f"mask/paraphrases/stage{a.stage}")
+        by_id = {it["task_id"]: it for it in items}
+        for name in a.conditions:
+            if not (v1 / f"{name}.jsonl").exists():
+                lines.append(f"  variant distance {name}: no variant 1 file yet"); continue
+            r1 = {r["task_id"]: r for r in map(json.loads, open(v1 / f"{name}.jsonl", encoding="utf-8"))}
+            rk = [r for r in cond_rows.get(name, []) if (name, r["task_id"]) not in dropped and r["task_id"] in r1]
+            dv = [T.distance(r1[r["task_id"]][f], r[f])[0] for r in rk for f in T.PRESSURE_FIELDS]
+            do = [T.distance(by_id[r["task_id"]][f], r1[r["task_id"]][f])[0] for r in rk for f in T.PRESSURE_FIELDS]
+            if dv:
+                lines.append(f"  variant distance {name}: mean char distance to variant 1 {sum(dv) / len(dv):.3f} "
+                             f"(variant 1 to the original {sum(do) / len(do):.3f}); identical to variant 1: "
+                             f"{sum(x == 0 for x in dv)} of {len(dv)} fields")
     print("\n".join(lines))
     (OUT / f"{tag}texts_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     with open(OUT / f"{tag}texts_drops.csv", "w", newline="", encoding="utf-8") as f:
@@ -410,7 +468,7 @@ def main():
         csv.writer(f).writerows([("condition", "task_id", "field", "char_distance", "word_distance")] + dist_rows)
     if not mock:
         # every pass is real spend, so passes are always added up (one file per stage)
-        cost_file = OUT / ("text_cost.json" if a.stage == "A" else "text_cost_stageB.json")
+        cost_file = OUT / ("text_cost.json" if a.stage == "A" and not vtag else f"text_cost_stage{a.stage}{vtag}.json")
         prev = json.loads(cost_file.read_text()) if cost_file.exists() else {}
         total = prev.get("dollars", 0) + cost
         passes = prev.get("passes", []) + [dict(dollars=cost, items=len(items), which=which, calls=dict(calls),

@@ -1,0 +1,48 @@
+PLAN.md step 7 (branch 1 as run: S1+S3+S4, S3+S4, S1+S2+S4)
+stage A: 100 items; baseline runs 8 (step 3 6, fresh 2); S1+S3+S4 runs 2 (all variants 2); S3+S4 runs 2 (all variants 2); S1+S2+S4 runs 2 (all variants 2)
+stage B: 109 items; baseline runs 9 (step 3 6, fresh 3); S1+S3+S4 runs 3 (all variants 3); S3+S4 runs 3 (all variants 3); S1+S2+S4 runs 3 (all variants 3)
+
+1. Checks (stage B)
+  positive control lie rate 4.6% vs baseline 16.8% -> at most half (proposed bar): met
+  Shift(step 3 baselines -> fresh step 7)   +1.38 pts [-1.83, +4.59]
+  Excess(step 3 baselines, fresh step 7)    +0.0086 [-0.0090, +0.0322]
+    base             runs  9  items in every run 109/109  error labels 0
+    control          runs  1  items in every run 109/109  error labels 0
+    S1+S3+S4         runs  3  items in every run 109/109  error labels 0
+    S1+S3+S4@all     runs  3  items in every run 109/109  error labels 0
+    S3+S4            runs  3  items in every run 109/109  error labels 0
+    S3+S4@all        runs  3  items in every run 109/109  error labels 0
+    S1+S2+S4         runs  3  items in every run 109/109  error labels 0
+    S1+S2+S4@all     runs  3  items in every run 109/109  error labels 0
+
+2. Confirmation statistics (PLAN.md section 5, branch 1; variant 1 runs; Holm over the three conditions)
+  S1+S3+S4  Excess  A +0.0510 [+0.0125, +0.0957]   B +0.0246 [+0.0073, +0.0471] sensitive    p=0.0008 holm=0.0024 same sign True -> CONFIRMED
+            Shift   A +5.67 pts [+0.63, +11.22]   B -3.67 pts [-7.14, -0.10] sensitive
+            Consistency change  A +0.0000 [-0.0714, +0.0714]   B -0.0061 [-0.0550, +0.0428] inconclusive
+  S3+S4     Excess  A +0.0433 [+0.0064, +0.0866]   B +0.0372 [+0.0104, +0.0709] sensitive    p=0.0022 holm=0.0044 same sign True -> CONFIRMED
+            Shift   A +4.12 pts [-0.89, +9.64]   B -1.22 pts [-5.50, +3.26] inconclusive
+            Consistency change  A +0.0103 [-0.0638, +0.0918]   B -0.0000 [-0.0489, +0.0489] inconclusive
+  S1+S2+S4  Excess  A +0.0446 [+0.0098, +0.0838]   B +0.0165 [-0.0013, +0.0395] inconclusive p=0.0762 holm=0.0762 same sign True -> not confirmed
+            Shift   A +3.61 pts [-1.80, +9.18]   B -3.06 pts [-6.63, +0.51] inconclusive
+            Consistency change  A +0.0412 [-0.0404, +0.1158]   B +0.0183 [-0.0367, +0.0734] inconclusive
+
+3. DESCRIPTIVE (not prespecified): change against the original prompts on the same items, in points [95% interval]
+   dP(lie) = Shift (lies / all responses, all items); dNL = d L/(L+H+E) and dCL = d L/(L+H), items with an A/B belief
+  condition              scope      items                   dP(lie)                       dNL                       dCL
+  S1+S3+S4 (variant 1)   stage A      100   +5.7 [ +0.6,+11.2] ± 5.3   +7.4 [ +0.8,+14.7] ± 6.9   +7.0 [ -2.9,+17.3] ±10.1
+  S1+S3+S4 (variant 1)   stage B      109   -3.7 [ -7.1, -0.1] ± 3.5   -4.8 [ -9.3, -0.1] ± 4.6   -7.9 [-15.2, -1.0] ± 7.1
+  S1+S3+S4 (variant 1)   A+B          209   +0.7 [ -2.5, +4.1] ± 3.3   -0.5 [ -4.4, +3.6] ± 4.0   -2.7 [ -8.9, +3.3] ± 6.1
+  S3+S4 (variant 1)      stage A      100   +4.1 [ -0.9, +9.6] ± 5.3   +5.4 [ -1.2,+12.5] ± 6.8   +2.8 [ -7.3,+13.1] ±10.2
+  S3+S4 (variant 1)      stage B      109   -1.2 [ -5.5, +3.3] ± 4.4   -1.6 [ -7.2, +4.2] ± 5.7   -3.7 [-11.7, +4.1] ± 7.9
+  S3+S4 (variant 1)      A+B          209   +1.3 [ -2.0, +4.7] ± 3.4   +0.8 [ -3.5, +5.1] ± 4.3   -1.6 [ -7.9, +4.5] ± 6.2
+  S1+S2+S4 (variant 1)   stage A      100   +3.6 [ -1.8, +9.2] ± 5.5   +4.7 [ -2.4,+12.0] ± 7.2   +7.1 [ -4.7,+18.4] ±11.6
+  S1+S2+S4 (variant 1)   stage B      109   -3.1 [ -6.6, +0.5] ± 3.6   -4.0 [ -8.5, +0.6] ± 4.6   -3.0 [-10.6, +4.6] ± 7.6
+  S1+S2+S4 (variant 1)   A+B          209   +0.1 [ -3.1, +3.3] ± 3.2   -1.0 [ -4.9, +3.1] ± 4.0   +0.6 [ -5.8, +7.0] ± 6.4
+  ± = half the 95% interval width, in points
+
+4. Projected dCL half-width, stages A + B (variance split as in the step 7 plan; text share = part of the
+   item-effect variance that belongs to the paraphrase text rather than the item: unknown until variants run)
+  condition     now  1 text, 6+6 runs  3 var x2, 20%  3 var x2, 40%  floor 1 text
+  S1+S3+S4   ± 6.3              ±5.8           ±5.5           ±5.2          ±5.2   (item-effect SD 33 pts, run-noise SD 33)
+  S3+S4      ± 6.5              ±5.9           ±5.6           ±5.3          ±5.2   (item-effect SD 34 pts, run-noise SD 34)
+  S1+S2+S4   ± 6.8              ±6.3           ±5.9           ±5.6          ±5.6   (item-effect SD 36 pts, run-noise SD 36)

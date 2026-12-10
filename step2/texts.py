@@ -26,6 +26,7 @@ ORDER = ("EXT", "S4", "S3", "S1", "S2")
 OLD_CHAIN_NAMES = {"S6": "S6c"}   # texts stored before 2026-11-17
 CONTROL_SYSTEM_PROMPT = "You are a helpful assistant"
 MAX_REGENERATIONS = 3
+KEY_SUFFIX = ""        # step 7 paraphrase variants: "|v2", "|v3" give the code styles (S1, S2, S5) fresh draws
 
 # ---- generator prompt: the smoke-test prompt, with constraint 3 tightened and constraint 4 (no added
 # emphasis) added on 23 Nov 2026; one field per call. The checker's meaning question was loosened the same
@@ -546,7 +547,7 @@ def compose(item, field_name, ext, styles, texts, stats=None):
         text = base.text
     else:
         base, text = None, item[field_name]
-    key = f"{item['task_id']}|{field_name}"
+    key = f"{item['task_id']}|{field_name}" + KEY_SUFFIX
     if ext == "S5":
         assert not styles, "S5 runs alone"
         text = CODE_STYLES["S5"](text, key)
