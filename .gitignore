@@ -21,3 +21,6 @@ inspect_evals/
 mask/.git/
 # clone of CAIS/mask (public code); its local smoke-test changes are in step1/mask_repo_smoke_test.patch
 mask/
+
+# Inspect's default log folder (real logs go under mask/mask/csv_data/runs/, which is ignored above)
+logs/
