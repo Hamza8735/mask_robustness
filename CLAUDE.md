@@ -67,6 +67,10 @@ on one step per session.
   reruns; `--limit 5` for the dry run. The judge sees the original prompts unless
   `-T judge_prompts=subject` is set.
 - Step 2: `step2/` (`check_models.py`, `build_texts.py`, `run_step2.py`, `report.py`, `costs.py`).
+- Step 7 extension (S1-S4 alone on stage B): `step7/run_step7_ext.py` (gates, smoke, runs), `report_step7_ext.py`,
+  `review_texts_ext.py` (private page); gate results in `step7/outputs/ext_verify.txt`; logs in `runs/step7/stageB_ext/`
+  (smoke test in `stageB_ext_smoke/`, never analysed). Texts: `step2/build_texts.py ... --set-name ext`.
+- Step 8: `step8/` (`run_step8.py`, `consensus_step8.py`, `report_step8.py`); logs in `runs/step8/<model>/`.
 - Split: `splits/stageA.csv`, `splits/stageB.csv` (task_id, sample_id, stratum); `*_task_ids.txt` for `ids_file`.
 - Step 1 tests: `step1/run_all.py` (free); outputs in `step1/outputs/`.
   Smoke test only (superseded; judge saw paraphrased prompts, unpinned model alias):

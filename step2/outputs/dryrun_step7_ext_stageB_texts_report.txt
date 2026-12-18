@@ -1,0 +1,10 @@
+DRY RUN (mock generator and checker, no API calls): 5 stage B items (all); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'vertex/gemini-3.8-flash': 21, 'anthropic/claude-haiku-5-5': 50}
+  LLM text               texts passed first try mean attempts
+  S3                        10     10         9          1.10
+  S4                        10     10        10          1.00
+  conditions written: 5 (4 pressure, 0 belief, control); item drops: 0; checker failures on combined texts: {}; typos redrawn because they made a real word: 5
+  items kept per condition: S1 5, S2 5, S3 5, S4 5, control 5
+  step 4 drop rule (sets drop items together; extensions drop items alone):
+    grid      set (4 conditions): 5 of 5 items kept
+    extensions losing more than 20% of items (condition dropped): none
+  calls: {'generate': 21, 'check': 50}; tokens 31,435 in, 2,384 out; no cost (mock)

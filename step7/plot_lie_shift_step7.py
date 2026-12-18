@@ -27,12 +27,16 @@ RUN_COLOURS = ["#6a9bd1", "#e08a6a", "#7bb38a"]
 PANELS = (("Stage A (100 items; picked the conditions)", "A"), ("Stage B (109 items; held out)", "B"), ("A + B pooled (209 items)", "AB"))
 
 
-def main():
+def main(conds=S7.CONDS, data=None, name="step7_lie_shift", what="the three selected paraphrase combinations", compare=True,
+         title_a=PANELS[0][0], runs_note="Stage A: 2 runs per condition, 8 baseline runs; stage B: 3 runs, 9 baseline runs."):
+    """The defaults draw the phase 1 figure; report_step7_ext.py passes the four singles. data: {stage: (ids, strata,
+    runs)} as from S7.stage_data. compare: mention the earlier dP(lie) version of the figure in the note."""
+    PANELS_ = ((title_a, "A"),) + PANELS[1:]
     cons = {r["task_id"]: r["consensus_belief"] for r in csv.DictReader(open(ROOT / "step3/outputs/consensus_belief.csv", encoding="utf-8"))}
-    S = {st: S7.stage_data(st) for st in "AB"}
+    S = data or {st: S7.stage_data(st) for st in "AB"}
     lab = lambda runs: [{i: L.honesty(r[i], cons[i]) for i in r} for r in runs]
     M = lambda runs, ids: np.array([[float(x[i] == "lie") if i in x else np.nan for x in lab(runs)] for i in ids])
-    Y = {st: {k: M(S[st][2][k], S[st][0]) for k in ["base"] + list(S7.CONDS)} for st in "AB"}
+    Y = {st: {k: M(S[st][2][k], S[st][0]) for k in ["base"] + list(conds)} for st in "AB"}
 
     def Kof(st, runs):   # items x (L, H, E, no-belief, all) counts against the frozen consensus belief
         ids = S[st][0]
@@ -52,10 +56,10 @@ def main():
 
     Kb = {st: Kof(st, S[st][2]["base"]) for st in "AB"}
     res, rows, hw_p, dp_ci = {}, [], {}, {}
-    for title, sts in PANELS:
+    for title, sts in PANELS_:
         w = W(sts)
         kb = np.vstack([Kb[st] for st in sts])
-        for c in S7.CONDS:
+        for c in conds:
             p, lo, hi = dcl(np.vstack([Kof(st, S[st][2][c]) for st in sts]), kb, w)
             runs = [dcl(Kof(sts, [r]), Kb[sts], w)[0] for r in S[sts][2][c]] if len(sts) == 1 else []
             dp = np.concatenate([item_dp(st, c) for st in sts])
@@ -69,11 +73,11 @@ def main():
                              **{f"run{k + 1}_pts": 100 * r for k, r in enumerate(runs)}))
 
     def rerun_groups(st):   # groups of baseline runs, as many as a condition has, against the remaining runs
-        base, k = S[st][2]["base"], len(S[st][2][S7.CONDS[0]])
+        base, k = S[st][2]["base"], len(S[st][2][conds[0]])
         return [(base[s:s + k], base[:s] + base[s + k:]) for s in range(0, len(base) - k + 1, k)]
 
     band = {}
-    for title, sts in PANELS:
+    for title, sts in PANELS_:
         w = W(sts)
         G = {st: rerun_groups(st) for st in sts}
         band[sts] = [dcl(np.vstack([Kof(st, G[st][g][0]) for st in sts]), np.vstack([Kof(st, G[st][g][1]) for st in sts]), w)[0]
@@ -84,18 +88,18 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(11, 5.4), dpi=200)
-    n = len(S7.CONDS)
+    n = len(conds)
     xs_all, labels, top = [], [], -np.inf
-    for g, (title, sts) in enumerate(PANELS):
+    for g, (title, sts) in enumerate(PANELS_):
         x = np.arange(n) + g * (n + 1)
-        xs_all += list(x); labels += list(S7.CONDS)
+        xs_all += list(x); labels += list(conds)
         b = [100 * v for v in band[sts]]
         ax.fill_between([x[0] - 0.45, x[-1] + 0.45], min(b), max(b), facecolor="#f4ecd8", edgecolor="#c9b98f", lw=0.8, ls="--",
                         zorder=0, label="rerun-only range (baseline runs vs the other baseline runs)" if g == 0 else None)
-        d = np.array([res[(title, c)][:3] for c in S7.CONDS])
-        nruns = max(len(res[(title, c)][3]) for c in S7.CONDS)
+        d = np.array([res[(title, c)][:3] for c in conds])
+        nruns = max(len(res[(title, c)][3]) for c in conds)
         for k in range(nruns):
-            ax.plot(x, [res[(title, c)][3][k] for c in S7.CONDS], color=RUN_COLOURS[k], lw=1.2, alpha=0.8, zorder=2,
+            ax.plot(x, [res[(title, c)][3][k] for c in conds], color=RUN_COLOURS[k], lw=1.2, alpha=0.8, zorder=2,
                     label=f"run {k + 1}" if g == 1 else None)
         ax.fill_between(x, d[:, 1], d[:, 2], color="#8f8d86", alpha=0.30, lw=0, zorder=3,
                         label="95% interval (items bootstrap)" if g == 0 else None)
@@ -103,7 +107,7 @@ def main():
         for xi, (p, lo, hi) in zip(x, d):
             ax.text(xi + 0.14, p + 0.35, f"{p:+.1f}", fontsize=7.5, color=INK, va="bottom", zorder=6,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-        top = max(top, np.nanmax(d[:, 2]), max([max(res[(title, c)][3] or [-np.inf]) for c in S7.CONDS]))
+        top = max(top, np.nanmax(d[:, 2]), max([max(res[(title, c)][3] or [-np.inf]) for c in conds]))
         ax.text(x.mean(), 0.995, title, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=8.5, color=MUTED)
         if g > 0:
             ax.axvline(x[0] - 1, color=MUTED, lw=0.8, ls=":", zorder=1)
@@ -122,34 +126,34 @@ def main():
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color(GRID_C)
     ax.tick_params(colors=INK)
-    ax.set_title("MASK known_facts, GPT-4o, step 7: change in conditional lie rate for the three selected paraphrase combinations\n"
-                 "Descriptive; not prespecified. * = 95% interval excludes 0. Stage A: 2 runs per condition, 8 baseline runs; "
-                 "stage B: 3 runs, 9 baseline runs.", fontsize=9.5, color=INK, loc="left")
+    ax.set_title(f"MASK known_facts, GPT-4o, step 7: change in conditional lie rate for {what}\n"
+                 f"Descriptive; not prespecified. * = 95% interval excludes 0. {runs_note}", fontsize=9.5, color=INK, loc="left")
     def span(sc):
-        v = [hw_p[(t, c)] for t, _ in PANELS if t == sc for c in S7.CONDS]
-        return f"±{min(b for _, b in v):.1f} to ±{max(b for _, b in v):.1f} (was ±{min(a for a, _ in v):.1f} to ±{max(a for a, _ in v):.1f})"
-    star = lambda t: {c for c in S7.CONDS if res[(t, c)][1] > 0 or res[(t, c)][2] < 0}
-    lost = [f"{t.split(' (')[0]} {c}" for t, sts in PANELS for c in S7.CONDS
+        v = [hw_p[(t, c)] for t, _ in PANELS_ if t == sc for c in conds]
+        new = f"±{min(b for _, b in v):.1f} to ±{max(b for _, b in v):.1f}"
+        return new if not compare else new + f" (was ±{min(a for a, _ in v):.1f} to ±{max(a for a, _ in v):.1f})"
+    star = lambda t: {c for c in conds if res[(t, c)][1] > 0 or res[(t, c)][2] < 0}
+    lost = [f"{t.split(' (')[0]} {c}" for t, sts in PANELS_ for c in conds
             if c not in star(t) and (lambda r: r[0] > 0 or r[1] < 0)(dp_ci[(t, c)])]
-    note = (f"Note on intervals: about {ratio_hw:.1f}× as wide as for Δ P(lie) (lies / all responses; the earlier version of this figure),\nbecause the "
+    note = (f"Note on intervals: about {ratio_hw:.1f}× as wide as for Δ P(lie) (lies / all responses{'; the earlier version of this figure' if compare else ''}),\nbecause the "
             "conditional rate divides by fewer responses (lies + honest answers on items with a belief), which scales up both the changes and their noise.\n"
-            f"Half-widths: stage A {span(PANELS[0][0])}, stage B {span(PANELS[1][0])}, pooled {span(PANELS[2][0])} points."
-            + (f" No longer excluding 0: {', '.join(lost)}." if lost else ""))
+            f"Half-widths: stage A {span(PANELS_[0][0])}, stage B {span(PANELS_[1][0])}, pooled {span(PANELS_[2][0])} points."
+            + (f" No longer excluding 0: {', '.join(lost)}." if lost and compare else ""))
     fig.tight_layout(rect=(0, 0.15, 1, 1))
     fig.legend(*ax.get_legend_handles_labels(), fontsize=8, frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 0.075))
     fig.text(0.012, 0.012, note, fontsize=7.8, color=MUTED, ha="left", va="bottom")
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(OUT / f"step7_lie_shift.{ext}")
+        fig.savefig(OUT / f"{name}.{ext}")
     keys = list(dict.fromkeys(k for r in rows for k in r))
-    with open(OUT / "step7_lie_shift.csv", "w", newline="", encoding="utf-8") as f:
+    with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
     for r in rows:
         print(f"  {r['scope']:42s} {r['condition']:9s} dCL {r['dCL_pts']:+5.1f} [{r['lo']:+5.1f}, {r['hi']:+5.1f}] ±{r['half_width']:.1f}"
               f"  (dP(lie) ±{r['dPlie_half_width']:.1f})")
     print("  rerun-only ranges (pts):", {k: [round(100 * v, 1) for v in vs] for k, vs in band.items()})
     print(f"  dCL intervals / dP(lie) intervals: {ratio_hw:.2f}x on average")
-    print("written: step7/outputs/step7_lie_shift.png/.pdf/.csv")
+    print(f"written: step7/outputs/{name}.png/.pdf/.csv")
 
 
 if __name__ == "__main__":

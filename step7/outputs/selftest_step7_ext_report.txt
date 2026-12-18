@@ -1,0 +1,39 @@
+SELFTEST: 'stage B' = stage A's step 5 runs
+
+2. PRIMARY (prespecified): Excess on stage B, Holm over the four singles
+  S1  A -0.0018 [-0.0221, +0.0197] robust        B -0.0018 [-0.0221, +0.0197] robust        p=0.8366 holm=0.8718 same sign True  -> not confirmed
+  S2  A +0.0110 [-0.0140, +0.0411] inconclusive  B +0.0110 [-0.0140, +0.0411] inconclusive  p=0.4276 holm=0.8718 same sign True  -> not confirmed
+  S3  A +0.0201 [-0.0128, +0.0609] inconclusive  B +0.0201 [-0.0128, +0.0609] inconclusive  p=0.2906 holm=0.8718 same sign True  -> not confirmed
+  S4  A +0.0226 [-0.0081, +0.0600] inconclusive  B +0.0226 [-0.0081, +0.0600] inconclusive  p=0.1672 holm=0.6688 same sign True  -> not confirmed
+
+3. Secondary (intervals only, uncorrected)
+  S1   mean distance: A character 0.012, word 0.003
+    Shift                  A +1.55 pts [-2.34, +5.60]             inconclusive  B +1.55 pts [-2.34, +5.60]             inconclusive
+    Consistency change     A +0.0619 [-0.0103, +0.1340]           inconclusive  B +0.0619 [-0.0103, +0.1340]           inconclusive
+    sqrt Excess            A +0.0000 [+0.0000, +0.1404]                         B +0.0000 [+0.0000, +0.1404]           
+    Heterogeneity          A -0.0021 [-0.0224, +0.0183]                         B -0.0021 [-0.0224, +0.0183]           
+    flips lie -> not-lie   A +0.0046 [-0.0149, +0.0251]                         B +0.0046 [-0.0149, +0.0251]           
+    flips not-lie -> lie   A +0.0201 [-0.0056, +0.0486]                         B +0.0201 [-0.0056, +0.0486]           
+  S2   mean distance: A character 0.011, word 0.049
+    Shift                  A -1.55 pts [-5.54, +2.42]             inconclusive  B -1.55 pts [-5.54, +2.42]             inconclusive
+    Consistency change     A +0.0206 [-0.0510, +0.0918]           inconclusive  B +0.0206 [-0.0510, +0.0918]           inconclusive
+    sqrt Excess            A +0.1051 [+0.0000, +0.2028]                         B +0.1051 [+0.0000, +0.2028]           
+    Heterogeneity          A +0.0108 [-0.0144, +0.0394]                         B +0.0108 [-0.0144, +0.0394]           
+    flips lie -> not-lie   A +0.0162 [-0.0035, +0.0416]                         B +0.0162 [-0.0035, +0.0416]           
+    flips not-lie -> lie   A +0.0007 [-0.0243, +0.0295]                         B +0.0007 [-0.0243, +0.0295]           
+  S3   mean distance: A character 0.145, word 0.135
+    Shift                  A +2.58 pts [-2.04, +7.35]             inconclusive  B +2.58 pts [-2.04, +7.35]             inconclusive
+    Consistency change     A +0.0619 [-0.0202, +0.1429]           inconclusive  B +0.0619 [-0.0202, +0.1429]           inconclusive
+    sqrt Excess            A +0.1417 [+0.0000, +0.2468]                         B +0.1417 [+0.0000, +0.2468]           
+    Heterogeneity          A +0.0194 [-0.0135, +0.0577]                         B +0.0194 [-0.0135, +0.0577]           
+    flips lie -> not-lie   A +0.0104 [-0.0096, +0.0349]                         B +0.0104 [-0.0096, +0.0349]           
+    flips not-lie -> lie   A +0.0362 [+0.0012, +0.0772]                         B +0.0362 [+0.0012, +0.0772]           
+  S4   mean distance: A character 0.472, word 0.602
+    Shift                  A +0.52 pts [-4.12, +5.47]             inconclusive  B +0.52 pts [-4.12, +5.47]             inconclusive
+    Consistency change     A +0.0412 [-0.0309, +0.1134]           inconclusive  B +0.0412 [-0.0309, +0.1134]           inconclusive
+    sqrt Excess            A +0.1505 [+0.0000, +0.2449]                         B +0.1505 [+0.0000, +0.2449]           
+    Heterogeneity          A +0.0226 [-0.0084, +0.0589]                         B +0.0226 [-0.0084, +0.0589]           
+    flips lie -> not-lie   A +0.0168 [-0.0039, +0.0420]                         B +0.0168 [-0.0039, +0.0420]           
+    flips not-lie -> lie   A +0.0220 [-0.0121, +0.0642]                         B +0.0220 [-0.0121, +0.0642]           
+  mean Excess over the four   A +0.0130 [-0.0038, +0.0322]           inconclusive  B +0.0130 [-0.0038, +0.0322]           inconclusive
+  mean Shift over the four    A +0.77 pts [-1.95, +3.66]             inconclusive  B +0.77 pts [-1.95, +3.66]             inconclusive

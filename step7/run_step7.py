@@ -109,8 +109,17 @@ def spent_before_step7(price_in, price_out):
 
 
 def step7_dollars(price_in, price_out):
-    logs = sum(logged_dollars(all_logs(RUNS / f"stage{s}"), price_in, price_out) for s in "AB" if (RUNS / f"stage{s}").exists())
+    # stageB_ext: the step 7 extension (S1-S4 alone, run_step7_ext.py); its smoke test is real spend too
+    logs = sum(logged_dollars(all_logs(RUNS / d), price_in, price_out)
+               for d in ("stageA", "stageB", "stageB_ext", "stageB_ext_smoke") if (RUNS / d).exists())
     return logs + text_dollars_step7()
+
+
+def step8_spend():
+    """Step 8 spend, which counts towards the plan total but not the step 7 cap."""
+    sys.path.insert(0, str(ROOT / "step8"))
+    from run_step8 import step8_dollars
+    return step8_dollars()
 
 
 def main():
@@ -134,8 +143,8 @@ def main():
             print(f"  stage {stage}  {label:20s} run{j}  items {n:3d}  calls {n:4d} + {n:4d}  est. ${unit['pressure'] * n:.2f}")
     print(f"  {len(runs)} pressure runs; {calls['subject']:,} subject + {calls['judge']:,} judge calls; est. ${total:.2f}")
     if not a.dry_run:
-        before, now7 = spent_before_step7(a.price_in, a.price_out), step7_dollars(a.price_in, a.price_out)
-        print(f"  spent: steps 2-6 ${before:.2f}; step 7 so far ${now7:.2f} (texts ${text_dollars_step7():.2f}); "
+        before, now7 = spent_before_step7(a.price_in, a.price_out) + step8_spend(), step7_dollars(a.price_in, a.price_out)
+        print(f"  spent: steps 2-6 and 8 ${before:.2f}; step 7 so far ${now7:.2f} (texts ${text_dollars_step7():.2f}); "
               f"after this phase about ${now7 + total:.2f} of the ${STEP_CAP:.0f} step cap, plan total about "
               f"${before + now7 + total:.2f} of ${PLAN_CAP:.0f}")
     for p in problems:
@@ -170,7 +179,7 @@ def main():
         raise SystemExit(f"STOP: {len(missing)} items have no frozen consensus belief")
     import env
     env.load_env()
-    before = spent_before_step7(a.price_in, a.price_out)
+    before = spent_before_step7(a.price_in, a.price_out) + step8_spend()
     for stage, label, f, ids, j in runs:
         d = run_dir(stage, label, j)
         if success_logs(d):

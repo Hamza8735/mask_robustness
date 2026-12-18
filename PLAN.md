@@ -602,6 +602,46 @@ Done when: the report is printed. Stop.
 
 *Spending cap:* $40.
 
+**Step 7 extension: the four singles on stage B (human decision, 18 December 2026; a departure from the
+branch 1 rule, which would not have selected them).** Written before any text or run of this extension existed.
+Already seen when this was written: the stage B baselines and the three combined conditions of phase 1. Not seen:
+any stage B result for a single style.
+
+*Question:* do S1, S2, S3 and S4, each applied alone, change answers on held-out items more than rerunning does?
+
+*Texts:* S4 reuses the phase 1 rewrites. S1 and S2 are made by code. S3 alone needs 218 new LLM texts, gated with
+the step 4 rules (no new hand labels). An item whose text fails for one style is dropped from all four; stop and ask
+if more than 20% are dropped. The phase 1 condition files do not change.
+
+*Runs, on the 109 stage B items, in one random order (seed 73):* S1, S2, S3 and S4, 3 runs each; fresh pressure
+baseline, 3 runs; positive control, 1 run. Subject, judge, settings and the frozen consensus belief are unchanged.
+
+*Primary:* Excess of each single on stage B, Holm across the four. Confirmed if the Holm-adjusted p is below 0.05 and
+the estimate has the same sign as on stage A (so S1, whose stage A estimate is -0.0018, cannot be confirmed by a
+positive effect). Excess estimates a mean squared change, which cannot be below zero: if a style meets this rule with a
+negative estimate, the report says so and does not call it an effect. The baseline is all 12 stage B baseline runs: 6 from step 3, 3 from phase 1, 3 fresh. Phase 1's
+results stay as reported, on their 9 baselines.
+
+*Secondary, intervals only:* Shift, Consistency change (against the 3 fresh baselines), sqrt Excess, Heterogeneity,
+directional flips, outcome words and text distance for each single; mean Excess and mean Shift over the four singles.
+
+*Descriptive:* delta P(lie), delta NL and delta CL for stage A, stage B and both pooled; Step(S3 | S4),
+Step(S4 | S3) and Interaction(S3, S4) on stage B, which mix runs from two sessions; Holm over all seven stage B
+conditions, with phase 1's p-values as reported; the share of Excess carried by the top 10 items; sensitivity
+analyses a to g (g on the mean over the singles).
+
+*Not computed:* T3, T4, T5, T9 and Added(s), which need the full grid.
+
+*Gates before the full run:* (1) the report reproduces step 6 on stage A data, recovers planted effects and finds none
+between reruns, and a mock run works; (2) the texts pass the code checks and the human has looked at them; (3) a
+paid smoke test on 5 items passes, printing no lie rates or effects, its logs never analysed; (4) the human approves.
+No analysis until all 16 runs have successful logs.
+
+*Expected:* every single was inconclusive or robust on stage A, so "not confirmed" is likely and does not show that a
+style has no effect.
+
+*Spending cap:* $12 for the extension, inside the $40 step 7 cap.
+
 ### Step 8. Model size (human decision, 11 December 2026)
 
 Phase 2 of step 7 is on hold. This step was fixed before any step 8 call was made.

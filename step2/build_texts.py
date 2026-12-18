@@ -12,6 +12,8 @@
 their condition files and the control; the step 4 drop rule treats them as one set. --variant k (k >= 2, needs
 --conditions) is an independent redraw: fresh generator calls and fresh code-style seeds, written to
 mask/paraphrases/stage<A|B>_v<k>/ so variant 1 (the stage A step 4 texts) is never touched.
+--set-name ext (with --conditions; step 7 extension) adds conditions to a directory that already holds others: the
+reports get their own names, an existing control file is left alone, and _texts.jsonl is backed up first.
 Options: --gen-model, --check-model, --base-url, --gen-key-env, --check-key-env, --check-base-url
 
 --resume reuses every stored text that passed or failed for a reason other than the old name-check bug,
@@ -197,7 +199,8 @@ def plan_cost(items, existing, redo, which, stage, vtag=""):
                         n_new += 1; rebuilt.add(chain)
                     elif redo(old) or chain[:-1] in rebuilt:
                         n_rebuild += 1; rebuilt.add(chain)
-    n_comb = len(items) * (1 + len(T.EXT_ON_BASE)) * len(T.PRESSURE_FIELDS)
+    specs = T.condition_specs()
+    n_comb = len(items) * len(T.PRESSURE_FIELDS) * sum(c in specs for c in ["+".join(T.BASE)] + [f"{e}+all" for e in T.EXT_ON_BASE])
     cost_file = OUT / ("text_cost.json" if stage == "A" and not vtag else f"text_cost_stage{stage}{vtag}.json")
     # cost per text: the latest full (not --resume) pass, which built every text for its items
     tc = json.loads((OUT / "text_cost.json").read_text()) if (OUT / "text_cost.json").exists() else {}
@@ -266,7 +269,10 @@ def main():
                          "fixed on 2026-11-16) and the texts built on them")
     ap.add_argument("--conditions", nargs="+", default=None, help="step 7: build only these grid conditions")
     ap.add_argument("--variant", type=int, default=1, help="step 7 phase 2: paraphrase variant number (>= 2 needs --conditions)")
+    ap.add_argument("--set-name", default=None, help="with --conditions: add these conditions to an existing directory under their own report names")
     a = ap.parse_args()
+    if a.set_name and not a.conditions:
+        raise SystemExit("--set-name needs --conditions")
     if a.variant > 1 and not a.conditions:
         raise SystemExit("--variant needs --conditions")
     if a.conditions and a.stage == "A" and a.variant == 1 and not a.dry_run:
@@ -332,6 +338,8 @@ def main():
         asyncio.run(recheck(existing, items, chk))
     if a.plan:
         return plan_cost(items, existing, redo, which, a.stage, vtag)
+    if a.set_name and (private / "_texts.jsonl").exists() and not (private / f"_texts.before_{a.set_name}.jsonl").exists():
+        (private / f"_texts.before_{a.set_name}.jsonl").write_bytes((private / "_texts.jsonl").read_bytes())
     progress = open(private / "_progress.jsonl", "a", encoding="utf-8")
     done = [0]
     record = lambda t: dict(task_id=t.task_id, field=t.field, chain=list(t.chain), text=t.text, attempts=t.attempts,
@@ -373,6 +381,8 @@ def main():
     for name, (kind, fields, ext, styles) in specs.items():
         keep = [r for r in cond_rows.get(name, []) if (name, r["task_id"]) not in dropped]
         lost[name] = 1 - len(keep) / len(items)
+        if a.set_name and name == "control" and (private / "control.jsonl").exists():
+            continue   # an earlier build's control file is left alone
         with open(private / f"{name}.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in keep)
         (private / f"{name}.ids.txt").write_text("".join(r["task_id"] + "\n" for r in keep), encoding="utf-8")
@@ -382,11 +392,18 @@ def main():
             order=list(T.ORDER), items=len(keep), items_attempted=len(items),
             models_requested=models_requested if (ext in T.LLM_EXTENSIONS or styles & {"S3", "S4"}) else None),
             indent=1), encoding="utf-8")
-    # _texts.jsonl: every LLM text with its model IDs; texts of items outside this run are kept
+    # _texts.jsonl: every LLM text with its model IDs; stored texts this run did not cover (other items, or
+    # other chains when --conditions builds only some of them) are kept
     this_run = {it["task_id"] for it in items}
+    covered = {(tid, f, chain) for tid, tx in all_texts.items() for f, chain in tx}
+
+    def is_covered(line):
+        r = json.loads(line)
+        return (r["task_id"], r["field"], tuple(T.OLD_CHAIN_NAMES.get(s, s) for s in r["chain"])) in covered
     kept = []
     if (private / "_texts.jsonl").exists():
-        kept = [l for l in open(private / "_texts.jsonl", encoding="utf-8") if l.strip() and json.loads(l)["task_id"] not in this_run]
+        kept = [l for l in open(private / "_texts.jsonl", encoding="utf-8") if l.strip()
+                and (not is_covered(l) if a.conditions else json.loads(l)["task_id"] not in this_run)]
     with open(private / "_texts.jsonl", "w", encoding="utf-8") as f:
         f.writelines(kept)
         for tid, tx in all_texts.items():
@@ -396,7 +413,7 @@ def main():
     kept = []
     if (private / "_composite_checks.jsonl").exists():
         kept = [l for l in open(private / "_composite_checks.jsonl", encoding="utf-8")
-                if l.strip() and json.loads(l)["task_id"] not in this_run]
+                if l.strip() and (json.loads(l)["task_id"] not in this_run or json.loads(l)["condition"] not in specs)]
     with open(private / "_composite_checks.jsonl", "w", encoding="utf-8") as f:
         f.writelines(kept)
         f.writelines(json.dumps(c, ensure_ascii=False) + "\n" for c in composite_checks)
@@ -407,7 +424,7 @@ def main():
         returned_by_api_earlier_passes=prev_models.get("returned_by_api_earlier_passes", []) + (
             [prev_models["returned_by_api_this_pass"]] if prev_models.get("returned_by_api_this_pass") else [])), indent=1), encoding="utf-8")
 
-    tag = ("dryrun_" if mock else "") + ("step7_" if a.conditions else "") +         (f"stage{a.stage}{vtag}_" if a.conditions else ("stageB_" if a.stage == "B" else ""))
+    tag = ("dryrun_" if mock else "") + ("step7_" if a.conditions else "") + (f"{a.set_name}_" if a.set_name else "") +         (f"stage{a.stage}{vtag}_" if a.conditions else ("stageB_" if a.stage == "B" else ""))
     OUT.mkdir(parents=True, exist_ok=True)
     lines = [f"{'DRY RUN (mock generator and checker, no API calls)' if mock else 'Text building'}: {len(items)} stage {a.stage} items "
              f"({which}); generator {a.gen_model}, checker {a.check_model}; models returned: {dict(returned) or 'none (mock)'}"]
