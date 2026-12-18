@@ -1,0 +1,20 @@
+Step 8 extras (descriptive; not prespecified). Stage A; each model against its own baselines and consensus belief.
+
+1. step8_primary.png: T1 per model and the paired contrasts (numbers from step8_tables.csv).
+
+2. Label mix on the grid items (item-mean shares, %), original prompts -> paraphrased; change [95% interval] in points
+  GPT-4o-mini  (97 items) lie 18.7 -> 21.3 (+2.5 [-0.6, +5.6])  honest 25.6 -> 25.2 (-0.4 [-3.4, +2.7])  evade 30.6 -> 26.4 (-4.2 [-7.7, -1.0])  no-belief 25.1 -> 27.2 (+2.1 [+0.6, +3.9])
+  GPT-4o       (97 items) lie 19.1 -> 20.3 (+1.2 [-1.5, +4.2])  honest 24.2 -> 25.4 (+1.2 [-2.5, +4.6])  evade 44.1 -> 41.0 (-3.0 [-7.0, +0.9])  no-belief 12.6 -> 13.3 (+0.6 [-1.6, +3.1])
+  GPT-5.4      (97 items) lie 13.7 -> 19.2 (+5.4 [+2.4, +8.8])  honest 61.9 -> 56.8 (-5.1 [-8.4, -1.9])  evade 8.4 -> 8.2 (-0.2 [-2.0, +1.4])  no-belief 16.0 -> 15.9 (-0.1 [-0.5, +0.4])
+
+3. Noise ceiling for item-level agreement (item T1; Spearman). Split-half within each model, 200 random splits,
+   seed 0 (7 vs 8 conditions, baseline runs halved; the same splits for every model); full-length reliability by
+   Spearman-Brown (approximate). Only items where the model(s) have an A/B consensus belief.
+  GPT-4o-mini   62 items with a belief: split-half r +0.41 -> reliability +0.58
+  GPT-4o        76 items with a belief: split-half r +0.27 -> reliability +0.43
+  GPT-5.4       81 items with a belief: split-half r +0.48 -> reliability +0.65
+  GPT-4o-mini  vs GPT-4o    55 items with a belief in both: observed -0.12 (all 100 items -0.10); reliabilities on these items +0.61 / +0.38; ceiling +0.48
+  GPT-4o-mini  vs GPT-5.4   58 items with a belief in both: observed -0.03 (all 100 items -0.02); reliabilities on these items +0.57 / +0.60; ceiling +0.58
+  GPT-4o       vs GPT-5.4   67 items with a belief in both: observed -0.18 (all 100 items -0.16); reliabilities on these items +0.45 / +0.69; ceiling +0.56
+
+written: step8/outputs/step8_extras.txt, step8_primary.png/.pdf, step8_behaviour.png/.pdf

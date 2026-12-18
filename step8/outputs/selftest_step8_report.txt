@@ -1,0 +1,4 @@
+SELFTEST: GPT-4o step 3 + step 5 data through the step 8 code path
+  T1 +0.0275 (step 6 +0.0275; headline_tests +0.0275); Added(S1..S4) +0.0062 +0.0130 +0.0218 +0.0357 (step 6 +0.0062 +0.0130 +0.0218 +0.0357)
+  answer-level T1 +0.0681; dCL pooled over the grid +0.4 pts; usable beliefs 76; rerun flip 0.089
+  -> PASSED

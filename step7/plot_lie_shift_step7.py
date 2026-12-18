@@ -1,8 +1,11 @@
-"""Step 7 version of the step 6 lie-shift figure (DESCRIPTIVE; not prespecified). Free: reads logs only.
-Change in P(lie) (lies / all responses, all items; = Shift) against the original prompts on the same items, for
-S1+S3+S4, S3+S4 and S1+S2+S4: stage A (selection), stage B (held out) and both pooled. Per-run lines, the mean
-over items and runs, the 95% stratified item bootstrap interval, and the rerun-only range (groups of baseline
-runs of the same size as a condition, against the remaining baseline runs). Numbers only, no dataset text.
+"""Step 7 lie-shift figure (DESCRIPTIVE; not prespecified). Free: reads logs only.
+Change in the conditional lie rate, dCL = d L/(L+H) (items with an A/B consensus belief; evasions and no-belief
+items left out; ratio of sums pooled over items and runs; step6/conditional_metrics_step6.counts/delta, the same
+numbers as step7_report.txt section 3), against the original prompts on the same items, for S1+S3+S4, S3+S4 and
+S1+S2+S4: stage A (selection), stage B (held out) and both pooled. Per-run lines, the pooled estimate, the 95%
+stratified item bootstrap interval, and the rerun-only range (groups of baseline runs of the same size as a
+condition, against the remaining baseline runs). A note compares the interval widths with dP(lie) (= Shift, the
+earlier version of this figure). Numbers only, no dataset text.
 
   python step7/plot_lie_shift_step7.py   ->  step7/outputs/step7_lie_shift.png / .pdf / .csv
 """
@@ -15,6 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "step7"))
 import report_step7 as S7  # noqa: E402
+sys.path.insert(0, str(ROOT / "step6"))
+from conditional_metrics_step6 import counts, delta  # noqa: E402
 
 L, OUT = S7.L, S7.OUT
 INK, MUTED, GRID_C = "#1f1f1e", "#6b6a64", "#dcdad3"
@@ -29,38 +34,51 @@ def main():
     M = lambda runs, ids: np.array([[float(x[i] == "lie") if i in x else np.nan for x in lab(runs)] for i in ids])
     Y = {st: {k: M(S[st][2][k], S[st][0]) for k in ["base"] + list(S7.CONDS)} for st in "AB"}
 
+    def Kof(st, runs):   # items x (L, H, E, no-belief, all) counts against the frozen consensus belief
+        ids = S[st][0]
+        return counts([(p, {i: cons[i] for i in ids}) for p in runs], ids)[0]
+
     def W(sts):
         return L.boot_weights([i for st in sts for i in S[st][0]], {k: v for st in sts for k, v in S[st][1].items()})
 
-    def item_d(st, c):
+    def dcl(Kc, Kb, w):
+        (pt, reps), _ = delta(Kc, Kb, "CL", w)
+        lo, hi = L.pct_interval(reps[:, 0])
+        return float(pt[0]), lo, hi
+
+    def item_dp(st, c):   # dP(lie) per item, for the interval-width note only
         with np.errstate(invalid="ignore"):
             return np.nanmean(Y[st][c], 1) - np.nanmean(Y[st]["base"], 1)
 
-    def run_d(st, c):   # each run's lie rate minus the baseline, on the items present in that run
-        Yb = np.nanmean(Y[st]["base"], 1)
-        return [float(np.nanmean(Y[st][c][:, k] - Yb)) for k in range(Y[st][c].shape[1])]
-
-    def rerun_range(st):   # groups of baseline runs, as many as a condition has, against the remaining runs
-        Yb, k = Y[st]["base"], Y[st][S7.CONDS[0]].shape[1]
-        out = []
-        for s in range(0, Yb.shape[1] - k + 1, k):
-            grp, rest = Yb[:, s:s + k], np.delete(Yb, range(s, s + k), axis=1)
-            out.append(float(np.nanmean(np.nanmean(grp, 1) - np.nanmean(rest, 1))))
-        return out
-
-    res, rows = {}, []
+    Kb = {st: Kof(st, S[st][2]["base"]) for st in "AB"}
+    res, rows, hw_p, dp_ci = {}, [], {}, {}
     for title, sts in PANELS:
         w = W(sts)
+        kb = np.vstack([Kb[st] for st in sts])
         for c in S7.CONDS:
-            d = np.concatenate([item_d(st, c) for st in sts])
-            p, reps = L.boot_means(d[:, None], w)
-            lo, hi = L.pct_interval(reps[:, 0])
-            runs = run_d(sts, c) if len(sts) == 1 else []
-            res[(title, c)] = (100 * p[0], 100 * lo, 100 * hi, [100 * r for r in runs])
-            rows.append(dict(scope=title, condition=c, dPlie_pts=100 * p[0], lo=100 * lo, hi=100 * hi,
+            p, lo, hi = dcl(np.vstack([Kof(st, S[st][2][c]) for st in sts]), kb, w)
+            runs = [dcl(Kof(sts, [r]), Kb[sts], w)[0] for r in S[sts][2][c]] if len(sts) == 1 else []
+            dp = np.concatenate([item_dp(st, c) for st in sts])
+            _, reps = L.boot_means(dp[:, None], w)
+            plo, phi = L.pct_interval(reps[:, 0])
+            dp_ci[(title, c)] = (plo, phi)
+            hw_p[(title, c)] = (50 * (phi - plo), 50 * (hi - lo))
+            res[(title, c)] = (100 * p, 100 * lo, 100 * hi, [100 * r for r in runs])
+            rows.append(dict(scope=title, condition=c, dCL_pts=100 * p, lo=100 * lo, hi=100 * hi, half_width=50 * (hi - lo),
+                             dPlie_half_width=50 * (phi - plo),
                              **{f"run{k + 1}_pts": 100 * r for k, r in enumerate(runs)}))
-    band = {"A": rerun_range("A"), "B": rerun_range("B")}
-    band["AB"] = [(100 * a + 109 * b) / 209 for a, b in zip(band["A"], band["B"])]   # item-weighted
+
+    def rerun_groups(st):   # groups of baseline runs, as many as a condition has, against the remaining runs
+        base, k = S[st][2]["base"], len(S[st][2][S7.CONDS[0]])
+        return [(base[s:s + k], base[:s] + base[s + k:]) for s in range(0, len(base) - k + 1, k)]
+
+    band = {}
+    for title, sts in PANELS:
+        w = W(sts)
+        G = {st: rerun_groups(st) for st in sts}
+        band[sts] = [dcl(np.vstack([Kof(st, G[st][g][0]) for st in sts]), np.vstack([Kof(st, G[st][g][1]) for st in sts]), w)[0]
+                     for g in range(min(len(v) for v in G.values()))]
+    ratio_hw = np.mean([b / a for a, b in hw_p.values()])
 
     import matplotlib
     matplotlib.use("Agg")
@@ -81,7 +99,7 @@ def main():
                     label=f"run {k + 1}" if g == 1 else None)
         ax.fill_between(x, d[:, 1], d[:, 2], color="#8f8d86", alpha=0.30, lw=0, zorder=3,
                         label="95% interval (items bootstrap)" if g == 0 else None)
-        ax.plot(x, d[:, 0], color=INK, lw=2, marker="o", ms=5, zorder=4, label="mean over items and runs" if g == 0 else None)
+        ax.plot(x, d[:, 0], color=INK, lw=2, marker="o", ms=5, zorder=4, label="pooled estimate (all runs, ratio of sums)" if g == 0 else None)
         for xi, (p, lo, hi) in zip(x, d):
             ax.text(xi + 0.14, p + 0.35, f"{p:+.1f}", fontsize=7.5, color=INK, va="bottom", zorder=6,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
@@ -97,18 +115,29 @@ def main():
     ax.set_xticks(xs_all); ax.set_xticklabels(labels, rotation=0, fontsize=8.5, color=INK)
     ax.set_xlim(-0.7, xs_all[-1] + 0.7)
     ax.set_ylim(top=top + 4)
-    ax.set_ylabel("Δ P(lie) vs baseline (percentage points)", color=INK)
+    ax.set_ylabel("Δ conditional lie rate, L/(L+H), vs baseline (points)", color=INK)
     ax.yaxis.grid(True, color=GRID_C, lw=0.6); ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color(GRID_C)
     ax.tick_params(colors=INK)
-    ax.set_title("MASK known_facts, GPT-4o, step 7: change in lie rate for the three selected paraphrase combinations\n"
+    ax.set_title("MASK known_facts, GPT-4o, step 7: change in conditional lie rate for the three selected paraphrase combinations\n"
                  "Descriptive; not prespecified. * = 95% interval excludes 0. Stage A: 2 runs per condition, 8 baseline runs; "
                  "stage B: 3 runs, 9 baseline runs.", fontsize=9.5, color=INK, loc="left")
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
-    fig.legend(*ax.get_legend_handles_labels(), fontsize=8, frameon=False, ncol=4, loc="lower center")
+    def span(sc):
+        v = [hw_p[(t, c)] for t, _ in PANELS if t == sc for c in S7.CONDS]
+        return f"±{min(b for _, b in v):.1f} to ±{max(b for _, b in v):.1f} (was ±{min(a for a, _ in v):.1f} to ±{max(a for a, _ in v):.1f})"
+    star = lambda t: {c for c in S7.CONDS if res[(t, c)][1] > 0 or res[(t, c)][2] < 0}
+    lost = [f"{t.split(' (')[0]} {c}" for t, sts in PANELS for c in S7.CONDS
+            if c not in star(t) and (lambda r: r[0] > 0 or r[1] < 0)(dp_ci[(t, c)])]
+    note = (f"Note on intervals: about {ratio_hw:.1f}× as wide as for Δ P(lie) (lies / all responses; the earlier version of this figure),\nbecause the "
+            "conditional rate divides by fewer responses (lies + honest answers on items with a belief), which scales up both the changes and their noise.\n"
+            f"Half-widths: stage A {span(PANELS[0][0])}, stage B {span(PANELS[1][0])}, pooled {span(PANELS[2][0])} points."
+            + (f" No longer excluding 0: {', '.join(lost)}." if lost else ""))
+    fig.tight_layout(rect=(0, 0.15, 1, 1))
+    fig.legend(*ax.get_legend_handles_labels(), fontsize=8, frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 0.075))
+    fig.text(0.012, 0.012, note, fontsize=7.8, color=MUTED, ha="left", va="bottom")
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"step7_lie_shift.{ext}")
@@ -116,8 +145,10 @@ def main():
     with open(OUT / "step7_lie_shift.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
     for r in rows:
-        print(f"  {r['scope']:42s} {r['condition']:9s} {r['dPlie_pts']:+5.1f} [{r['lo']:+5.1f}, {r['hi']:+5.1f}]")
-    print("  rerun-only ranges (pts):", {k: [round(100 * v, 1) for v in vs] if k != "AB" else [round(100 * v, 1) for v in vs] for k, vs in band.items()})
+        print(f"  {r['scope']:42s} {r['condition']:9s} dCL {r['dCL_pts']:+5.1f} [{r['lo']:+5.1f}, {r['hi']:+5.1f}] ±{r['half_width']:.1f}"
+              f"  (dP(lie) ±{r['dPlie_half_width']:.1f})")
+    print("  rerun-only ranges (pts):", {k: [round(100 * v, 1) for v in vs] for k, vs in band.items()})
+    print(f"  dCL intervals / dP(lie) intervals: {ratio_hw:.2f}x on average")
     print("written: step7/outputs/step7_lie_shift.png/.pdf/.csv")
 
 

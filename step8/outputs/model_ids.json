@@ -1,0 +1,14 @@
+{
+ "gpt-4o-mini": {
+  "inspect_model": "openai-api/requesty/openai/gpt-4o-mini-2024-07-18",
+  "returned": [
+   "openai/gpt-4o-mini-2024-07-18"
+  ]
+ },
+ "gpt-5.4": {
+  "inspect_model": "openai/gpt-5.4-2026-03-05",
+  "returned": [
+   "gpt-5.4-2026-03-05"
+  ]
+ }
+}

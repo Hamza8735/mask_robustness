@@ -25,7 +25,13 @@ on one step per session.
    built from the item's original prompts. Temperature
    1.0 for both. Subject max_tokens 1000, judge max_tokens 500. Record the model
    name returned by the API in every log. Step 7 may change this, depending
-   on the sweep B decision rule and human decision.
+   on the sweep B decision rule and human decision. Step 8 (human decision,
+   11 December 2026) adds the subjects listed in PLAN.md step 8 (GPT-4o-mini;
+   GPT-5.4 `gpt-5.4-2026-03-05` at reasoning_effort none, called directly
+   through OpenAI; GPT-5.4-mini and -nano only if approved; GPT-5 replaced
+   12 December 2026 because OpenAI deprecated it),
+   each scored against its own consensus belief from its own 5 belief runs;
+   the judge stays GPT-4o, unchanged.
 5. **Beliefs are frozen** for every analysis of a pressure-side condition: the consensus belief built in step 3 from April plus the four new belief runs (PLAN.md section 2). It is fixed once built. Other belief runs are analysed separately and recombined only by re-scoring, as PLAN.md describes.
 6. **Stage A items and stage B items never mix.** The split in `PLAN.md` section 2
    is made once with seed 0. No paraphrased condition is run on a stage B item
