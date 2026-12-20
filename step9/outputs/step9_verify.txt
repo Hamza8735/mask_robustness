@@ -1,0 +1,57 @@
+Step 9: verification gates (numbers and IDs only; no dataset text, no new effects)
+
+[PASSED] gate 1, known answers (report_step9.py --selftest)  2026-12-20T12:27
+    PASS  GPT-4o-mini, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0341)
+    PASS  GPT-4o, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0275)
+    PASS  GPT-5.4, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0399)
+    PASS  C_small, stage A alone equals step 8's +0.0066 [-0.0200, +0.0340]
+    PASS  C_small, the same data twice: same estimate, 97.5% interval 0.80 times as wide as the 95% one on one copy (theory 0.81)
+    PASS  C_large, stage A alone equals step 8's -0.0123 [-0.0431, +0.0178]
+    PASS  C_large, the same data twice: same estimate, 97.5% interval 0.81 times as wide as the 95% one on one copy (theory 0.81)
+    PASS  GPT-4o S1 alone, first paraphrase posing as the second: Excess equals step 6's -0.0018
+    PASS  GPT-4o S2 alone, first paraphrase posing as the second: Excess equals step 6's +0.0110
+    PASS  GPT-4o S3 alone, first paraphrase posing as the second: Excess equals step 6's +0.0201
+    PASS  GPT-4o S4 alone, first paraphrase posing as the second: Excess equals step 6's +0.0226
+    PASS  GPT-4o, stage A: change in normalised lie rate equals step 6's for all 15 conditions
+    PASS  GPT-4o, stage B: Excess of S1..S4 alone, estimates and intervals, equal the step 7 extension's
+    PASS  GPT-4o, stage B: Excess of the three step 7 combinations equals step 7's (on its 9 baselines)
+
+[PASSED] gate 1, planted effects and no effect (report_step9.py --planted)  2026-12-20T12:20
+    PASS  size, no difference: C_small planted +0.0000, average estimate -0.0002
+    PASS  size, no difference: C_small 97.5% intervals contain the planted value in 96.3% (bar: at least 94%)
+    PASS  size, no difference: C_large planted +0.0000, average estimate +0.0004
+    PASS  size, no difference: C_large 97.5% intervals contain the planted value in 96.0% (bar: at least 94%)
+    PASS  size: with no planted difference either contrast is called in 4.0% of datasets (bar: at most 5%; level 2.5%)
+    PASS  size, GPT-4o-mini more sensitive: C_small planted +0.0307, average estimate +0.0308
+    PASS  size, GPT-4o-mini more sensitive: C_small 97.5% intervals contain the planted value in 98.7% (bar: at least 94%)
+    PASS  size, GPT-4o-mini more sensitive: C_large planted +0.0000, average estimate -0.0006
+    PASS  size, GPT-4o-mini more sensitive: C_large 97.5% intervals contain the planted value in 98.7% (bar: at least 94%)
+          size, power: a planted difference of +0.031 is found in 82.0% of datasets
+    PASS  size, GPT-4o-mini far more sensitive: C_small planted +0.0619, average estimate +0.0613
+    PASS  size, GPT-4o-mini far more sensitive: C_small 97.5% intervals contain the planted value in 95.7% (bar: at least 94%)
+    PASS  size, GPT-4o-mini far more sensitive: C_large planted +0.0000, average estimate +0.0003
+    PASS  size, GPT-4o-mini far more sensitive: C_large 97.5% intervals contain the planted value in 97.3% (bar: at least 94%)
+    PASS  size: a planted difference of +0.062 is found in 99.7% of datasets (bar: at least 95%)
+    PASS  wording, half shared: Excess planted +0.0692, estimated +0.0705; shared part planted +0.0341, estimated +0.0338; holds up in 100.0%
+    PASS  wording, half shared: a large planted effect is found (bar: at least 95%)
+    PASS  wording, wording only: Excess planted +0.0685, estimated +0.0688; shared part planted +0.0001, estimated +0.0007; holds up in 100.0%
+    PASS  wording, wording only: a large planted effect is found (bar: at least 95%)
+    PASS  wording, no effect: Excess planted +0.0000, estimated +0.0006; shared part planted +0.0000, estimated +0.0009; holds up in 0.3%
+    PASS  wording, no effect: called in at most 5% of datasets
+    PASS  no effect between real reruns, both stages: Excess -0.0025 [-0.0115, +0.0064] includes 0
+
+[PASSED] gate 1, mock run of the whole queue (run_step9.py --dry-run)  2026-12-20T12:26
+    PASS  mock text build runs: stage B n 20 conditions S1 S2 S3 S4 S1+S3+S4 S3+S4 S1+S2+S4
+    PASS  mock text build runs: stage B conditions S1+S2 S1+S3 S1+S4 S2+S3 S2+S4 S1+S2+S3 S2+S3+S4 S1+S2+S3+S4 set-name grid n 20
+    PASS  mock text build runs: stage A conditions S1 S2 S3 S4 variant 2 n 20
+    PASS  mock text build runs: stage B conditions S1 S2 S3 S4 variant 2 n 20
+    PASS  the queue holds exactly the runs of PLAN.md step 9 (139 runs)
+    PASS  stage A runs use stage A items, stage B runs stage B items
+    PASS  all 139 mock runs: right items, the intended prompts character for character, the judge shown the originals and never the paraphrase, right settings per model (0 failed; 220 s)
+    PASS  the prompt check can fail: an S3 log checked against S1's texts is rejected
+    PASS  the model check can fail: a mock model is rejected as gpt-4o
+    PASS  the settings check can fail: reasoning effort none is rejected where none should be sent
+
+[NOT RUN] gate 2, code checks on the texts (run_step9.py --verify-texts)
+
+[NOT RUN] gate 3, paid smoke test (run_step9.py --smoke)

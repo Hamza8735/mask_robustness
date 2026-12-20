@@ -735,6 +735,89 @@ That's 42 runs per model.
 
 **Spending cap:** $50 for the core. $85 if the extension is approved.
 
+### Step 9. More items and a second paraphrase (human decision, 20 December 2026)
+
+Written before any text or run of this step existed. Already seen when this was written: every result of steps 3 to 8
+and of the step 7 extension. Not seen: GPT-4o-mini or GPT-5.4 on any stage B item; the 8 grid conditions below on
+stage B; any second paraphrase.
+
+**Why.** Step 8's two model contrasts were inconclusive, and about three quarters of their variance is items reacting
+differently, which only more items can reduce. Every style also has one paraphrase per item, so an effect could belong
+to one wording and not to the style.
+
+**Questions.**
+- *Model size:* on all 209 items, does sensitivity to paraphrase differ between GPT-4o-mini, GPT-4o and GPT-5.4?
+- *Wording:* do S3 and S4 still change answers when the texts are written again?
+
+**Runs, all in one queue shuffled with seed 90 (139 runs).** Subjects, settings, judge and routes are those of step 8.
+
+| | Experiment | Stage | Runs |
+|---|---|---|---|
+| 1 | GPT-4o: S1+S2, S1+S3, S1+S4, S2+S3, S2+S4, S1+S2+S3, S2+S3+S4, S1+S2+S3+S4 | B | 8 × 3, fresh baseline × 3, control × 1 |
+| 2 | GPT-4o-mini and GPT-5.4: all 15 grid conditions | B | each: 15 × 2, baseline × 6, belief × 5, control × 1 |
+| 4 | GPT-4o: second paraphrase of S1, S2, S3 and S4 | A and B | 4 × 3 per stage, fresh baseline × 3 on stage A |
+
+**Texts.**
+- *Experiments 1 and 2:* the 8 combinations are composed from the stored stage B rewrites; nothing is rewritten. Every
+  model gets the same texts, on the items that all 15 conditions have.
+- *Experiment 4:* variant 2 of S1 to S4 (`--variant 2`), an independent draw: new S3 and S4 rewrites, new random draws
+  for S1 and S2. The four styles of one stage are one set.
+- The step 4 rules apply, with no new hand labels. An item that fails in one condition of a set is dropped from the set;
+  stop and ask if more than 20% are dropped. Existing condition files do not change.
+
+**Beliefs.** GPT-4o keeps its frozen consensus. GPT-4o-mini and GPT-5.4 each get a stage B consensus from their 5 belief
+runs by the section 2 rule, written and committed before any analysis and then frozen.
+
+**Primary 1, model size.** The two step 8 contrasts, in T1 (mean Excess over the 15 grid conditions), over both stages:
+**C_small = T1(GPT-4o-mini) − T1(GPT-4o)** and **C_large = T1(GPT-4o) − T1(GPT-5.4)**.
+- *Test:* item bootstrap as in section 5, with the same item weights for every model. The two stages are put together as
+  in the pooled results of step 7 (strata are the item types).
+- *Level:* Holm over the two at an overall level of **0.025**, with **97.5% intervals**, because step 8 already tested
+  the stage A half at 0.05.
+- *Outcome words:* **sensitive** if the Holm-adjusted p is below 0.025; **robust** if the 97.5% interval lies inside
+  ±0.02; **inconclusive** otherwise.
+- *Baselines:* stage A exactly as in step 8 (GPT-4o 8 runs, the others 6). Stage B: every run of the model (GPT-4o 15,
+  the others 6). First paraphrase only.
+- Stage B alone, the held-out half, is reported beside it with 95% intervals.
+
+**Primary 2, wording.** Excess of S3 and of S4 from the second paraphrase only, over both stages, Holm over the two at
+0.05. A style **holds up** if its adjusted p is below 0.05 and its estimate is positive; otherwise the result is
+**robust** if the 95% interval lies inside ±0.02, and **inconclusive** if not. Baselines: every GPT-4o run (stage A 11,
+stage B 15). It is a separate question from primary 1, so it is corrected separately.
+
+**Secondary, intervals only.**
+- T1, answer-level T1 and Added(S1 to S4) per model, for stage A, stage B and both; the two contrasts on answer-level T1
+  and on Added(s).
+- S1 and S2 from the second paraphrase; each style and the mean of the four with both paraphrases averaged.
+- *Shared Excess* per style and over the four: the mean over items of (p_first − p_original)(p_second − p_original),
+  corrected for baseline noise, as a share of the mean Excess of the two paraphrases. It is 1 if an item's change doesn't
+  depend on the wording and 0 if it depends only on the wording.
+
+**Descriptive.** ΔNL per condition, stage and model; rates, usable beliefs, control, identical answers.
+
+**Rules.** Step 8's exclusion, few-beliefs (below half of the items) and caching rules apply to each model on stage B.
+Earlier results stay as reported. No runs are added to this step after its results are seen.
+
+**Gates.** (1) The report code reproduces steps 7 and 8, recovers planted effects and finds none between reruns, and a
+mock run of the whole queue works. (2) The texts pass the code checks and the human has looked at them. (3) A paid smoke
+test on 5 items passes, printing no lie rates or effects, its logs never analysed. (4) The human approves the full run.
+No analysis until every run has a successful log.
+
+**What to expect.** Projected 95% half-widths are about ±0.019 for C_small and ±0.020 for C_large. Either contrast can
+reliably detect only a difference of about 0.03, so inconclusive is a likely result.
+
+**Decision point: experiment 3, GPT-5.4-nano.** After the report the human decides whether to run GPT-5.4-nano
+(`gpt-5.4-nano-2026-03-17`, effort `none`) on both stages: the same 42 runs per stage, about $36. Its design is fixed now:
+- *Primary:* T1(GPT-5.4-nano) − T1(GPT-5.4) over both stages, at 0.05 with a 95% interval, and the outcome words of
+  step 8.
+- *Secondary:* the size effect averaged over two generations, half of [C_small + T1(GPT-5.4-nano) − T1(GPT-5.4)].
+- GPT-5.4-mini replaces nano if nano has fewer than 50 usable beliefs of 100 on stage A, decided before any of its
+  pressure runs.
+- The reason for running it or not is recorded here.
+
+**Spending cap:** $84 for this step. The plan's hard limit rises from $175 to **$220**. Experiment 3 would need a
+further increase.
+
 ## 7. Budget and down-scopes
 
 Estimated total from step 2's measured costs, at list prices: about $73 to the
@@ -742,7 +825,7 @@ end of sweep A at 2 runs per condition (step 2 $2.17 spent, step 3 $21, step 4
 $13, step 5 $37), or about $82 at 3. Sweep B adds about $25 in branch 1 and
 about $50 in branch 3; branch 2 gets the remaining budget, about $90. Text building without S8 is an estimate of
 about $0.13 per item; step 4 measures it. **Hard limit for the whole plan,
-counted from step 2: $175.** After every paid step, print the actual spend so
+counted from step 2: $175, raised to $220 for step 9 (human decision, 20 December 2026).** After every paid step, print the actual spend so
 far from the logged token counts.
 
 The human applies these in order as needed. Each is already consistent with

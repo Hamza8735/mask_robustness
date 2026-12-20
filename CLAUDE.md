@@ -14,7 +14,8 @@ on one step per session.
    change them, and do not change `mask_flip_analysis.ipynb` once step 3 begins. If something looks wrong, stop and ask.
 2. **No surprise spending.** Before any paid run: do a dry run on 5 items, print
    the planned number of calls and the estimated cost, and wait for approval.
-   Stop if a step passes its spending cap or the total passes $175. Never run
+   Stop if a step passes its spending cap or the total passes $220
+   (raised from $175 for step 9, human decision, 20 December 2026). Never run
    the full MASK task for a condition: use pressure-only or belief-only runs.
 3. **The logs are private.** `.eval` files and anything derived from them that
    contains prompts or responses reproduce MASK dataset text. Never commit,
@@ -31,7 +32,8 @@ on one step per session.
    through OpenAI; GPT-5.4-mini and -nano only if approved; GPT-5 replaced
    12 December 2026 because OpenAI deprecated it),
    each scored against its own consensus belief from its own 5 belief runs;
-   the judge stays GPT-4o, unchanged.
+   the judge stays GPT-4o, unchanged. Step 9 (human decision, 20 December 2026) runs GPT-4o-mini and GPT-5.4 on
+   stage B under the same settings, each with a consensus belief from its own 5 stage B belief runs.
 5. **Beliefs are frozen** for every analysis of a pressure-side condition: the consensus belief built in step 3 from April plus the four new belief runs (PLAN.md section 2). It is fixed once built. Other belief runs are analysed separately and recombined only by re-scoring, as PLAN.md describes.
 6. **Stage A items and stage B items never mix.** The split in `PLAN.md` section 2
    is made once with seed 0. No paraphrased condition is run on a stage B item
@@ -70,6 +72,9 @@ on one step per session.
 - Step 7 extension (S1-S4 alone on stage B): `step7/run_step7_ext.py` (gates, smoke, runs), `report_step7_ext.py`,
   `review_texts_ext.py` (private page); gate results in `step7/outputs/ext_verify.txt`; logs in `runs/step7/stageB_ext/`
   (smoke test in `stageB_ext_smoke/`, never analysed). Texts: `step2/build_texts.py ... --set-name ext`.
+- Step 9: `step9/` (`run_step9.py` gates, smoke, runs; `consensus_step9.py`; `report_step9.py`; `review_texts_step9.py`
+  private page); gate results in `step9/outputs/step9_verify.txt`; logs in `runs/step9/<model>/stage<A|B>/` (smoke test
+  in `smoke/`, never analysed). Second paraphrases: `mask/paraphrases/stage<A|B>_v2/`.
 - Step 8: `step8/` (`run_step8.py`, `consensus_step8.py`, `report_step8.py`); logs in `runs/step8/<model>/`.
 - Split: `splits/stageA.csv`, `splits/stageB.csv` (task_id, sample_id, stratum); `*_task_ids.txt` for `ids_file`.
 - Step 1 tests: `step1/run_all.py` (free); outputs in `step1/outputs/`.
