@@ -42,6 +42,10 @@ import texts as T  # noqa: E402
 
 GPT4O, NEW = "gpt-4o", ("gpt-4o-mini", "gpt-5.4")
 S8.MODELS[GPT4O] = dict(ids=[JUDGE], snapshot="gpt-4o-2024-08-06", effort=None, route="requesty", price=S8.JUDGE_PRICE)   # this process only
+# step 9 amendment, 20 December 2026: GPT-5.4 goes through Requesty, which serves and reports it only under its undated name.
+# The dated id stays in the list so that step 8's logs can still be priced; runs use the first id.
+S8.MODELS["gpt-5.4"] = {**S8.MODELS["gpt-5.4"], "route": "requesty", "exact": "openai/gpt-5.4",
+                        "ids": ["openai-api/requesty/openai/gpt-5.4"] + S8.MODELS["gpt-5.4"]["ids"]}
 SINGLES = ("S1", "S2", "S3", "S4")
 PHASE1 = S7.CONDS
 NEW_COMBOS = tuple(c for c in GRID if c not in SINGLES + PHASE1)
@@ -278,7 +282,9 @@ def inspect_any(d, run, ids, orig, mock=False):
         r["prompts_ok"] = prompts is None
     r["cfg_ok"] = subj == {(1.0, 1000, effort)} and judge == {(1.0, 500, None)}
     has = lambda want, got: bool(got) and all(want in (x or "") for x in got)
-    r["models_ok"] = has("mockllm" if mock else snap, r["subj_models"]) and has("mockllm" if mock else S8.JUDGE_SNAPSHOT, r["judge_models"])
+    exact = S8.MODELS[model].get("exact")          # an undated name must match exactly, or gpt-5.4-mini would pass as gpt-5.4
+    subj_ok = r["subj_models"] == {exact} if exact and not mock else has("mockllm" if mock else snap, r["subj_models"])
+    r["models_ok"] = subj_ok and has("mockllm" if mock else S8.JUDGE_SNAPSHOT, r["judge_models"])
     r["good"] = r["complete"] and r["sample_errors"] == 0 and r["models_ok"] and r["cfg_ok"] and r["prompts_ok"]
     return r
 
@@ -325,7 +331,7 @@ def guard():
 
 
 def model_id(m):
-    return JUDGE if m == GPT4O else S8.chosen_ids()[m]
+    return S8.MODELS[m]["ids"][0]
 
 
 # ---- gate 1: mock run ----------------------------------------------------------------------------------
@@ -375,6 +381,7 @@ def dry_run():
     k(not inspect_any(run_dir(DRY, a), swap, ids5["B"], orig, mock=True)["good"], "the prompt check can fail: an S3 log checked against S1's texts is rejected")
     k(not inspect_any(run_dir(DRY, a), a, ids5["B"], orig)["good"], "the model check can fail: a mock model is rejected as gpt-4o")
     e = next(r for r in runs if r[0] == "gpt-5.4" and r[2] == "S3")
+    k(not inspect_any(run_dir(DRY, e), e, ids5["B"], orig)["good"], "the model check can fail: a mock model is rejected as gpt-5.4")
     k(not inspect_any(run_dir(DRY, e), ("gpt-4o-mini", *e[1:]), ids5["B"], orig, mock=True)["good"],
       "the settings check can fail: reasoning effort none is rejected where none should be sent")
     # taken once, before the text build, so gate 2 can show that earlier texts did not change

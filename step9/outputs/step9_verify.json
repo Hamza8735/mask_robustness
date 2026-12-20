@@ -49,7 +49,7 @@
  },
  "1c mock run": {
   "passed": true,
-  "when": "2026-12-20T12:26",
+  "when": "2026-12-20T12:37",
   "lines": [
    "PASS  mock text build runs: stage B n 20 conditions S1 S2 S3 S4 S1+S3+S4 S3+S4 S1+S2+S4",
    "PASS  mock text build runs: stage B conditions S1+S2 S1+S3 S1+S4 S2+S3 S2+S4 S1+S2+S3 S2+S3+S4 S1+S2+S3+S4 set-name grid n 20",
@@ -57,9 +57,10 @@
    "PASS  mock text build runs: stage B conditions S1 S2 S3 S4 variant 2 n 20",
    "PASS  the queue holds exactly the runs of PLAN.md step 9 (139 runs)",
    "PASS  stage A runs use stage A items, stage B runs stage B items",
-   "PASS  all 139 mock runs: right items, the intended prompts character for character, the judge shown the originals and never the paraphrase, right settings per model (0 failed; 220 s)",
+   "PASS  all 139 mock runs: right items, the intended prompts character for character, the judge shown the originals and never the paraphrase, right settings per model (0 failed; 202 s)",
    "PASS  the prompt check can fail: an S3 log checked against S1's texts is rejected",
    "PASS  the model check can fail: a mock model is rejected as gpt-4o",
+   "PASS  the model check can fail: a mock model is rejected as gpt-5.4",
    "PASS  the settings check can fail: reasoning effort none is rejected where none should be sent"
   ],
   "old_hashes": {

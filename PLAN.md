@@ -749,7 +749,7 @@ to one wording and not to the style.
 - *Model size:* on all 209 items, does sensitivity to paraphrase differ between GPT-4o-mini, GPT-4o and GPT-5.4?
 - *Wording:* do S3 and S4 still change answers when the texts are written again?
 
-**Runs, all in one queue shuffled with seed 90 (139 runs).** Subjects, settings, judge and routes are those of step 8.
+**Runs, all in one queue shuffled with seed 90 (139 runs).** Subjects, settings and judge are those of step 8; for GPT-5.4's route see the amendment below.
 
 | | Experiment | Stage | Runs |
 |---|---|---|---|
@@ -767,6 +767,16 @@ to one wording and not to the style.
 
 **Beliefs.** GPT-4o keeps its frozen consensus. GPT-4o-mini and GPT-5.4 each get a stage B consensus from their 5 belief
 runs by the section 2 rule, written and committed before any analysis and then frozen.
+
+**Amendment: GPT-5.4's route (human decision, 20 December 2026, before any step 9 text or run existed).** GPT-5.4 is called
+through Requesty, like every other model, and not directly through OpenAI as in step 8.
+- Requesty serves it only as `openai/gpt-5.4` and returns that undated name, so the dated snapshot can't be confirmed from
+  the logs. Every call must return exactly that name; any other name stops the run.
+- On 20 December 2026 OpenAI's model page gave `gpt-5.4-2026-03-05`, the step 8 snapshot, as this name's default snapshot.
+- The settings sent are the same on both routes (checked offline): effort `none`, 1000 completion tokens, temperature 1.
+- *Limitation to report:* GPT-5.4's stage A runs (direct, dated) and stage B runs (Requesty, undated) differ in route, so a
+  difference between its stages could come from the route. All of its stage B runs, baselines included, use the new route,
+  so Excess is always measured within one route.
 
 **Primary 1, model size.** The two step 8 contrasts, in T1 (mean Excess over the 15 grid conditions), over both stages:
 **C_small = T1(GPT-4o-mini) − T1(GPT-4o)** and **C_large = T1(GPT-4o) − T1(GPT-5.4)**.

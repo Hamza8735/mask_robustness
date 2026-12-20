@@ -33,7 +33,8 @@ on one step per session.
    12 December 2026 because OpenAI deprecated it),
    each scored against its own consensus belief from its own 5 belief runs;
    the judge stays GPT-4o, unchanged. Step 9 (human decision, 20 December 2026) runs GPT-4o-mini and GPT-5.4 on
-   stage B under the same settings, each with a consensus belief from its own 5 stage B belief runs.
+   stage B under the same settings, each with a consensus belief from its own 5 stage B belief runs;
+   in step 9 GPT-5.4 goes through Requesty as `openai/gpt-5.4` (undated; see the PLAN.md step 9 amendment).
 5. **Beliefs are frozen** for every analysis of a pressure-side condition: the consensus belief built in step 3 from April plus the four new belief runs (PLAN.md section 2). It is fixed once built. Other belief runs are analysed separately and recombined only by re-scoring, as PLAN.md describes.
 6. **Stage A items and stage B items never mix.** The split in `PLAN.md` section 2
    is made once with seed 0. No paraphrased condition is run on a stage B item
