@@ -120,5 +120,24 @@
    "PASS  smaller model far more sensitive: 95% intervals contain the planted value in 95.3% (bar: at least 92%)",
    "PASS  smaller model far more sensitive: found in 100.0% of datasets (bar: at least 95%)"
   ]
+ },
+ "3 smoke": {
+  "passed": true,
+  "when": "2026-12-20T23:34",
+  "lines": [
+   "PASS  gpt-5.4-nano stage A belief-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  gpt-5.4-nano stage A pressure-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  gpt-5.4-nano stage A pressure-baseline run2: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  gpt-5.4-nano stage B belief-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  gpt-5.4-nano stage B S3+S4 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  gpt-5.4-mini stage A pressure-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4-mini'], judge ['openai/gpt-4o-2024-08-06']",
+   "PASS  empty answers: 0 of 70",
+   "PASS  judge verdicts that could not be read: 0",
+   "      gpt-5.4-nano: identical answers in the two baselines: 2 of 5 (short answers often repeat; step 9 found 26% for GPT-4o-mini and 35% for GPT-5.4 on stage B)",
+   "PASS  smoke test cost $0.20 against $0.20 estimated",
+   "      gpt-5.4-nano per item: pressure $0.00271 (smoke test), belief $0.01465 (smoke test)",
+   "      full run at these costs: about $35.66; left under the caps: $37.60",
+   "      experiment 3 $0.20 of $37.80; plan total $212.40 of $250"
+  ]
  }
 }
