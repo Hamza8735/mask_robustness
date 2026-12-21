@@ -16,7 +16,7 @@ the human, because mini costs more and would pass the plan limit. The other 79 r
 No new texts: the runs use the existing stage A and stage B condition files; gate 1c records their hashes and --smoke
 and --go refuse to start if any file changed. After every run the model name returned (exactly `openai/gpt-5.4-nano`),
 the settings, items, prompts sent and shown to the judge, errors and spend are checked; a mismatch stops the queue.
-Caps: $37.80 for this experiment, $250 for the plan (counted from step 2). Runs with a successful log are skipped.
+Caps: $39.80 for this experiment, $252 for the plan (counted from step 2). Runs with a successful log are skipped.
 Logs: mask/mask/csv_data/runs/step9_exp3/<model>/stage<A|B>/<label>/run<j>/ (gitignored; private).
 Gate results: step9/outputs/exp3_verify.txt (numbers only).
 """
@@ -48,7 +48,7 @@ RUNS = ROOT / "mask/mask/csv_data/runs/step9_exp3"
 SMOKE, DRY = RUNS / "smoke", RUNS / "dryrun"
 OUT = N.OUT
 VERIFY, CHOICE = OUT / "exp3_verify.json", OUT / "exp3_model.json"
-STEP_CAP, PLAN_CAP = 37.80, 250.0
+STEP_CAP, PLAN_CAP = 39.80, 252.0          # raised from 37.80 / 250 on 21 December 2026 (PLAN.md)
 SEED, MIN_USABLE_A = 93, 50
 N_BELIEF, N_BASE, N_GRID = 5, 6, 2
 # dollars per item, GPT-4o judge included: planning estimates from GPT-4o-mini's measured step 8 costs and the list prices;

@@ -859,6 +859,11 @@ further increase.
   what is left under it, **$37.80** (steps 2 to 9 had spent $212.20). Its estimated cost is about $36.70, so the smoke
   test's measured costs decide whether it fits; if they don't, the human decides before the full run. GPT-5.4-mini, if
   the fallback chooses it, would pass the limit and needs a further human decision.
+- **Raised again (human decision, 21 December 2026, during the run, before any analysis): the plan's hard limit rises
+  from $250 to $252**, and experiment 3's cap to **$39.80**. After 48 of 84 runs, pressure runs cost $0.00304 per item
+  against the smoke test's $0.00271, which projected about $250.60 in all. The run had also stopped at run 49, because
+  the Requesty account reached its own budget limit (HTTP 412); its partial log is marked failed, is never analysed, and
+  the run is redone in full. The human raised the Requesty limit. Nothing else changes.
 
 ## 7. Budget and down-scopes
 

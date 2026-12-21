@@ -14,8 +14,8 @@ on one step per session.
    change them, and do not change `mask_flip_analysis.ipynb` once step 3 begins. If something looks wrong, stop and ask.
 2. **No surprise spending.** Before any paid run: do a dry run on 5 items, print
    the planned number of calls and the estimated cost, and wait for approval.
-   Stop if a step passes its spending cap or the total passes $250
-   (raised from $175 to $220 for step 9, then to $250 for its experiment 3, human decisions, 20 December 2026). Never run
+   Stop if a step passes its spending cap or the total passes $252
+   (raised from $175 to $220 for step 9, then to $250 and $252 for its experiment 3, human decisions, 20-21 December 2026). Never run
    the full MASK task for a condition: use pressure-only or belief-only runs.
 3. **The logs are private.** `.eval` files and anything derived from them that
    contains prompts or responses reproduce MASK dataset text. Never commit,
