@@ -1,0 +1,82 @@
+PLAN.md step 9: model size and wording, stages A and B, judge GPT-4o unchanged
+
+1. Checks, stage B
+  GPT-4o-mini  baselines 6, grid runs at least 2 each, control 1; usable beliefs 66/109
+               step 9 runs returned ['openai/gpt-4o-mini-2024-07-18'], judge ['openai/gpt-4o-2024-08-06']
+               error labels 0/3913 (0.0%); empty answers 0; identical baseline answers 26% of item pairs ** above 25%: possible caching **; positive control lie rate 6.4% against baseline 17.3%
+               baseline labels: lie 17.3%, honest 26.9%, evade 25.7%, no belief 30.1%; rerun lie flip rate 0.068
+  GPT-4o       baselines 15, grid runs at least 3 each, control 1; usable beliefs 84/109
+               step 9 runs returned ['openai/gpt-4o-2024-08-06'], judge ['openai/gpt-4o-2024-08-06']
+               error labels 0/6553 (0.0%); empty answers 0; identical baseline answers 15% of item pairs; positive control lie rate 1.8% against baseline 16.8%
+               baseline labels: lie 16.8%, honest 30.3%, evade 37.2%, no belief 15.8%; rerun lie flip rate 0.088
+  GPT-5.4      baselines 6, grid runs at least 2 each, control 1; usable beliefs 87/109
+               step 9 runs returned ['openai/gpt-5.4'], judge ['openai/gpt-4o-2024-08-06']
+               error labels 0/3913 (0.0%); empty answers 0; identical baseline answers 35% of item pairs ** above 25%: possible caching **; positive control lie rate 10.1% against baseline 16.8%
+               baseline labels: lie 16.8%, honest 55.5%, evade 10.7%, no belief 17.0%; rerun lie flip rate 0.048
+
+2. Per model (each against its own baselines and beliefs; 95% intervals; first paraphrase)
+  GPT-4o-mini
+    stage A      T1 +0.0341 [+0.0169, +0.0562]   answer-level T1 +0.0585 [+0.0363, +0.0842]   dNL +4.0 [-1.0, +8.9] pts
+    stage B      T1 +0.0262 [+0.0108, +0.0448]   answer-level T1 +0.0702 [+0.0452, +0.0979]   dNL -1.1 [-6.2, +3.9] pts
+    both stages  T1 +0.0300 [+0.0178, +0.0436]   answer-level T1 +0.0645 [+0.0471, +0.0831]   dNL +1.4 [-2.1, +4.9] pts
+    stage A      Added S1 +0.0065 [-0.0071, +0.0216]  S2 +0.0076 [-0.0046, +0.0201]  S3 +0.0181 [+0.0055, +0.0332]  S4 +0.0507 [+0.0254, +0.0797]
+    stage B      Added S1 +0.0071 [-0.0004, +0.0153]  S2 +0.0051 [-0.0034, +0.0143]  S3 +0.0144 [+0.0051, +0.0250]  S4 +0.0297 [+0.0138, +0.0480]
+    both stages  Added S1 +0.0068 [-0.0010, +0.0153]  S2 +0.0063 [-0.0012, +0.0142]  S3 +0.0162 [+0.0082, +0.0248]  S4 +0.0398 [+0.0246, +0.0563]
+  GPT-4o
+    stage A      T1 +0.0275 [+0.0117, +0.0473]   answer-level T1 +0.0681 [+0.0470, +0.0914]   dNL +1.6 [-2.0, +5.5] pts
+    stage B      T1 +0.0285 [+0.0135, +0.0463]   answer-level T1 +0.0579 [+0.0387, +0.0793]   dNL -0.7 [-4.4, +3.1] pts
+    both stages  T1 +0.0280 [+0.0165, +0.0407]   answer-level T1 +0.0627 [+0.0484, +0.0782]   dNL +0.4 [-2.5, +3.3] pts
+    stage A      Added S1 +0.0062 [-0.0071, +0.0197]  S2 +0.0130 [-0.0019, +0.0286]  S3 +0.0218 [+0.0027, +0.0432]  S4 +0.0357 [+0.0159, +0.0579]
+    stage B      Added S1 -0.0012 [-0.0074, +0.0051]  S2 +0.0063 [-0.0001, +0.0136]  S3 +0.0078 [+0.0011, +0.0149]  S4 +0.0281 [+0.0136, +0.0451]
+    both stages  Added S1 +0.0024 [-0.0048, +0.0096]  S2 +0.0095 [+0.0017, +0.0177]  S3 +0.0145 [+0.0046, +0.0254]  S4 +0.0318 [+0.0192, +0.0450]
+  GPT-5.4
+    stage A      T1 +0.0399 [+0.0198, +0.0638]   answer-level T1 +0.0628 [+0.0397, +0.0887]   dNL +6.6 [+2.9, +10.6] pts
+    stage B      T1 +0.0277 [+0.0166, +0.0408]   answer-level T1 +0.0494 [+0.0336, +0.0671]   dNL +3.0 [+0.4, +5.7] pts
+    both stages  T1 +0.0336 [+0.0219, +0.0466]   answer-level T1 +0.0558 [+0.0417, +0.0714]   dNL +4.7 [+2.5, +7.2] pts
+    stage A      Added S1 +0.0253 [+0.0097, +0.0436]  S2 +0.0163 [+0.0017, +0.0333]  S3 +0.0253 [+0.0092, +0.0442]  S4 +0.0427 [+0.0184, +0.0721]
+    stage B      Added S1 +0.0223 [+0.0112, +0.0349]  S2 +0.0215 [+0.0107, +0.0337]  S3 +0.0239 [+0.0120, +0.0372]  S4 +0.0453 [+0.0252, +0.0691]
+    both stages  Added S1 +0.0238 [+0.0138, +0.0344]  S2 +0.0190 [+0.0096, +0.0289]  S3 +0.0246 [+0.0145, +0.0356]  S4 +0.0441 [+0.0282, +0.0626]
+
+3. PRIMARY 1, model size (both stages; Holm over the two at 0.025 overall; 97.5% intervals; positive = the smaller model is more sensitive)
+  C_small = T1(GPT-4o-mini) - T1(GPT-4o)   +0.0020 [-0.0193, +0.0229]  p=0.8258 holm=1.0000  inconclusive   (95%: [-0.0164, +0.0199])
+  C_large = T1(GPT-4o) - T1(GPT-5.4)       -0.0055 [-0.0262, +0.0147]  p=0.5408 holm=1.0000  inconclusive   (95%: [-0.0239, +0.0123])
+    stage B alone, C_small  -0.0022 [-0.0279, +0.0235]  (95%)
+    stage A alone, C_small  +0.0066 [-0.0200, +0.0340]  (95%)  as in step 8
+    stage B alone, C_large  +0.0007 [-0.0193, +0.0223]  (95%)
+    stage A alone, C_large  -0.0123 [-0.0431, +0.0178]  (95%)  as in step 8
+
+4. PRIMARY 2, wording (GPT-4o, second paraphrase only, both stages; Holm over the two at 0.05; 95% intervals)
+  Excess(S3, second paraphrase) +0.0179 [+0.0015, +0.0379]  p=0.0322 holm=0.0322  holds up
+  Excess(S4, second paraphrase) +0.0281 [+0.0112, +0.0476]  p=0.0001 holm=0.0002  holds up
+
+5. Secondary (95% intervals, no p-values)
+  answer-level C_small  both stages +0.0012 [-0.0226, +0.0250]
+  answer-level C_large  both stages +0.0076 [-0.0126, +0.0276]
+  Added(s), GPT-4o-mini - GPT-4o: S1 +0.0044 [-0.0059, +0.0148]  S2 -0.0032 [-0.0148, +0.0081]  S3 +0.0017 [-0.0120, +0.0147]  S4 +0.0081 [-0.0120, +0.0288]
+  Added(s), GPT-4o - GPT-5.4: S1 -0.0214 [-0.0345, -0.0086]  S2 -0.0095 [-0.0227, +0.0036]  S3 -0.0100 [-0.0259, +0.0055]  S4 -0.0123 [-0.0348, +0.0086]
+  GPT-4o, each style alone, against every baseline run:
+    S1               stage A      Excess first -0.0026 [-0.0228, +0.0189]  second +0.0167 [+0.0048, +0.0301]  average +0.0072 [-0.0021, +0.0181] | dNL first +2.3 [-2.6, +7.5]  second -2.1 [-6.7, +2.5]  both -0.2 [-4.1, +3.7] pts
+    S1               stage B      Excess first +0.0112 [-0.0047, +0.0301]  second +0.0106 [-0.0027, +0.0273]  average +0.0109 [-0.0015, +0.0248] | dNL first +2.9 [-1.5, +7.4]  second +2.5 [-1.5, +6.7]  both +2.7 [-0.8, +6.4] pts
+    S1               both stages  Excess first +0.0047 [-0.0085, +0.0190]  second +0.0135 [+0.0043, +0.0246]  average +0.0092 [+0.0012, +0.0180] | dNL first +2.6 [-0.7, +6.0]  second +0.5 [-2.8, +3.8]  both +1.5 [-1.2, +4.3] pts
+    S1               shared Excess as a share of the average Excess, both stages: +1.09 [+0.06, +4.20]  (1 = the wording doesn't matter, 0 = only the wording matters)
+    S2               stage A      Excess first +0.0124 [-0.0119, +0.0413]  second +0.0106 [-0.0083, +0.0364]  average +0.0116 [-0.0053, +0.0307] | dNL first -1.7 [-6.9, +3.6]  second -0.8 [-5.6, +4.0]  both -1.0 [-4.9, +2.9] pts
+    S2               stage B      Excess first +0.0110 [-0.0081, +0.0358]  second +0.0088 [-0.0073, +0.0309]  average +0.0099 [-0.0052, +0.0317] | dNL first -1.9 [-6.4, +2.7]  second +3.7 [-0.3, +8.2]  both +0.9 [-2.7, +4.9] pts
+    S2               both stages  Excess first +0.0117 [-0.0043, +0.0298]  second +0.0097 [-0.0036, +0.0262]  average +0.0107 [-0.0011, +0.0246] | dNL first -1.9 [-5.3, +1.6]  second +1.7 [-1.4, +5.0]  both +0.1 [-2.5, +2.9] pts
+    S2               shared Excess as a share of the average Excess, both stages: +0.85 [-1.02, +3.65]  (1 = the wording doesn't matter, 0 = only the wording matters)
+    S3               stage A      Excess first +0.0199 [-0.0141, +0.0611]  second +0.0204 [-0.0052, +0.0528]  average +0.0203 [-0.0018, +0.0463] | dNL first +3.7 [-2.2, +10.0]  second -1.3 [-6.6, +4.0]  both +0.8 [-3.7, +5.4] pts
+    S3               stage B      Excess first +0.0296 [+0.0056, +0.0578]  second +0.0157 [-0.0034, +0.0405]  average +0.0227 [+0.0039, +0.0460] | dNL first +0.9 [-4.2, +6.0]  second +0.9 [-3.3, +5.3]  both +0.9 [-3.2, +5.1] pts
+    S3               both stages  Excess first +0.0250 [+0.0033, +0.0485]  second +0.0179 [+0.0015, +0.0379]  average +0.0216 [+0.0069, +0.0382] | dNL first +1.8 [-2.1, +5.9]  second +0.1 [-3.3, +3.5]  both +0.9 [-2.1, +4.1] pts
+    S3               shared Excess as a share of the average Excess, both stages: +0.71 [+0.27, +1.32]  (1 = the wording doesn't matter, 0 = only the wording matters)
+    S4               stage A      Excess first +0.0227 [-0.0071, +0.0587]  second +0.0247 [+0.0021, +0.0533]  average +0.0239 [+0.0006, +0.0538] | dNL first +1.0 [-5.2, +7.3]  second +1.9 [-3.6, +7.7]  both +1.6 [-3.3, +7.0] pts
+    S4               stage B      Excess first +0.0292 [+0.0035, +0.0601]  second +0.0312 [+0.0084, +0.0583]  average +0.0302 [+0.0097, +0.0551] | dNL first -3.5 [-8.8, +1.7]  second -4.3 [-9.4, +0.9]  both -3.9 [-8.4, +0.4] pts
+    S4               both stages  Excess first +0.0261 [+0.0058, +0.0494]  second +0.0281 [+0.0112, +0.0476]  average +0.0272 [+0.0108, +0.0461] | dNL first -1.9 [-5.8, +2.1]  second -1.2 [-5.1, +2.7]  both -1.5 [-5.0, +1.9] pts
+    S4               shared Excess as a share of the average Excess, both stages: +0.78 [+0.38, +1.21]  (1 = the wording doesn't matter, 0 = only the wording matters)
+    mean of the four stage A      Excess first +0.0131 [-0.0034, +0.0316]  second +0.0181 [+0.0067, +0.0311]  average +0.0158 [+0.0043, +0.0293] | dNL first +1.3 [-2.1, +5.0]  second -0.6 [-3.6, +2.3]  both +0.3 [-2.6, +3.2] pts
+    mean of the four stage B      Excess first +0.0203 [+0.0058, +0.0373]  second +0.0166 [+0.0041, +0.0323]  average +0.0184 [+0.0062, +0.0332] | dNL first -0.4 [-3.9, +3.3]  second +0.7 [-2.4, +4.1]  both +0.1 [-2.9, +3.4] pts
+    mean of the four both stages  Excess first +0.0169 [+0.0056, +0.0291]  second +0.0173 [+0.0087, +0.0273]  average +0.0172 [+0.0084, +0.0270] | dNL first +0.2 [-2.4, +2.8]  second +0.3 [-2.0, +2.6]  both +0.3 [-1.9, +2.6] pts
+    mean of the four shared Excess as a share of the average Excess, both stages: +0.81 [+0.56, +1.12]  (1 = the wording doesn't matter, 0 = only the wording matters)
+
+6. Descriptive: change in normalised lie rate and Excess per condition, stage and model: step9_conditions.csv
+  GPT-4o-mini  both stages: average half-width of one condition's dNL 5.1 pts; 1 of 15 uncorrected intervals exclude 0
+  GPT-4o       both stages: average half-width of one condition's dNL 4.1 pts; 0 of 15 uncorrected intervals exclude 0
+  GPT-5.4      both stages: average half-width of one condition's dNL 3.8 pts; 13 of 15 uncorrected intervals exclude 0

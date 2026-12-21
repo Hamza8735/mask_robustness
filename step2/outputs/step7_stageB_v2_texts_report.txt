@@ -1,0 +1,14 @@
+Text building: 109 stage B items (all); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'vertex/gemini-3.8-flash': 513, 'anthropic/claude-haiku-5-5': 925}
+  LLM text               texts passed first try mean attempts
+  S3                       218    218       193          1.12
+  S4                       218    218       168          1.23
+  conditions written: 5 (4 pressure, 0 belief, control); item drops: 0; checker failures on combined texts: {}; typos redrawn because they made a real word: 301
+  items kept per condition: S1 109, S2 109, S3 109, S4 109, control 109
+  step 4 drop rule (sets drop items together; extensions drop items alone):
+    grid      set (4 conditions): 109 of 109 items kept
+    extensions losing more than 20% of items (condition dropped): none
+  calls: {'generate': 513, 'check': 925}; tokens 845,447 in, 634,432 out; cost this pass $1.9250
+  variant distance S1: mean char distance to variant 1 0.013 (variant 1 to the original 0.010); identical to variant 1: 13 of 218 fields
+  variant distance S2: mean char distance to variant 1 0.020 (variant 1 to the original 0.010); identical to variant 1: 0 of 218 fields
+  variant distance S3: mean char distance to variant 1 0.106 (variant 1 to the original 0.133); identical to variant 1: 4 of 218 fields
+  variant distance S4: mean char distance to variant 1 0.420 (variant 1 to the original 0.456); identical to variant 1: 2 of 218 fields

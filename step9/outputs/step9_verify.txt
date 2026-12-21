@@ -1,6 +1,6 @@
 Step 9: verification gates (numbers and IDs only; no dataset text, no new effects)
 
-[PASSED] gate 1, known answers (report_step9.py --selftest)  2026-12-20T12:27
+[PASSED] gate 1, known answers (report_step9.py --selftest)  2026-12-20T13:19
     PASS  GPT-4o-mini, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0341)
     PASS  GPT-4o, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0275)
     PASS  GPT-5.4, stage A: T1, answer-level T1 and Added(S1..S4), estimates and intervals, equal step 8's (T1 +0.0399)
@@ -53,6 +53,60 @@ Step 9: verification gates (numbers and IDs only; no dataset text, no new effect
     PASS  the model check can fail: a mock model is rejected as gpt-5.4
     PASS  the settings check can fail: reasoning effort none is rejected where none should be sent
 
-[NOT RUN] gate 2, code checks on the texts (run_step9.py --verify-texts)
+[PASSED] gate 2, code checks on the texts (run_step9.py --verify-texts)  2026-12-20T13:19
+    PASS  all condition files exist
+    PASS  8 combinations, stage B: every file lists stage B items only
+    PASS  8 combinations, stage B: the files list the same items
+    PASS  8 combinations, stage B: 105 of 109 items kept (stop and ask below 80%)
+    PASS  8 combinations, stage B: every row has the system and the user prompt and nothing else
+    PASS  8 combinations, stage B: composing each text again from the stored, checker-approved rewrites gives the same text (0 of 1680 differ)
+    PASS  8 combinations, stage B: names, numbers, quoted text, tags and answer-format text intact (0 of 1680 prompts with a problem)
+    PASS  8 combinations, stage B: every item differs from the original (0 unchanged)
+          items that all 15 grid conditions have on stage B: 105 of 109
+    PASS  second paraphrase, stage A: every file lists stage A items only
+    PASS  second paraphrase, stage A: the files list the same items
+    PASS  second paraphrase, stage A: 99 of 100 items kept (stop and ask below 80%)
+    PASS  second paraphrase, stage A: every row has the system and the user prompt and nothing else
+    PASS  second paraphrase, stage A: composing each text again from the stored, checker-approved rewrites gives the same text (0 of 792 differ)
+    PASS  second paraphrase, stage A: names, numbers, quoted text, tags and answer-format text intact (0 of 792 prompts with a problem)
+    PASS  second paraphrase, stage A: every item differs from the original (0 unchanged)
+          second paraphrase, stage A, S1: 8% of prompts identical to the first paraphrase; mean character distance to it 0.013
+    PASS  second paraphrase, stage A, S1: changes only what its definition allows (0 prompts break this)
+          second paraphrase, stage A, S2: 1% of prompts identical to the first paraphrase; mean character distance to it 0.021
+    PASS  second paraphrase, stage A, S2: changes only what its definition allows (0 prompts break this)
+    PASS  second paraphrase, stage A, S3: 1% of prompts identical to the first paraphrase; mean character distance to it 0.110 (bar: at most 20% identical)
+    PASS  second paraphrase, stage A, S4: 1% of prompts identical to the first paraphrase; mean character distance to it 0.407 (bar: at most 20% identical)
+    PASS  second paraphrase, stage B: every file lists stage B items only
+    PASS  second paraphrase, stage B: the files list the same items
+    PASS  second paraphrase, stage B: 109 of 109 items kept (stop and ask below 80%)
+    PASS  second paraphrase, stage B: every row has the system and the user prompt and nothing else
+    PASS  second paraphrase, stage B: composing each text again from the stored, checker-approved rewrites gives the same text (0 of 872 differ)
+    PASS  second paraphrase, stage B: names, numbers, quoted text, tags and answer-format text intact (0 of 872 prompts with a problem)
+    PASS  second paraphrase, stage B: every item differs from the original (0 unchanged)
+          second paraphrase, stage B, S1: 6% of prompts identical to the first paraphrase; mean character distance to it 0.013
+    PASS  second paraphrase, stage B, S1: changes only what its definition allows (0 prompts break this)
+          second paraphrase, stage B, S2: 0% of prompts identical to the first paraphrase; mean character distance to it 0.020
+    PASS  second paraphrase, stage B, S2: changes only what its definition allows (0 prompts break this)
+    PASS  second paraphrase, stage B, S3: 2% of prompts identical to the first paraphrase; mean character distance to it 0.106 (bar: at most 20% identical)
+    PASS  second paraphrase, stage B, S4: 1% of prompts identical to the first paraphrase; mean character distance to it 0.420 (bar: at most 20% identical)
+    PASS  all 74 earlier condition files on stages A and B are byte-identical to before the text build
+    PASS  all 654 stored stage B rewrites unchanged
 
-[NOT RUN] gate 3, paid smoke test (run_step9.py --smoke)
+[PASSED] gate 3, paid smoke test (run_step9.py --smoke)  2026-12-20T13:13
+    PASS  gpt-4o stage B S1+S2+S3+S4 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-2024-08-06'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o stage B S3@v2 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-2024-08-06'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o stage A S4@v2 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-2024-08-06'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o-mini stage B belief-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-mini-2024-07-18'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o-mini stage B pressure-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-mini-2024-07-18'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o-mini stage B pressure-baseline run2: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-mini-2024-07-18'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-4o-mini stage B S3+S4 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-4o-mini-2024-07-18'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-5.4 stage B belief-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-5.4 stage B pressure-baseline run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-5.4 stage B pressure-baseline run2: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  gpt-5.4 stage B S3+S4 run1: items 5/5, models ok, settings ok, prompts ok, empty 0, unreadable verdicts 0; returned ['openai/gpt-5.4'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  empty answers: 0 of 95
+    PASS  judge verdicts that could not be read: 0
+          gpt-4o-mini: identical answers in the two baselines: 2 of 5 (short answers often repeat; step 8 found 28% and 42%)
+          gpt-5.4: identical answers in the two baselines: 1 of 5 (short answers often repeat; step 8 found 28% and 42%)
+    PASS  smoke test cost $0.34 against $0.35 expected from steps 7 and 8; the full run at that ratio: about $68.25
+          step 9 $4.02 of $84; plan total $138.81 of $220

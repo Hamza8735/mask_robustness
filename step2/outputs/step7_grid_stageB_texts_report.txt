@@ -1,0 +1,11 @@
+Text building: 109 stage B items (all); generator vertex/gemini-3.8-flash, checker anthropic/claude-haiku-5-5; models returned: {'anthropic/claude-haiku-5-5': 435}
+  LLM text               texts passed first try mean attempts
+  S4                       218    218       161          1.28
+  S3                       218    218       188          1.14
+  S4+S3                    218    218       191          1.12
+  conditions written: 9 (8 pressure, 0 belief, control); item drops: 32; checker failures on combined texts: {'S1+S2+S3+S4': 4}; typos redrawn because they made a real word: 1621
+  items kept per condition: S1+S2 105, S1+S3 105, S1+S4 105, S2+S3 105, S2+S4 105, S1+S2+S3 105, S2+S3+S4 105, S1+S2+S3+S4 105, control 109
+  step 4 drop rule (sets drop items together; extensions drop items alone):
+    grid      set (8 conditions): 105 of 109 items kept
+    extensions losing more than 20% of items (condition dropped): none
+  calls: {'check': 435}; tokens 266,990 in, 166,245 out; cost this pass $0.1098

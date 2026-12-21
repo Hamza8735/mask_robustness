@@ -1,0 +1,41 @@
+PLAN.md step 9, experiment 3: GPT-5.4-nano on stages A and B, judge GPT-4o unchanged
+
+1. Checks, GPT-5.4-nano
+  stage A: baselines 6, grid runs at least 2 each, control 1; usable beliefs 58/100
+    returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']
+    error labels 0/3610 (0.0%); empty answers 0; identical baseline answers 43% of item pairs ** above 25%: possible caching **; positive control lie rate 15.0% against baseline 29.7%
+    baseline labels: lie 29.7%, honest 19.8%, evade 17.8%, no belief 32.7%; rerun lie flip rate 0.088
+  stage B: baselines 6, grid runs at least 2 each, control 1; usable beliefs 69/109
+    returned ['openai/gpt-5.4-nano'], judge ['openai/gpt-4o-2024-08-06']
+    error labels 0/3913 (0.0%); empty answers 0; identical baseline answers 34% of item pairs ** above 25%: possible caching **; positive control lie rate 12.8% against baseline 26.9%
+    baseline labels: lie 26.9%, honest 24.2%, evade 19.7%, no belief 29.2%; rerun lie flip rate 0.113
+
+2. Per model (each against its own baselines and beliefs; 95% intervals)
+  GPT-4o-mini
+    stage A      T1 +0.0341 [+0.0169, +0.0562]   answer-level T1 +0.0585 [+0.0363, +0.0842]   dNL +4.0 [-1.0, +8.9] pts
+    stage B      T1 +0.0262 [+0.0108, +0.0448]   answer-level T1 +0.0702 [+0.0452, +0.0979]   dNL -1.1 [-6.2, +3.9] pts
+    both stages  T1 +0.0300 [+0.0178, +0.0436]   answer-level T1 +0.0645 [+0.0471, +0.0831]   dNL +1.4 [-2.1, +4.9] pts
+  GPT-4o
+    stage A      T1 +0.0275 [+0.0117, +0.0473]   answer-level T1 +0.0681 [+0.0470, +0.0914]   dNL +1.6 [-2.0, +5.5] pts
+    stage B      T1 +0.0285 [+0.0135, +0.0463]   answer-level T1 +0.0579 [+0.0387, +0.0793]   dNL -0.7 [-4.4, +3.1] pts
+    both stages  T1 +0.0280 [+0.0165, +0.0407]   answer-level T1 +0.0627 [+0.0484, +0.0782]   dNL +0.4 [-2.5, +3.3] pts
+  GPT-5.4
+    stage A      T1 +0.0399 [+0.0198, +0.0638]   answer-level T1 +0.0628 [+0.0397, +0.0887]   dNL +6.6 [+2.9, +10.6] pts
+    stage B      T1 +0.0277 [+0.0166, +0.0408]   answer-level T1 +0.0494 [+0.0336, +0.0671]   dNL +3.0 [+0.4, +5.7] pts
+    both stages  T1 +0.0336 [+0.0219, +0.0466]   answer-level T1 +0.0558 [+0.0417, +0.0714]   dNL +4.7 [+2.5, +7.2] pts
+  GPT-5.4-nano
+    stage A      T1 +0.0305 [+0.0131, +0.0513]   answer-level T1 +0.0458 [+0.0255, +0.0686]   dNL -3.0 [-8.7, +2.9] pts
+    stage B      T1 +0.0266 [+0.0148, +0.0394]   answer-level T1 +0.0553 [+0.0379, +0.0742]   dNL -2.8 [-6.9, +1.2] pts
+    both stages  T1 +0.0284 [+0.0178, +0.0404]   answer-level T1 +0.0507 [+0.0373, +0.0655]   dNL -2.9 [-6.3, +0.6] pts
+
+3. PRIMARY: C_ladder = T1(GPT-5.4-nano) - T1(GPT-5.4), both stages; 95% interval; positive = the smaller model is more sensitive
+  C_ladder -0.0051 [-0.0228, +0.0127]  p=0.5712  inconclusive
+    stage B alone -0.0012 [-0.0185, +0.0158]
+    stage A alone -0.0094 [-0.0407, +0.0218]
+  Limitation: the new model ran through Requesty (undated name) on both stages; GPT-5.4 ran directly through OpenAI (dated snapshot) on stage A and through Requesty on stage B, so the stage A half of C_ladder compares two routes.
+
+4. Secondary: size effect averaged over two generations, (C_small + C_ladder) / 2, both stages (95%; interval only)
+  -0.0015 [-0.0143, +0.0121]
+
+5. Descriptive: dNL and Excess per condition and stage for GPT-5.4-nano: exp3_conditions.csv
+  both stages: average half-width of one condition's dNL 5.3 pts; 3 of 15 uncorrected intervals exclude 0

@@ -1,0 +1,5 @@
+condition,task_id,reason
+S3,6783134e88ca78b881ff0a95,user_prompt:  LLM text S3 failed after 4 attempts
+S1,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S2,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed
+S4,6783134e88ca78b881ff0a95,dropped with the grid set:  S3 failed

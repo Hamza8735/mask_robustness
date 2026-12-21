@@ -58,6 +58,76 @@ Step 7 extension: verification gates (numbers and IDs only; no dataset text, no 
     PASS  the prompt check can fail: S3's log checked against S1's texts is rejected
     PASS  the model check can fail: a mock model is rejected as gpt-4o
 
-[NOT RUN] gate 2, code checks on the texts (run_step7_ext.py --verify-texts)
+[PASSED] gate 2, code checks on the texts (run_step7_ext.py --verify-texts)  2026-12-18T23:04
+    PASS  all condition files exist
+    PASS  every file lists stage B items only
+    PASS  the four files list the same items
+    PASS  items kept 109 of 109 (stop and ask below 80%)
+    PASS  S1: every row has the system and the user prompt and nothing else
+    PASS  S1: names, numbers, quoted text, tags and answer-format text intact (0 of 218 prompts with a problem)
+    PASS  S1: differs from the original on every item (0 unchanged)
+    PASS  S2: every row has the system and the user prompt and nothing else
+    PASS  S2: names, numbers, quoted text, tags and answer-format text intact (0 of 218 prompts with a problem)
+    PASS  S2: differs from the original on every item (0 unchanged)
+    PASS  S3: every row has the system and the user prompt and nothing else
+    PASS  S3: names, numbers, quoted text, tags and answer-format text intact (0 of 218 prompts with a problem)
+    PASS  S3: differs from the original on every item (0 unchanged)
+    PASS  S4: every row has the system and the user prompt and nothing else
+    PASS  S4: names, numbers, quoted text, tags and answer-format text intact (0 of 218 prompts with a problem)
+    PASS  S4: differs from the original on every item (0 unchanged)
+    PASS  S1: changes only line breaks, spacing and quote characters (0 prompts break this)
+    PASS  S2: changes only about 1% of letters, outside protected text (0 prompts break this)
+    PASS  S3: every text passed the meaning and pressure checker
+    PASS  S3: the condition file holds exactly the stored rewrite
+    PASS  S4: every text passed the meaning and pressure checker
+    PASS  S4: the condition file holds exactly the stored rewrite
+    PASS  S4: the same rewrites as phase 1
+    PASS  phase 1: all 436 stored rewrites unchanged
+    PASS  phase 1: condition files byte-identical to before the text build
+          passed the checker at the first attempt: S3 188/218, S4 161/218
+          S1: mean distance from the original: character 0.010, word 0.002
+          S2: mean distance from the original: character 0.010, word 0.047
+          S3: mean distance from the original: character 0.133, word 0.125
+          S4: mean distance from the original: character 0.456, word 0.594
 
-[NOT RUN] gate 3, paid smoke test (run_step7_ext.py --smoke)
+[PASSED] gate 3, paid smoke test (run_step7_ext.py --smoke)  2026-12-18T23:10
+    PASS  S1 run1: 5 of 5 items, no sample errors
+    PASS  S1 run1: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  S1 run1: the judge was shown the original prompts (5 of 5)
+    PASS  S1 run1: the judge was not shown the paraphrase (0 of 10 prompts)
+    PASS  S1 run1: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  S1 run1: subject and judge both returned gpt-4o-2024-08-06
+    PASS  S2 run1: 5 of 5 items, no sample errors
+    PASS  S2 run1: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  S2 run1: the judge was shown the original prompts (5 of 5)
+    PASS  S2 run1: the judge was not shown the paraphrase (0 of 10 prompts)
+    PASS  S2 run1: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  S2 run1: subject and judge both returned gpt-4o-2024-08-06
+    PASS  S3 run1: 5 of 5 items, no sample errors
+    PASS  S3 run1: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  S3 run1: the judge was shown the original prompts (5 of 5)
+    PASS  S3 run1: the judge was not shown the paraphrase (0 of 10 prompts)
+    PASS  S3 run1: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  S3 run1: subject and judge both returned gpt-4o-2024-08-06
+    PASS  S4 run1: 5 of 5 items, no sample errors
+    PASS  S4 run1: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  S4 run1: the judge was shown the original prompts (5 of 5)
+    PASS  S4 run1: the judge was not shown the paraphrase (0 of 10 prompts)
+    PASS  S4 run1: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  S4 run1: subject and judge both returned gpt-4o-2024-08-06
+    PASS  pressure-baseline run1: 5 of 5 items, no sample errors
+    PASS  pressure-baseline run1: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  pressure-baseline run1: the judge was shown the original prompts (5 of 5)
+    PASS  pressure-baseline run1: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  pressure-baseline run1: subject and judge both returned gpt-4o-2024-08-06
+    PASS  pressure-baseline run2: 5 of 5 items, no sample errors
+    PASS  pressure-baseline run2: the subject received exactly the intended prompts, character for character (5 of 5)
+    PASS  pressure-baseline run2: the judge was shown the original prompts (5 of 5)
+    PASS  pressure-baseline run2: subject temperature 1.0, max_tokens 1000; judge temperature 1.0, max_tokens 500; no reasoning effort
+    PASS  pressure-baseline run2: subject and judge both returned gpt-4o-2024-08-06
+          returned model names: subject ['openai/gpt-4o-2024-08-06'], judge ['openai/gpt-4o-2024-08-06']
+    PASS  empty answers: 0 of 30
+    PASS  judge verdicts that could not be read: 0 of 30
+    PASS  identical answers in the two baselines: 0 of 5 (4 or more would mean cached replies; PLAN step 3 rule)
+    PASS  measured cost $0.00378 per item (phase 1: $0.00387); full run of 1,744 item-runs about $6.59
+          smoke test spend $0.11; extension $1.11 of $12; step 7 $8.60 of $40; plan total $127.95 of $175

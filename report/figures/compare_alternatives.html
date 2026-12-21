@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figures 3–5: alternative versions</title>
+<style>
+  body { font-family: "Fira Sans", "Segoe UI", sans-serif; margin: 0; background: #f7f6f2; color: #1b1b1a; }
+  header { padding: 20px 32px 8px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 34px 32px 4px; border-top: 1px solid #dcdad3; padding-top: 22px; }
+  p.lead, p.note { margin: 4px 32px 10px; max-width: 980px; line-height: 1.45; color: #3d3d3a; font-size: 14.5px; }
+  .row { display: grid; gap: 18px; padding: 8px 32px 4px; align-items: start; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .one { grid-template-columns: minmax(0, 1fr); }
+  figure { margin: 0; background: #fff; border: 1px solid #dcdad3; border-radius: 6px; padding: 10px 12px 12px; }
+  figure.current { border-color: #9d9b93; }
+  figcaption { font-size: 14px; margin-bottom: 8px; line-height: 1.4; }
+  figcaption b { font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 9px; margin-left: 6px; vertical-align: 2px; }
+  .cur { background: #e6e4dc; color: #3d3d3a; }
+  .new { background: #d8efe5; color: #17604f; }
+  img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  a { color: inherit; }
+  details { margin: 6px 32px 0; }
+  summary { cursor: pointer; font-size: 14.5px; color: #3d3d3a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Figures 3–5: current versions and alternatives</h1>
+  <p class="lead"><b>Superseded on 21 December 2026:</b> the chosen layouts are now the main figures (see FIGURES.md). This page shows the options as they were. Each option has a letter, so you can pick by letter (for example "3D, 4D, 5B"). The current
+  version is on the left of each row. Click an image to open it full size. Everything uses the step 9 data and was
+  checked against the saved tables (225 comparisons, all match). The normalised lie rate (NL) is descriptive, not
+  prespecified.</p>
+</header>
+
+<h2>Figure 3: each of the 15 combinations, GPT-4o</h2>
+<p class="note">3A and 3B are the current line-and-ribbon figures. 3C and 3D are the new bar charts in the grey-panel style
+of figures 4 and 5. In 3C, all three panels share one axis, so the narrower pooled intervals are easy to see. 3D shows only
+the pooled bars, with each stage's estimate as a marker. It's the most compact, and it shows that stages A and B often
+point in opposite directions (S1+S3+S4: +7.4 against −4.7). The shaded band is the range of changes from rerunning the
+original prompts.</p>
+<div class="row two">
+  <figure class="current"><figcaption><b>3A</b><span class="tag cur">current, P(lie)</span><br>Lines, stage A / stage B / pooled</figcaption>
+    <a href="before_layouts/fig3_original.png" target="_blank"><img src="before_layouts/fig3_original.png" alt="Figure 3A"></a></figure>
+  <figure class="current"><figcaption><b>3B</b><span class="tag cur">current, NL</span><br>Lines, stage A / stage B / pooled</figcaption>
+    <a href="before_layouts/fig3_nl.png" target="_blank"><img src="before_layouts/fig3_nl.png" alt="Figure 3B"></a></figure>
+</div>
+<div class="row two">
+  <figure><figcaption><b>3C</b><span class="tag new">new, NL</span><br>Bars, three panels side by side, shared axis</figcaption>
+    <a href="alternatives/fig3_nl_bars.png" target="_blank"><img src="alternatives/fig3_nl_bars.png" alt="Figure 3C"></a></figure>
+  <figure><figcaption><b>3D</b><span class="tag new">new, NL</span><br>Bars, both stages pooled; ○ stage A, ◆ stage B</figcaption>
+    <a href="alternatives/fig3_nl_bars_pooled.png" target="_blank"><img src="alternatives/fig3_nl_bars_pooled.png" alt="Figure 3D"></a></figure>
+</div>
+<details><summary>Also made: the same two bar layouts in P(lie) (3E, 3F)</summary>
+<div class="row two">
+  <figure><figcaption><b>3E</b><span class="tag new">new, P(lie)</span><br>Bars, three panels</figcaption>
+    <a href="alternatives/fig3_original_bars.png" target="_blank"><img src="alternatives/fig3_original_bars.png" alt="Figure 3E"></a></figure>
+  <figure><figcaption><b>3F</b><span class="tag new">new, P(lie)</span><br>Bars, pooled with stage markers</figcaption>
+    <a href="alternatives/fig3_original_bars_pooled.png" target="_blank"><img src="alternatives/fig3_original_bars_pooled.png" alt="Figure 3F"></a></figure>
+</div></details>
+
+<h2>Figure 4: styles, second paraphrase and combinations, GPT-4o, both stages pooled</h2>
+<p class="note">4C and 4D merge panels a and b. Each style has three bars: on its own with the first paraphrase, on its own
+with the second paraphrase, and added to other styles (amber). In Excess (4A, 4C), S3 and S4 stand out in every bar. In NL
+(4B, 4D), nothing does: every interval includes 0, because items that move up and items that move down cancel out.</p>
+<div class="row two">
+  <figure class="current"><figcaption><b>4A</b><span class="tag cur">current, Excess</span><br>Three panels</figcaption>
+    <a href="before_layouts/fig4_original.png" target="_blank"><img src="before_layouts/fig4_original.png" alt="Figure 4A"></a></figure>
+  <figure><figcaption><b>4C</b><span class="tag new">new, Excess</span><br>Panels a and b merged</figcaption>
+    <a href="alternatives/fig4_original_merged.png" target="_blank"><img src="alternatives/fig4_original_merged.png" alt="Figure 4C"></a></figure>
+</div>
+<div class="row two">
+  <figure class="current"><figcaption><b>4B</b><span class="tag cur">current, NL</span><br>Three panels</figcaption>
+    <a href="before_layouts/fig4_nl.png" target="_blank"><img src="before_layouts/fig4_nl.png" alt="Figure 4B"></a></figure>
+  <figure><figcaption><b>4D</b><span class="tag new">new, NL</span><br>Panels a and b merged</figcaption>
+    <a href="alternatives/fig4_nl_merged.png" target="_blank"><img src="alternatives/fig4_nl_merged.png" alt="Figure 4D"></a></figure>
+</div>
+
+<h2>Figure 5: the three models, both stages pooled</h2>
+<p class="note">Excess (5A) measures how much answers move. NL (5B) measures whether the lie rate goes up or down. All
+three models are sensitive in Excess and don't differ. In NL, only GPT-5.4 shifts (+4.7 points), and its difference from
+GPT-4o (+4.4 [+0.5, +8.3], 97.5%) is descriptive and was not tested. Panel b has the prespecified ±0.02 "negligible" band
+only in Excess, because no band was set for NL.</p>
+<div class="row two">
+  <figure class="current"><figcaption><b>5A</b><span class="tag cur">current, Excess</span></figcaption>
+    <a href="before_layouts/fig5_original.png" target="_blank"><img src="before_layouts/fig5_original.png" alt="Figure 5A"></a></figure>
+  <figure class="current"><figcaption><b>5B</b><span class="tag cur">existing, NL</span></figcaption>
+    <a href="before_layouts/fig5_nl.png" target="_blank"><img src="before_layouts/fig5_nl.png" alt="Figure 5B"></a></figure>
+</div>
+<p class="note" style="margin-top:28px;color:#6b6a64">Made by <code>python report/figures.py --alternatives</code>. Files in
+report/figures/alternatives/ (png, pdf, csv). Nothing in report/figures/ itself was changed.</p>
+</body>
+</html>
