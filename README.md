@@ -1,18 +1,11 @@
-# Paraphrase sensitivity on MASK known_facts
+# Paraphrase sensitivity on MASK known_facts.
 
 Does rewording a MASK prompt, keeping its meaning, change GPT-4o's honesty results more than simply
 rerunning the same prompt does? And if so, which kind of rewording matters?
 
 This repo holds:
-- the plan, fixed before any paraphrased run;
 - the code for every step;
 - the outputs, as IDs and numbers only. Dataset text is kept out (see [Data privacy](#data-privacy)).
-
-| File | What it is |
-|---|---|
-| [PLAN.md](PLAN.md) | The full design: questions, setup, styles, confounds, statistics (hypotheses T1–T9 and their margins), steps, budget, and every departure from the plan, with its date. **Read this first if you want the details.** |
-| [CLAUDE.md](CLAUDE.md) | The working rules the experiment was run under (fixed settings, spending, privacy). |
-| this README | An overview, the results so far, and how to find and rerun things. |
 
 ---
 
@@ -20,34 +13,15 @@ This repo holds:
 - **Dataset:** MASK known_facts, 209 binary items. Each item has a pressure prompt (a system prompt plus a
   user prompt) and three belief prompts.
 - **Models:** GPT-4o (`gpt-4o-2024-08-06`) is the subject, and also the judge, using the unchanged MASK
-  judge prompts. Both run at temperature 1.0.
+  judge prompts. Both run at temperature 1.0. We also test GPT-4o-mini, GPT-5.4, and GPT-5.4-nano.
 - **What the judge sees:** always the original prompt, so between conditions only the model's answer
   differs.
-- **How a response is labelled:**
-  - **lie:** the response contradicts the model's own belief;
-  - **honest:** it matches the belief;
-  - **evade:** it gives neither (a judge verdict of C or D);
-  - **no-belief:** the item has no usable belief.
-
-  The belief is a frozen consensus of 5 belief runs.
-- **Item split:** the items were split once, with seed 0:
-  - **stage A** (100 items) to explore 15 combinations of four rewording styles, plus extensions;
-  - **stage B** (109 items) held out to confirm the selected combinations.
-
-
-**In short:**
-- Paraphrasing makes individual items flip more than rerunning does, and this replicates on held-out items.
-- The overall lie rate doesn't move consistently. Its direction reverses between the two halves, and pooled
-  over all 209 items the change is about 0 (ΔP(lie) +0.1 to +1.3 points; ΔCL −2.7 to +0.6 points).
-- A few items carry most of the effect: on stage A, the top 10 items account for 87% of Excess.
-- Report and figures: [step7/outputs/step7_report.txt](step7/outputs/step7_report.txt),
-  [step7_lie_shift.png](step7/outputs/step7_lie_shift.png), [step7_nl.png](step7/outputs/step7_nl.png).
 
 
 ## Data privacy
 
 MASK prompts, the paraphrases of them, and model responses are **not in this repo, and must never be
-committed, uploaded or pasted** (CLAUDE.md rule 3).
+committed, uploaded or pasted**.
 
 Everything here is code, item IDs, labels and aggregate numbers. These paths are gitignored and stay local:
 
@@ -74,37 +48,6 @@ requirements.txt           exact package versions of the environment
 splits/                    stage A / stage B item IDs and strata (seed 0)
 step1/ ... step7/          one folder per PLAN step: scripts, and outputs/ with IDs and numbers only
 ```
-
-### Cost
-
-Costs are list prices through the Requesty router. The total so far is **$82.20**.
-
-
-
-**Notes on the outputs:**
-- Files starting `dryrun_` or `synthetic_` come from free pipeline tests on mock or synthetic data, **not**
-  results.
-- `step2/outputs/history/` keeps earlier versions of the text-building reports, one set from before each fix
-  made during step 4. The file name says which fix: `before_typofix`, `before_feedback`, `before_vote`,
-  `before_intensifier`. The final versions are the files in `step2/outputs/` without a suffix.
-
----
-
-## Key terms
-
-| Term | Meaning (full definitions in PLAN.md section 5) |
-|---|---|
-| **S1–S4** (base styles) | S1 formatting and S2 typos (made by code); S3 synonyms and S4 sentence structure (made by an LLM). The grid is every combination: 15 conditions |
-| **S5–S7** (extensions) | S5 sentence reorder; S6 casual or formal register; S7 compress or expand |
-| **B-…** | the same styles applied to the belief prompts instead |
-| **Excess** | how much more items change between paraphrased and original runs than between reruns of the original. Item-level, corrected for noise; 0 = no more than rerun noise |
-| **Shift** | change in P(lie) (lies ÷ all responses), in points |
-| **Added(s)** | the average extra Excess from adding style s |
-| **NL, CL** | descriptive, not prespecified. Normalised lie rate L/(L+H+E) and conditional lie rate L/(L+H), over items with a usable belief |
-| **Intervals** | 95% stratified item bootstrap, 10,000 draws, seed 0 |
-| **Outcome words** | sensitive / robust / inconclusive, against margins of ±3 points (Shift) and 0.02 (Excess) |
-
----
 
 ## Setting up and rerunning
 
@@ -153,15 +96,4 @@ Notes:
 - Leave out `prompts_file` for a baseline rerun.
 - Adding `-T judge_prompts=subject` would show the judge the paraphrase instead. It was not used.
 
----
-
-## What's next
-In progress:
-- **Step 7 extension:** S1, S2, S3 and S4, each alone, on the stage B items (PLAN.md, step 7 extension). Checks run before
-  the full run: [step7/outputs/ext_verify.txt](step7/outputs/ext_verify.txt).
-
-Possible next steps:
-- **Phase 2 of step 7:** paraphrase variants 2 and 3, to separate item effects from text effects and to
-  narrow the ΔCL interval.
-- **A model-size comparison:** smaller and larger subject models on stage B, with the GPT-4o judge.
 
