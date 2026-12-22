@@ -53,7 +53,7 @@ combination whose interval excludes 0 on a single stage, and it moves in opposit
 **Figure 3 (P(lie)).** As above, for the change in P(lie) (the prespecified measure; Appendix Table A2). Every pooled
 interval includes 0; the average half-width is 3.1 points. S1+S3+S4: +5.7 on stage A, −3.6 on stage B.
 
-**Figure 4 (Excess). Synonyms and syntax change GPT-4o's answers more than rerunning does.** Excess with 95% intervals, stages A and B pooled. **a,** Each style on its own, averaged over two
+**Figure 4 (Excess). Synonyms and syntax change GPT-4o's answers more than rerunning does.** Excess with 95% intervals, stages A and B pooled. **a,** Individual styles, each averaged over two
 independently written paraphrases (3 runs each, against every baseline run): S4 +0.027 [+0.011, +0.046], S3 +0.022
 [+0.007, +0.038], S1 +0.009 [+0.001, +0.018], S2 +0.011 [−0.001, +0.025]. For S3 and S4 the second paraphrase on its own
 was a prespecified test, and both hold up (S3 +0.018, Holm-corrected p = 0.032; S4 +0.028, p = 0.0002); the pooled bars

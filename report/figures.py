@@ -666,7 +666,8 @@ def fig4_two(metric, R_, styles):
     ends = [v for rs in spec.values() for _, e, _ in rs for v in e[1:]]
     lo, hi = min(ends + [0.0]), max(ends); pad = 0.06 * (hi - lo)
     rows, axes = [], {}
-    for p, (y0, y1), head in (("a", (11, 225), "Each style on its own"), ("b", (228, 510), "Combinations")):
+    # headings sit in the label margin; keep them short enough to end before the panel (x = 155)
+    for p, (y0, y1), head in (("a", (11, 225), "Individual styles"), ("b", (228, 510), "Combinations")):
         axes[p] = ax = place(155, y0, 608, y1)
         ax.set_xlim(lo - pad, hi + pad)
         bar_panel(ax, p, head, [(lab, "", 61 + j * 38, [(e, col)]) for j, (lab, e, col) in enumerate(spec[p])], 155)
@@ -677,7 +678,7 @@ def fig4_two(metric, R_, styles):
     for k, lab in COMBO_LABELS:
         rows += [row("b", lab, SCOPES[sc], R_["c", k, sc, 1], plotted="yes" if sc == "AB" else "no") for sc in ("AB", "A", "B")]
     plain_ticks(axes["b"])
-    axes["b"].set_xlabel({ORIGINAL: "Excess (mean squared change in an item's P(lie))", NLS: "Excess (mean squared change in an item's normalised lie rate)",
+    axes["b"].set_xlabel({ORIGINAL: "Excess", NLS: "Excess (normalised lie rate)",
                           NL: "Change in normalised lie rate (percentage points)"}[metric], labelpad=8, fontsize=11)
     save(fig, 4, metric, rows, tight=True)
     print(f"  figure 4 {metric}: " + "; ".join(f"{s} {R_['b', s, 'AB', 'both'][0]:+.4f}" for s in styles))
@@ -797,6 +798,41 @@ def fig5_nl(plt, a):
     print("  figure 5 nl: " + "; ".join(f"{m} {x[0]:+.2f} [{x[1]:+.2f}, {x[2]:+.2f}]" for m, x in zip(MODELS_NL, e)))
 
 
+def fig5_both(check):
+    """Figure 5, both measures: (a) Excess and (b) change in normalised lie rate, four models, both stages pooled.
+    Each panel has its own x axis, because the units differ."""
+    plt = plt_()
+    W, T = data()[3], saved9()
+    X = {(r["scope"], r["statistic"]): [float(r[q]) for q in ("point", "lo", "hi")]
+         for r in table("step9/outputs/exp3_tables.csv") if r["model"] == "gpt-5.4-nano"}
+    ex, nl = {}, {}
+    for sc, nm in SCOPES.items():
+        for m in MODELS_NL:
+            v = np.concatenate([np.mean([grid_values(m, st, ORIGINAL)["Excess", c] for c in CELLS], axis=0) for st in sc])
+            ex[sc, m] = mean_est(v, W[sc])
+            nl[sc, m] = nl_delta(ks(m, sc, R.GRID), ks(m, sc, ["base"]), W[sc])[0]
+            saved_ex = X[nm, "T1"] if m == "gpt-5.4-nano" else T[nm, m, "T1"]
+            saved_nl = X[nm, "dNL over the grid"] if m == "gpt-5.4-nano" else T[nm, m, "dNL over the grid"]
+            check(f"figure 5 (both) {m} {sc} Excess", ex[sc, m], saved_ex)
+            check(f"figure 5 (both) {m} {sc} NL", nl[sc, m], [100 * q for q in saved_nl])
+    fig, place = canvas(plt, 624, 548)
+    panels = (("a", "Paraphrase sensitivity", ex, (6, 220), "Excess"),
+              ("b", "Effect on lie rate", nl, (296, 510), "Change in normalised lie rate (percentage points)"))
+    rows = []
+    for p, head, q, (y0, y1), xlab in panels:
+        ax = place(216, y0, 607, y1)
+        ends = [v for m in MODELS_NL for v in q["AB", m]] + [0.0]; pad = 0.06 * (max(ends) - min(ends))
+        ax.set_xlim(min(ends) - pad, max(ends) + pad)
+        bar_panel(ax, p, head, [(MODEL_NAMES[m], "", 65 + k * 40, [(q["AB", m], BLUE if m == "gpt-4o" else GREEN)])
+                                for k, m in enumerate(MODELS_NL)], 216)
+        plain_ticks(ax)
+        ax.set_xlabel(xlab, labelpad=8, fontsize=11)
+        rows += [row(p, MODEL_NAMES[m], SCOPES[sc], q[sc, m], measure="Excess" if p == "a" else "change in NL (points)",
+                     interval="95%", plotted="yes" if sc == "AB" else "no") for sc in ("AB", "A", "B") for m in MODELS_NL]
+    save(fig, 5, "excess_nl", rows, tight=True)
+    print("  figure 5 excess_nl: " + "; ".join(f"{m} Excess {ex['AB', m][0]:+.4f}, NL {nl['AB', m][0]:+.2f}" for m in MODELS_NL))
+
+
 def flip_rates():
     """The two flip rates that belong together in the text: baseline run vs baseline run, and original vs paraphrased."""
     ids, _, P, W = stage("A")
@@ -826,6 +862,8 @@ def main():
         for m in VERSIONS[n]:
             if m in a.metric:
                 {1: fig1, 2: fig2, 3: fig3, 4: fig4, 5: fig5}[n](m, check)
+        if n == 5:
+            fig5_both(check)
     flip_rates()
     print(f"{check.n} comparisons with the saved tables: all match. Written to {OUT.relative_to(ROOT)}")
 

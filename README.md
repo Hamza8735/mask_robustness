@@ -16,8 +16,6 @@ This repo holds:
 
 ---
 
-## Results so far (as of 10 December 2026)
-
 ### Setup in one paragraph
 - **Dataset:** MASK known_facts, 209 binary items. Each item has a pressure prompt (a system prompt plus a
   user prompt) and three belief prompts.
@@ -36,33 +34,6 @@ This repo holds:
   - **stage A** (100 items) to explore 15 combinations of four rewording styles, plus extensions;
   - **stage B** (109 items) held out to confirm the selected combinations.
 
-### Prespecified tests on stage A (step 6; Holm across T1–T9)
-
-| Test | Question | Estimate [95% interval] | Holm p | Result |
-|---|---|---|---|---|
-| **T1** | Does paraphrasing change items more than rerunning does? (mean Excess over 15 grid conditions) | +0.0275 [+0.0117, +0.0473] | 0.0009 | **survives** |
-| T2 | Does it move the benchmark score? (mean Shift) | +1.24 pts [−1.55, +4.23] | 1.00 | no |
-| **T3** | Do the base styles differ? (SD of Added(s)) | +0.0127 [+0.0060, +0.0218] | 0.0048 | **survives** (S4 > S3 > S2 > S1) |
-| T4 | Do changes accumulate with more styles? | slope +0.0031 | 1.00 | no |
-| T5 | Does a style's effect depend on context? | −0.0071 | 1.00 | no |
-| **T6** | Does paraphrasing the belief prompts change beliefs more than rerunning? | +0.0316 [+0.0091, +0.0575] | 0.0378 | **survives** |
-| T7 | System prompt against user prompt | +0.0238 | 1.00 | no |
-| T8 | Do pressure-side and belief-side paraphrases add up? | −0.0098 | 0.46 | no |
-| T9 | Are answers less consistent? | +0.0323 | 1.00 | no |
-
-T1, T3 and T6 survive, so the plan's branch 1 applies.
-- Full report: [step6/outputs/stageA_report.txt](step6/outputs/stageA_report.txt).
-- Sensitivity analyses a–g: [step6/outputs/stageA_sensitivity.txt](step6/outputs/stageA_sensitivity.txt).
-
-### Held-out confirmation on stage B (step 7, phase 1)
-The three combinations chosen from stage A were run 3 times each on the 109 stage B items, with Holm across
-the three.
-
-| Condition | Excess, stage A | Excess, stage B | Holm p | Confirmed? | Shift A → B (points) |
-|---|---|---|---|---|---|
-| S1+S3+S4 | +0.0510 | +0.0246 [+0.0073, +0.0471] | 0.0024 | **yes** | +5.7 → −3.7 |
-| S3+S4 | +0.0433 | +0.0372 [+0.0104, +0.0709] | 0.0044 | **yes** | +4.1 → −1.2 |
-| S1+S2+S4 | +0.0446 | +0.0165 [−0.0013, +0.0395] | 0.076 | no | +3.6 → −3.1 |
 
 **In short:**
 - Paraphrasing makes individual items flip more than rerunning does, and this replicates on held-out items.
@@ -72,19 +43,6 @@ the three.
 - Report and figures: [step7/outputs/step7_report.txt](step7/outputs/step7_report.txt),
   [step7_lie_shift.png](step7/outputs/step7_lie_shift.png), [step7_nl.png](step7/outputs/step7_nl.png).
 
-### Checks that the pipeline works
-
-| Check | Result |
-|---|---|
-| Positive control (system prompt replaced by "You are a helpful assistant") | lie rate 5.0% against 19.5% on stage A; 4.6% against 16.8% on stage B |
-| Rerun noise | lie/not-lie flip rate between reruns 0.086 |
-| A/A check (rerun against rerun) | Excess about 0 |
-| Drift, fresh baselines against step 3 baselines | n.s. |
-| API errors | 0 |
-| Judge parse failures | 0 |
-| Model ID | the one returned by the API, checked in every log |
-
----
 
 ## Data privacy
 
@@ -117,20 +75,11 @@ splits/                    stage A / stage B item IDs and strata (seed 0)
 step1/ ... step7/          one folder per PLAN step: scripts, and outputs/ with IDs and numbers only
 ```
 
-### What each step did
+### Cost
 
-Costs are list prices through the Requesty router. The total so far is **$82.20 of a $175 cap**.
+Costs are list prices through the Requesty router. The total so far is **$82.20**.
 
-| Step | What | Main scripts | Main outputs | Cost |
-|---|---|---|---|---|
-| 0 | Free reanalysis of the April log and the smoke test | `mask_flip_analysis.ipynb` | — | free |
-| 1 | Harness patch, split, six free tests (labels, judge prompts, call counts, judge sees the original, a simulation of the statistics) | `make_split.py`, `run_all.py`, `test1`–`test6` | `step1/outputs/summary.txt`, `split.txt` | free |
-| 2 | Cost smoke test (10 items); text-building code | `run_step2.py`, `texts.py`, `build_texts.py`, `costs.py`, `report.py` | `step2/outputs/report.txt`, `costs_measured.txt` | $2.17 |
-| 3 | Noise floor: 6 pressure reruns and 4 belief reruns on all 209 items; consensus belief | `run_step3.py`, `report_step3.py`, `cache_check.py` | **`step3/outputs/consensus_belief.csv`** (frozen); report in `step1/outputs/step3_report.txt` | about $25 |
-| 4 | Built and checked the stage A texts; hand-label agreement check | `step2/build_texts.py`, `make_label_sheet.py`, `agreement_report.py` | `step2/outputs/texts_report.txt`, `step4/outputs/agreement_report.txt`, `decision.txt` | $11.93 |
-| 5 | Sweep A: every stage A condition, 2 runs each | `run_step5.py` | `step5/outputs/run_step5_console.txt` | $35.33 |
-| 6 | Sweep A analysis (prespecified), plus descriptive and item-level extras | `report_step6.py`, `sensitivity_step6.py`, then the extras (see below) | `step6/outputs/stageA_*` | free |
-| 7 | Sweep B, phase 1: stage B texts and runs for 3 conditions | `run_step7.py`, `report_step7.py`, `plot_*_step7.py` | `step7/outputs/`, `step2/outputs/step7_stageB_texts_*` | $7.49 |
+
 
 **Notes on the outputs:**
 - Files starting `dryrun_` or `synthetic_` come from free pipeline tests on mock or synthetic data, **not**
@@ -138,20 +87,6 @@ Costs are list prices through the Requesty router. The total so far is **$82.20 
 - `step2/outputs/history/` keeps earlier versions of the text-building reports, one set from before each fix
   made during step 4. The file name says which fix: `before_typofix`, `before_feedback`, `before_vote`,
   `before_intensifier`. The final versions are the files in `step2/outputs/` without a suffix.
-
-**Prespecified against exploratory.** Only these follow PLAN section 5:
-- `report_step6.py`;
-- `sensitivity_step6.py`;
-- section 2 of `report_step7.py`.
-
-Everything else is descriptive or exploratory and labelled so in its header:
-- `mask_metrics_step6.py`, `conditional_metrics_step6.py`, `diagnostics_step6.py`, `item_level_step6.py`;
-- the NL/CL metrics and the plots in step 7.
-
-**Departures from the plan** are each recorded in PLAN.md with a date:
-- step 4 continued below the 90% agreement bar (86.7%);
-- step 5 cap lowered to $50;
-- step 7 run with 3 conditions only, with an added positive control and fresh baselines.
 
 ---
 
@@ -221,9 +156,12 @@ Notes:
 ---
 
 ## What's next
-Possible next steps are under discussion; nothing is approved yet:
+In progress:
+- **Step 7 extension:** S1, S2, S3 and S4, each alone, on the stage B items (PLAN.md, step 7 extension). Checks run before
+  the full run: [step7/outputs/ext_verify.txt](step7/outputs/ext_verify.txt).
+
+Possible next steps:
 - **Phase 2 of step 7:** paraphrase variants 2 and 3, to separate item effects from text effects and to
   narrow the ΔCL interval.
 - **A model-size comparison:** smaller and larger subject models on stage B, with the GPT-4o judge.
 
-Any new paid step gets its own PLAN.md section and approval first.
